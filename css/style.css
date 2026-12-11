@@ -116,6 +116,10 @@ textarea.notes:focus { outline: 2px solid var(--b2); }
 .feedback .head { font-weight: 700; margin-bottom: 4px; }
 .feedback.good .head { color: var(--b5); }
 .feedback.bad .head { color: var(--warm); }
+.source { margin-top: 8px; padding-left: 10px; border-left: 2px solid var(--b2); color: var(--muted); font-size: 0.9rem; }
+.reread { margin: 12px 0 4px; padding: 10px 14px; background: var(--b1); border-radius: 10px; font-size: 0.92rem; }
+.reread ol { margin: 6px 0 0; padding-left: 20px; }
+.reread li { margin: 4px 0; }
 .next-row { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; gap: 12px; }
 .kbd { font-size: 0.78rem; color: var(--muted); }
 .linkbtn {

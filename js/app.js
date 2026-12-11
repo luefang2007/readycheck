@@ -69,7 +69,50 @@ function shuffleOptions(q) {
     options: order.map((i) => q.options[i]),
     answer: order.indexOf(q.answer),
     explanation: q.explanation,
+    lines: q.lines || [],
   };
+}
+
+// Order a topic's questions so every note line is asked once before any line repeats.
+// Near-duplicates share a line, so they end up a full round apart.
+function rotateByLine(qs) {
+  const groups = new Map();
+  for (const q of shuffled(qs)) {
+    const k = q.lines?.[0] ?? 0;
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(q);
+  }
+  const gs = [...groups.values()];
+  const out = [];
+  for (let r = 0; out.length < qs.length; r++) for (const g of shuffled(gs)) if (g[r]) out.push(g[r]);
+  return out;
+}
+
+// Which note lines each demo question tests (demo/sources.json, from tools/audit_bank.py). Optional.
+async function loadSources() {
+  try {
+    const r = await fetch('demo/sources.json');
+    if (!r.ok) return null;
+    const s = await r.json();
+    const qs = s.questions || [];
+    const base = qs.length && !qs.some((q) => q.topic === 0) ? 1 : 0;
+    return {
+      lines: new Map((s.lines || []).map((l) => [l.id, l])),
+      byQ: new Map(qs.map((q) => [`${q.topic - base}:${q.index - base}`, q.lines || []])),
+    };
+  } catch {
+    return null;
+  }
+}
+
+const cleanLine = (text) => String(text).replace(/^\s*-\s*/, '').replace(/\*+/g, '');
+
+function sourceLines(ids) {
+  if (!S.sources) return [];
+  return [...new Set(ids)]
+    .sort((a, b) => a - b)
+    .map((id) => S.sources.lines.get(id))
+    .filter(Boolean);
 }
 
 function newTopic(t) {
@@ -206,12 +249,15 @@ async function startDemo() {
   try {
     const bank = await (await fetch('demo/bank.json')).json();
     S.demo = bank;
-    Object.assign(S, { mode: 'demo', topics: [], cur: 0, log: [], error: null });
+    S.sources = await loadSources();
+    Object.assign(S, { mode: 'demo', topics: [], cur: 0, log: [], flagged: [], error: null });
     S.topics = bank.topics
-      .filter((t) => t.questions && t.questions.length)
-      .map((t) => {
+      .map((t, ti) => ({ t, ti }))
+      .filter(({ t }) => t.questions && t.questions.length)
+      .map(({ t, ti }) => {
         const x = newTopic(t);
-        x.bank = shuffled(t.questions).map(shuffleOptions);
+        const qs = t.questions.map((q, qi) => ({ ...q, lines: S.sources?.byQ.get(`${ti}:${qi}`) || [] }));
+        x.bank = rotateByLine(qs).map(shuffleOptions);
         x.genDone = true;
         return x;
       });
@@ -338,7 +384,7 @@ function viewHome() {
       <h1>Know when you're ready.</h1>
       <p class="lede">Paste your notes. ReadyCheck quizzes you one topic at a time and stops as soon as the evidence is clear: <b>Ready</b>, or <b>Review this</b>.</p>
       <div class="claim">A 4/5 on a 5-question quiz proves little: a student who knows only <b>60%</b> of a topic scores that well <b>34%</b> of the time. ReadyCheck gives that student a false "Ready" <b>under 5%</b> of the time.</div>
-      <p class="muted small">Ready means you'd answer about ${pct(test.p1)} or more of the questions on a topic correctly; Review means ${pct(test.p0)} or less. Most topics take 3–13 questions on average; a fixed test with the same guarantees needs ${FIXED.n}. <a href="proof.html">Why trust it →</a></p>
+      <p class="muted small">Ready rules out knowing ${pct(test.p0)} or less: a student at or below that gets Ready at most 3.6% of the time. Review rules out ${pct(test.p1)} or more: at most 6.1% of the time. Most topics take 3–13 questions on average; a fixed test with the same guarantees needs ${FIXED.n}. <a href="proof.html">Why trust it →</a></p>
     </div>
     <div>
       <textarea class="notes" id="notes" placeholder="Paste lecture notes, a study guide or a chapter summary…">${esc(S.notes)}</textarea>
@@ -399,7 +445,11 @@ function questionCard(t) {
     const label = t.verdict ? (last ? 'See my results' : 'Next topic') : 'Next question';
     below = `<div class="feedback ${good ? 'good' : 'bad'}">
         <div class="head">${good ? 'Right.' : `Not quite. The answer is ${KEYS[q.answer]}.`}</div>
-        <div class="explain">${esc(q.explanation)}</div></div>
+        <div class="explain">${esc(q.explanation)}</div>
+        ${sourceLines(q.lines)
+          .slice(0, 2)
+          .map((l) => `<div class="source">From your notes: “${esc(cleanLine(l.text))}”</div>`)
+          .join('')}</div>
       ${t.verdict ? verdictBanner(t) : ''}
       <div class="next-row"><button class="linkbtn" id="flag" title="Removes this answer from the evidence">This question looks wrong — don't count it</button><button class="btn primary" id="next">${label} →</button></div>`;
   } else {
@@ -450,6 +500,12 @@ function viewReport() {
   const cards = S.topics
     .map((t, i) => {
       const missed = S.log.filter((e) => e.topic === i && !e.ok);
+      const reread = sourceLines(missed.flatMap((e) => e.q.lines || []));
+      const rereadHtml = reread.length
+        ? `<div class="reread"><b>Re-read these lines from your notes</b><ol>${reread
+            .map((l) => `<li>${esc(cleanLine(l.text))}</li>`)
+            .join('')}</ol></div>`
+        : '';
       const list = missed.length
         ? `<ul class="missed">${missed
             .map((e) => `<li>${esc(e.q.question)}<br><span class="ans">${KEYS[e.q.answer]}. ${esc(e.q.options[e.q.answer])}</span> — <span class="muted">${esc(e.q.explanation)}</span></li>`)
@@ -459,6 +515,7 @@ function viewReport() {
         <h3><span>${esc(t.title)}</span><span class="badge ${t.verdict}">${VERDICT[t.verdict].short}</span></h3>
         <p class="small muted">${t.n} questions · ${t.right} right. ${VERDICT[t.verdict].line(t)}</p>
         ${evidenceSVG(test, t.path, { outcomes: t.outcomes, verdict: t.verdict, width: 520, height: 190 })}
+        ${rereadHtml}
         ${list}
       </div>`;
     })

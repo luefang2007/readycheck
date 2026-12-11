@@ -29,7 +29,10 @@ Practice testing itself is one of the best-supported study techniques (Roediger 
    | **Review** line | −2.25 (2 wrong in a row from the start) |
    | **Borderline** | no verdict after 20 questions |
 
-   - *Ready* means mastery of 90% or more; *Review* means 60% or less. Error targets: α = 0.05 (false Ready), β = 0.10 (false Review).
+   - Each verdict rules something out.
+     - **Ready** rules out mastery of 60% or less: a student at or below 60% gets Ready at most 3.6% of the time.
+     - **Review** rules out mastery of 90% or more: a student at or above 90% gets Review at most 6.1% of the time.
+     - Design targets: α = 0.05 (false Ready), β = 0.10 (false Review). Between 60% and 90% either verdict can happen; see the table below.
    - A wrong answer counts 3.4 times a right one, because a student who really knows 90% rarely misses.
 4. **Report.** You get a verdict per topic, the questions you missed with explanations, and a retest of the topics that need review.
 
@@ -53,6 +56,7 @@ The shortest fixed-length quiz with the same guarantees needs **17 questions** (
 - Questions on a topic are similarly hard, and answers are independent.
 - The guarantees hold at the two thresholds (60% and 90%). In between, either verdict is reasonable.
 - Mastery is treated as fixed during one check.
+- "Mastery" here means the chance of answering a question correctly. With four options a blind guess is right 25% of the time, so 60% correct corresponds to knowing about 47% of the material, and 90% correct to about 87%.
 
 The *Why trust it* page (`proof.html`) reruns these numbers live in the browser and animates simulated students.
 
