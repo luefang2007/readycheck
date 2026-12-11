@@ -81,7 +81,7 @@
      "explanation": "Printers and ink cartridges are complements, so a price rise for one reduces demand for the other."
     },
     {
-     "question": "Which factor causes the entire demand curve to shift right?",
+     "question": "Which of the following causes the entire demand curve for a normal good to shift right?",
      "options": [
       "A rise in the good's own price",
       "An increase in consumer income",
@@ -89,7 +89,7 @@
       "A drop in the price of a substitute"
      ],
      "answer": 1,
-     "explanation": "Changes in income, not the good's own price, shift the entire demand curve."
+     "explanation": "For a normal good, higher income raises demand and shifts the whole curve right. The good's own price only moves along the curve, lower seller costs shift supply, and a cheaper substitute lowers demand."
     },
     {
      "question": "If supply increases while demand stays constant, equilibrium price will:",
@@ -125,15 +125,15 @@
      "explanation": "When both curves shift, the price effect is ambiguous unless the relative sizes of the shifts are known."
     },
     {
-     "question": "A drop in the price of a specific brand of soda causes a movement along its demand curve.",
+     "question": "A drop in the price of a specific brand of soda will:",
      "options": [
-      "Shifts the demand curve for all sodas",
-      "Increases quantity demanded of that brand",
-      "Decreases quantity demanded of that brand",
-      "Shifts the supply curve for that brand"
+      "Shift the demand curve for all sodas",
+      "Increase the quantity demanded of that brand",
+      "Decrease the quantity demanded of that brand",
+      "Shift the supply curve for that brand"
      ],
      "answer": 1,
-     "explanation": "A change in the good's own price causes a movement along the demand curve, increasing the quantity demanded."
+     "explanation": "A change in the good's own price causes a movement along the demand curve, so quantity demanded of that brand rises (law of demand)."
     },
     {
      "question": "Which scenario results in a shift of the supply curve for electric cars?",
@@ -141,21 +141,21 @@
       "A rise in the price of electric cars",
       "An increase in the price of lithium batteries",
       "A decrease in consumer income for normal goods",
-      "A change in expectations about future car prices"
+      "A change in consumer tastes for electric cars"
      ],
      "answer": 1,
      "explanation": "Supply shifts with changes in input prices, such as the cost of lithium batteries, rather than the good's own price."
     },
     {
-     "question": "If the market price is below equilibrium, what happens to the quantity supplied?",
+     "question": "If the market price is below the equilibrium price, which statement is true?",
      "options": [
-      "Quantity supplied increases",
-      "Quantity supplied decreases",
-      "Quantity supplied remains unchanged",
-      "Quantity supplied becomes zero"
+      "There is a shortage, and the price tends to rise",
+      "There is a surplus, and the price tends to fall",
+      "Quantity supplied equals quantity demanded",
+      "Quantity supplied exceeds quantity demanded"
      ],
-     "answer": 1,
-     "explanation": "Below the equilibrium price, there is a shortage because the quantity demanded exceeds the quantity supplied."
+     "answer": 0,
+     "explanation": "Below the equilibrium price, quantity demanded exceeds quantity supplied. The resulting shortage pushes the price up toward equilibrium."
     },
     {
      "question": "How does a decrease in the number of sellers affect the supply curve?",
@@ -180,15 +180,15 @@
      "explanation": "When both demand and supply decrease, the equilibrium quantity unambiguously falls, while the price effect is ambiguous."
     },
     {
-     "question": "If the price of a normal good falls, which statement is true about the market?",
+     "question": "Instant noodles are an inferior good. What happens when consumers' incomes rise?",
      "options": [
-      "The demand curve shifts to the right.",
-      "Quantity demanded increases along the demand curve.",
-      "The supply curve shifts to the left.",
-      "Total surplus decreases immediately."
+      "The demand curve for instant noodles shifts to the right",
+      "The demand curve for instant noodles shifts to the left",
+      "Quantity demanded of instant noodles rises along the same demand curve",
+      "The supply curve of instant noodles shifts to the left"
      ],
      "answer": 1,
-     "explanation": "A change in the good's own price causes a movement along the demand curve, not a shift of the curve itself."
+     "explanation": "For an inferior good, demand falls when income rises, so the whole demand curve shifts left."
     },
     {
      "question": "A new technology lowers production costs for wheat. What happens to the wheat market equilibrium?",
@@ -202,37 +202,37 @@
      "explanation": "Supply increases due to lower input costs, which leads to a lower equilibrium price and higher equilibrium quantity."
     },
     {
-     "question": "If the price of butter rises, what happens to the market for margarine, assuming they are substitutes?",
+     "question": "According to the law of supply, what happens when the price of a good rises, other things equal?",
      "options": [
-      "Margarine demand decreases.",
-      "Margarine supply decreases.",
-      "Margarine demand increases.",
-      "Margarine supply increases."
+      "Quantity supplied rises",
+      "The supply curve shifts to the left",
+      "Quantity supplied falls",
+      "The supply curve shifts to the right"
      ],
-     "answer": 2,
-     "explanation": "For substitutes, an increase in the price of one good leads to an increase in the demand for the other good."
+     "answer": 0,
+     "explanation": "The law of supply says that when the price rises, the quantity supplied rises, which is a movement along the supply curve."
     },
     {
-     "question": "A government imposes a tax on sellers of a good with inelastic demand. Who bears most of the burden?",
+     "question": "According to the law of demand, what happens if the price of a good rises and everything else stays the same?",
      "options": [
-      "Buyers, because they pay the price.",
-      "Sellers, because they pay the tax.",
-      "Buyers, because demand is less elastic.",
-      "Sellers, because supply is usually more elastic."
+      "Quantity demanded falls",
+      "The demand curve shifts to the right",
+      "Quantity demanded rises",
+      "The demand curve shifts to the left"
      ],
-     "answer": 2,
-     "explanation": "Tax incidence falls more heavily on the side of the market that is less elastic, which is the buyer side here."
+     "answer": 0,
+     "explanation": "The law of demand says that when the price rises, the quantity demanded falls, which is a movement along the demand curve."
     },
     {
-     "question": "If both demand and supply for a product increase simultaneously, what can be said about the equilibrium price?",
+     "question": "At the equilibrium price, which statement is true?",
      "options": [
-      "It will definitely increase.",
-      "It will definitely decrease.",
-      "It will remain unchanged.",
-      "The effect is ambiguous without knowing the shift sizes."
+      "Quantity demanded equals quantity supplied",
+      "Quantity demanded exceeds quantity supplied",
+      "There is a surplus",
+      "The price tends to rise"
      ],
-     "answer": 3,
-     "explanation": "When both curves shift, the effect on price is ambiguous unless the relative magnitudes of the shifts are known."
+     "answer": 0,
+     "explanation": "Equilibrium is the price at which quantity demanded equals quantity supplied, so there is no surplus or shortage."
     }
    ]
   },
@@ -321,7 +321,7 @@
      "question": "Why is demand for insulin typically more inelastic than demand for movie tickets?",
      "options": [
       "Insulin is a necessity with few close substitutes",
-      "Movie tickets are a luxury good with many substitutes",
+      "Movie tickets are a necessity with no close substitutes",
       "Insulin takes a large share of the consumer's budget",
       "Movie ticket prices change more frequently than insulin prices"
      ],
@@ -351,15 +351,15 @@
      "explanation": "Demand becomes more elastic when buyers have more time to adjust their behavior and search for substitutes."
     },
     {
-     "question": "Price rises 10%, quantity demanded falls 5%. What is the price elasticity of demand?",
+     "question": "The cross-price elasticity of demand between two goods is negative. What is the relationship between the goods?",
      "options": [
-      "0.5, indicating inelastic demand",
-      "2.0, indicating elastic demand",
-      "5.0, indicating highly elastic demand",
-      "1.0, indicating unit elastic demand"
+      "They are substitutes",
+      "They are complements",
+      "One is an inferior good",
+      "Both are normal goods"
      ],
-     "answer": 0,
-     "explanation": "Elasticity is calculated as the percentage change in quantity divided by the percentage change in price, which is 5% / 10% = 0.5."
+     "answer": 1,
+     "explanation": "Cross-price elasticity is positive for substitutes and negative for complements."
     },
     {
      "question": "A good has many close substitutes. How does this affect its price elasticity of demand?",
@@ -384,48 +384,48 @@
      "explanation": "At unit elasticity, the percentage change in quantity demanded exactly offsets the percentage change in price, leaving total revenue unchanged."
     },
     {
-     "question": "Which market definition typically results in more inelastic demand?",
+     "question": "Price elasticity of demand is calculated as:",
      "options": [
-      "A specific brand of soda",
-      "All beverages",
-      "A specific movie theater",
-      "A particular restaurant"
+      "% change in price ÷ % change in quantity demanded",
+      "% change in quantity demanded ÷ % change in price",
+      "Change in quantity demanded ÷ change in price",
+      "Total revenue ÷ price"
      ],
      "answer": 1,
-     "explanation": "Demand is more inelastic when the market is defined broadly, such as 'all beverages,' because there are fewer substitutes."
+     "explanation": "Price elasticity of demand = % change in quantity demanded ÷ % change in price (reported as a positive number)."
     },
     {
-     "question": "A firm raises prices and sees total revenue fall. What can be inferred about demand?",
+     "question": "A university raises the price of a campus parking permit by 10%, and the number of permits sold falls by 2%. What is the elasticity, and what happens to permit revenue?",
      "options": [
-      "Demand was inelastic",
-      "Demand was elastic",
-      "Demand was unit elastic",
-      "Demand was perfectly inelastic"
+      "0.2, demand is inelastic, revenue rises",
+      "0.2, demand is inelastic, revenue falls",
+      "5, demand is elastic, revenue rises",
+      "5, demand is elastic, revenue falls"
+     ],
+     "answer": 0,
+     "explanation": "Elasticity = 2% ÷ 10% = 0.2, which is less than 1, so demand is inelastic and the higher price raises revenue."
+    },
+    {
+     "question": "Why do economists use the midpoint method to calculate elasticity?",
+     "options": [
+      "It gives the same answer whichever direction the change is measured",
+      "It always gives a value greater than 1",
+      "It ignores percentage changes",
+      "It only works for luxury goods"
+     ],
+     "answer": 0,
+     "explanation": "The midpoint method divides each change by the average of the starting and ending values, so the answer is the same in both directions."
+    },
+    {
+     "question": "An inferior good has an income elasticity that is:",
+     "options": [
+      "Positive",
+      "Negative",
+      "Exactly zero",
+      "Greater than 1"
      ],
      "answer": 1,
-     "explanation": "When demand is elastic, a price increase leads to a proportionately larger drop in quantity demanded, reducing total revenue."
-    },
-    {
-     "question": "A 5% price drop leads to a 5% quantity increase. What is the elasticity?",
-     "options": [
-      "Elastic, value greater than 1",
-      "Unit elastic, value exactly 1",
-      "Inelastic, value less than 1",
-      "Indeterminate without midpoint calculation"
-     ],
-     "answer": 1,
-     "explanation": "Elasticity is the percentage change in quantity divided by the percentage change in price, so equal changes result in a value of 1."
-    },
-    {
-     "question": "Which factor makes demand for a good more inelastic?",
-     "options": [
-      "Availability of many close substitutes",
-      "The good is a luxury item",
-      "The good is a necessity",
-      "The market is defined narrowly"
-     ],
-     "answer": 2,
-     "explanation": "Demand is less elastic when the good is a necessity rather than a luxury, as consumers are less able to forgo it."
+     "explanation": "Income elasticity is positive for normal goods and negative for inferior goods."
     },
     {
      "question": "If demand is elastic, what happens to total revenue when the price falls?",
@@ -439,15 +439,15 @@
      "explanation": "With elastic demand, a price decrease leads to a proportionally larger increase in quantity demanded, raising total revenue."
     },
     {
-     "question": "Why is demand for a specific brand usually more elastic than for the category?",
+     "question": "Good X takes a large share of buyers' budgets, and good Y takes a small share. Other things equal, demand for good X is likely to be:",
      "options": [
-      "Brands are always more expensive",
-      "Narrow definitions have more close substitutes",
-      "Brands are necessities for consumers",
-      "Category demand is always unit elastic"
+      "More elastic than demand for good Y",
+      "More inelastic than demand for good Y",
+      "Perfectly inelastic",
+      "Unit elastic"
      ],
-     "answer": 1,
-     "explanation": "Narrowly defined markets, such as a single brand, have more close substitutes, making demand more elastic."
+     "answer": 0,
+     "explanation": "Demand is more elastic when the good takes a large share of the budget."
     },
     {
      "question": "A 10% price rise causes a 10% drop in quantity demanded. What is the elasticity?",
@@ -522,15 +522,15 @@
      "explanation": "Deadweight loss represents surplus that disappears because trades that would have benefited both sides no longer happen."
     },
     {
-     "question": "If the price of coffee rises, what happens to the demand for sugar, assuming they are complements?",
+     "question": "A seller's cost to produce one unit is $4, and the unit sells for $10. What is the producer surplus on this unit?",
      "options": [
-      "Demand for sugar increases",
-      "Demand for sugar decreases",
-      "Supply of sugar decreases",
-      "No change in sugar demand"
+      "$4",
+      "$6",
+      "$10",
+      "$14"
      ],
      "answer": 1,
-     "explanation": "Complements are goods where a price increase in one leads to a decrease in demand for the other."
+     "explanation": "Producer surplus = the price received minus the seller's cost = $10 - $4 = $6."
     },
     {
      "question": "A price ceiling is only binding if it is set:",
@@ -555,26 +555,26 @@
      "explanation": "A binding price floor (minimum wage) creates a surplus of labor, which is defined as unemployment."
     },
     {
-     "question": "If demand is inelastic, raising the price of a good will:",
+     "question": "Total surplus is equal to:",
      "options": [
-      "Lower total revenue",
-      "Raise total revenue",
-      "Keep total revenue constant",
-      "Increase quantity demanded"
+      "Consumer surplus plus producer surplus",
+      "Consumer surplus minus producer surplus",
+      "Producer surplus plus tax revenue",
+      "Total revenue minus total cost"
      ],
-     "answer": 1,
-     "explanation": "When demand is inelastic, a price increase leads to a proportionately smaller drop in quantity, raising total revenue."
+     "answer": 0,
+     "explanation": "Total surplus = consumer surplus + producer surplus."
     },
     {
-     "question": "Deadweight loss from a tax occurs because:",
+     "question": "On a supply and demand graph, the area above the supply curve and below the price is:",
      "options": [
-      "Taxes are always too high",
-      "Beneficial trades no longer happen",
-      "Producers earn less profit",
-      "Consumers pay more money"
+      "Consumer surplus",
+      "Producer surplus",
+      "Deadweight loss",
+      "Total revenue"
      ],
      "answer": 1,
-     "explanation": "Deadweight loss represents the loss of surplus because trades that would have benefited both sides no longer occur."
+     "explanation": "Producer surplus is the area above the supply curve and below the price."
     },
     {
      "question": "A city sets a rent ceiling below the market equilibrium. What happens to the quantity of housing rented?",
@@ -599,15 +599,15 @@
      "explanation": "Tax incidence falls more heavily on the side of the market that is less elastic."
     },
     {
-     "question": "What is the primary economic consequence of a binding price floor set above equilibrium?",
+     "question": "A price floor is:",
      "options": [
-      "A shortage and rising prices",
-      "A surplus and falling prices",
-      "An increase in total surplus",
-      "A shift of the supply curve right"
+      "A legal maximum price",
+      "A legal minimum price",
+      "A tax paid by sellers",
+      "The price at which quantity demanded equals quantity supplied"
      ],
      "answer": 1,
-     "explanation": "A binding price floor above equilibrium causes a surplus, which puts downward pressure on the price."
+     "explanation": "A price floor is a legal minimum price. It only binds if it is set above the equilibrium price."
     },
     {
      "question": "Which area represents the total welfare lost to society due to a binding price control?",
@@ -643,15 +643,15 @@
      "explanation": "Tax incidence falls more heavily on the side of the market that is less elastic."
     },
     {
-     "question": "A binding price ceiling causes a shortage. Which area represents the deadweight loss?",
+     "question": "A buyer is willing to pay at most $50 for a jacket and pays $35. What is the consumer surplus?",
      "options": [
-      "The surplus transferred from consumers to producers",
-      "The lost gains from trades that no longer occur",
-      "The entire producer surplus remaining in the market",
-      "The difference between the ceiling and equilibrium price"
+      "$15",
+      "$35",
+      "$50",
+      "$85"
      ],
-     "answer": 1,
-     "explanation": "Deadweight loss is the surplus that disappears because trades that would have benefited both sides no longer happen."
+     "answer": 0,
+     "explanation": "Consumer surplus = the most a buyer is willing to pay minus the price paid = $50 - $35 = $15."
     },
     {
      "question": "If a market is in equilibrium, total surplus is:",
@@ -737,15 +737,15 @@
      "explanation": "The Coase theorem holds when property rights are clearly defined and bargaining costs are negligible."
     },
     {
-     "question": "A city fireworks show is excludable but not rival. It is a:",
+     "question": "A city fireworks show that anyone nearby can watch is neither excludable nor rival. It is a:",
      "options": [
       "Private good",
       "Public good",
       "Common resource",
       "Club good"
      ],
-     "answer": 3,
-     "explanation": "Club goods are excludable but not rival, like a streaming service or fireworks show."
+     "answer": 1,
+     "explanation": "Goods that are neither excludable nor rival, such as national defense or a city fireworks show, are public goods."
     },
     {
      "question": "A firm's production emits smoke harming neighbors. Which policy efficiently corrects this?",
@@ -781,15 +781,15 @@
      "explanation": "The theorem breaks down when transaction costs are high or many parties are involved, preventing costless bargaining."
     },
     {
-     "question": "An open-ocean fishery is a common resource because it is:",
+     "question": "A sandwich is both excludable and rival. It is a:",
      "options": [
-      "Excludable and rival",
-      "Excludable but not rival",
-      "Rival but not excludable",
-      "Neither excludable nor rival"
+      "Private good",
+      "Public good",
+      "Common resource",
+      "Club good"
      ],
-     "answer": 2,
-     "explanation": "Common resources are defined as rival but not excludable, such as fish in the open ocean."
+     "answer": 0,
+     "explanation": "Private goods are both excludable and rival, such as a sandwich."
     },
     {
      "question": "A streaming service is excludable but not rival. It is a:",
@@ -825,15 +825,15 @@
      "explanation": "Goods that are rival but not excludable are defined as common resources."
     },
     {
-     "question": "Why does a market with a negative externality produce too much output?",
+     "question": "Which statement best defines an externality?",
      "options": [
-      "Social cost is lower than private cost",
-      "Social cost is higher than private cost",
-      "Private benefit exceeds social benefit",
-      "Buyers have no information"
+      "A cost or benefit that falls on a third party and is not reflected in the market price",
+      "A tax paid by the seller of a good",
+      "A good that is neither excludable nor rival",
+      "A legal limit on the price of a good"
      ],
-     "answer": 1,
-     "explanation": "Negative externalities mean social cost exceeds private cost, leading to overproduction."
+     "answer": 0,
+     "explanation": "An externality is a cost or benefit that falls on a third party and is not reflected in the market price."
     },
     {
      "question": "Which policy moves output toward the efficient level for a positive externality?",
@@ -847,72 +847,79 @@
      "explanation": "Subsidies encourage production of goods with positive externalities to reach efficiency."
     },
     {
-     "question": "If property rights are clear and bargaining is costless, who holds the rights?",
+     "question": "If property rights are clearly defined and bargaining is costless, how does the choice of who holds the rights affect the efficient outcome?",
      "options": [
-      "It determines the efficient outcome",
-      "It does not affect efficiency",
+      "It decides whether the outcome is efficient",
+      "It does not change the efficient outcome",
       "It prevents all trade",
       "It only matters for public goods"
      ],
      "answer": 1,
-     "explanation": "The Coase theorem states the efficient outcome is reached regardless of who holds rights."
+     "explanation": "The Coase theorem says private parties can reach the efficient outcome no matter who holds the rights."
     },
     {
-     "question": "A good is excludable but not rival, like a streaming service. It is classified as:",
+     "question": "A good is rival when:",
      "options": [
-      "A private good",
-      "A public good",
-      "A club good",
-      "A common resource"
+      "One person's use reduces the amount available to others",
+      "People who do not pay can be kept from using it",
+      "No one can be kept from using it",
+      "It is provided free by the government"
      ],
-     "answer": 2,
-     "explanation": "Club goods are defined as excludable but not rival, such as streaming services."
+     "answer": 0,
+     "explanation": "A rival good is one whose use by one person reduces what is available to others, like a sandwich or fish in the ocean."
     },
     {
-     "question": "If a factory imposes pollution costs on neighbors, the market output is inefficient because:",
+     "question": "Which tool can move output toward the efficient level when there is a negative externality such as pollution?",
      "options": [
-      "Private cost exceeds social cost",
-      "Social cost exceeds private cost",
-      "Private benefit exceeds social benefit",
-      "Social benefit exceeds private benefit"
-     ],
-     "answer": 1,
-     "explanation": "Negative externalities mean social cost is higher than private cost, leading to overproduction."
-    },
-    {
-     "question": "The Coase theorem breaks down in practice primarily when:",
-     "options": [
-      "Property rights are clearly defined",
-      "Bargaining costs are zero",
-      "Transaction costs are high",
-      "Only two parties are involved"
-     ],
-     "answer": 2,
-     "explanation": "The theorem fails when transaction costs are high or many parties are involved."
-    },
-    {
-     "question": "Vaccinations create benefits for others. This positive externality leads the market to produce:",
-     "options": [
-      "Too much output",
-      "Too little output",
-      "The efficient level",
-      "No output at all"
+      "A subsidy for each unit produced",
+      "A cap-and-trade system",
+      "A price floor above equilibrium",
+      "Leaving property rights undefined"
      ],
      "answer": 1,
-     "explanation": "Positive externalities mean social benefit is higher than private benefit, so the market underproduces."
+     "explanation": "A Pigouvian tax or a cap-and-trade system moves output toward the efficient level for a negative externality."
     },
     {
-     "question": "Fish in the open ocean are a common resource because they are:",
+     "question": "A good is excludable when:",
      "options": [
-      "Excludable and rival",
-      "Excludable but not rival",
-      "Rival but not excludable",
-      "Neither excludable nor rival"
+      "One person's use leaves less for others",
+      "People who do not pay can be kept from using it",
+      "Everyone benefits equally from it",
+      "It is produced by the government"
      ],
-     "answer": 2,
-     "explanation": "Common resources are rival but not excludable, leading to the tragedy of the commons."
+     "answer": 1,
+     "explanation": "A good is excludable if people who do not pay can be prevented from using it."
+    },
+    {
+     "question": "Which of the following is an example of a positive externality?",
+     "options": [
+      "Smoke from a factory",
+      "Education, whose benefits spill over to others",
+      "Overfishing the open ocean",
+      "Noise from a nearby factory"
+     ],
+     "answer": 1,
+     "explanation": "Education and vaccination are positive externalities: the social benefit is higher than the private benefit."
+    },
+    {
+     "question": "Which problem is most closely linked with common resources such as fish in the open ocean?",
+     "options": [
+      "The free-rider problem",
+      "The tragedy of the commons",
+      "The Coase theorem",
+      "A binding price ceiling"
+     ],
+     "answer": 1,
+     "explanation": "Common resources are rival but not excludable, which leads to the tragedy of the commons."
     }
    ]
   }
- ]
+ ],
+ "review": {
+  "checked": 80,
+  "keys_fixed": 2,
+  "reworded": 5,
+  "replaced": 22,
+  "log": "demo/review_log.md"
+ }
 }

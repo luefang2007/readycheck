@@ -35,7 +35,7 @@ Practice testing itself is one of the best-supported study techniques (Roediger 
 
 ## What the verdicts guarantee
 
-These values are exact: they come from dynamic programming over every possible answer sequence (`js/sprt.js`). They were checked independently by a second implementation.
+These values are exact: they come from dynamic programming over every possible answer sequence. A separate implementation, `tools/verify_sprt.py`, checks them independently with exact fractions and a 200,000-student simulation per row; run `python tools/verify_sprt.py` and it ends with `ALL CLAIMS VERIFIED`.
 
 | true mastery | says Ready | says Review | Borderline | avg. questions | 5-question quiz says "pass" (≥ 4/5) |
 |---|---|---|---|---|---|
@@ -86,5 +86,5 @@ python tools/gen_bank.py demo/notes_microecon.md demo/bank.json --per-topic 20
 
 ## Limits
 
-- Questions are written by a language model. They can still be wrong even after the self-check, and the demo bank was proofread as well.
+- Questions are written by a language model and can be wrong. The model's self-check rejected none of the 80 demo questions. A proofread afterwards found 2 wrong answer keys and 5 ambiguous questions, and replaced 22 near-duplicates; see `demo/review_log.md`. That is why every question has a **"This question looks wrong — don't count it"** button: it removes the answer from the evidence.
 - Real questions differ in difficulty. The next step is to calibrate each question's difficulty from answer data, and to schedule retests with spaced repetition.

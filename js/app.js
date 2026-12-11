@@ -43,6 +43,7 @@ const S = {
   picked: null,
   waiting: false,
   log: [],
+  flagged: [],
   gen: { running: false, written: 0, kept: 0, rejected: 0 },
   demo: null,
 };
@@ -155,7 +156,9 @@ function bankGrew(t) {
 function genStat() {
   if (S.mode === 'demo' && S.demo) {
     const st = S.demo.stats || {};
-    return `Demo questions were written earlier today by ${esc(S.demo.model)} from the sample notes: ${st.kept ?? '?'} kept, ${st.failed_self_check ?? '?'} thrown out by the self-check.`;
+    const rv = S.demo.review;
+    const proof = rv ? ` A proofread then fixed ${rv.keys_fixed} wrong answer keys, reworded ${rv.reworded} questions and replaced ${rv.replaced} near-duplicates.` : '';
+    return `Demo questions were written earlier today by ${esc(S.demo.model)} from the sample notes (${st.kept ?? '?'} kept, ${st.failed_self_check ?? '?'} thrown out by the self-check).${proof}`;
   }
   if (S.mode === 'live') {
     const g = S.gen;
@@ -266,6 +269,23 @@ function pick(j) {
   render();
 }
 
+// The student thinks the question itself is wrong: undo its effect on the evidence and move on.
+function flagQuestion() {
+  if (S.picked === null || !S.q) return;
+  const t = S.topics[S.cur];
+  const last = S.log[S.log.length - 1];
+  if (!last || last.q !== S.q) return;
+  S.log.pop();
+  t.path.pop();
+  t.outcomes.pop();
+  t.n--;
+  if (last.ok) t.right--;
+  t.llr = t.path[t.path.length - 1];
+  t.verdict = decide(test, t.llr, t.n);
+  S.flagged.push({ topic: S.cur, q: S.q });
+  nextQuestion();
+}
+
 function advance() {
   const t = S.topics[S.cur];
   if (t.verdict) return nextTopic();
@@ -299,7 +319,7 @@ function retest() {
 }
 
 function restart() {
-  Object.assign(S, { screen: 'home', mode: null, topics: [], cur: 0, q: null, picked: null, waiting: false, log: [], error: null });
+  Object.assign(S, { screen: 'home', mode: null, topics: [], cur: 0, q: null, picked: null, waiting: false, log: [], flagged: [], error: null });
   render();
 }
 
@@ -381,7 +401,7 @@ function questionCard(t) {
         <div class="head">${good ? 'Right.' : `Not quite. The answer is ${KEYS[q.answer]}.`}</div>
         <div class="explain">${esc(q.explanation)}</div></div>
       ${t.verdict ? verdictBanner(t) : ''}
-      <div class="next-row"><span class="kbd">Enter = continue</span><button class="btn primary" id="next">${label} →</button></div>`;
+      <div class="next-row"><button class="linkbtn" id="flag" title="Removes this answer from the evidence">This question looks wrong — don't count it</button><button class="btn primary" id="next">${label} →</button></div>`;
   } else {
     below = `<div class="next-row"><span class="kbd">Keys 1–4 or A–D</span></div>`;
   }
@@ -455,6 +475,7 @@ function viewReport() {
       ${toReview ? '<button class="btn primary" id="retest">Retest the topics to review</button>' : ''}
       <button class="btn" id="restart">Start over</button>
     </div>
+    ${S.flagged.length ? `<p class="small muted" style="margin-top:16px">${S.flagged.length} question${S.flagged.length > 1 ? 's' : ''} flagged as wrong and not counted.</p>` : ''}
     <p class="small muted" id="genstat" style="margin-top:16px">${genStat()}</p>`;
 }
 
@@ -487,6 +508,7 @@ app.addEventListener('click', (e) => {
       nextQuestion();
     },
     next: advance,
+    flag: flagQuestion,
     retest,
     restart,
   };
