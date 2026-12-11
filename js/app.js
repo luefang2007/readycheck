@@ -1,6 +1,7 @@
-import { DEFAULTS, makeTest, update, decide, stepsTo, fixedEquivalent } from './sprt.js';
+import { DEFAULTS, makeTest, update, decide, stepsTo, fixedEquivalent, forecast } from './sprt.js';
 import { evidenceSVG } from './charts.js';
 import { engineStatus, extractTopics, writeQuestions, selfCheck } from './llm.js';
+import { reportHTML } from './report.js';
 
 const test = makeTest(DEFAULTS);
 const FIXED = fixedEquivalent(test); // shortest fixed quiz with the same guarantees (17 questions, pass at 14)
@@ -392,7 +393,7 @@ function viewHome() {
     <div>
       <h1>Know when you're ready.</h1>
       <p class="lede">Paste your notes. ReadyCheck quizzes you one topic at a time and stops as soon as the evidence is clear: <b>Ready</b>, or <b>Review this</b>.</p>
-      <div class="claim">A 4/5 on a 5-question quiz proves little: a student who knows only <b>60%</b> of a topic scores that well <b>34%</b> of the time. ReadyCheck gives that student a false "Ready" <b>under 5%</b> of the time.</div>
+      <div class="claim">A 4/5 on a 5-question quiz proves little: a student who knows only <b>60%</b> of a topic scores that well <b class="bad">34%</b> of the time. ReadyCheck gives that student a false "Ready" <b>under 5%</b> of the time.</div>
       <p class="muted small">Ready rules out knowing ${pct(test.p0)} or less: a student at or below that gets Ready at most 3.6% of the time. Review rules out ${pct(test.p1)} or more: at most 6.1% of the time. Most topics take 3–13 questions on average; a fixed test with the same guarantees needs ${FIXED.n}. <a href="proof.html">Why trust it →</a></p>
     </div>
     <div>
@@ -464,85 +465,84 @@ function questionCard(t) {
   } else {
     below = `<div class="next-row"><span class="kbd">Keys 1–4 or A–D</span></div>`;
   }
-  return `<div class="card">
-    <div class="qmeta"><span>Topic ${S.cur + 1} of ${S.topics.length} · <b>${esc(t.title)}</b></span><span>Question ${answered ? t.n : t.n + 1}</span></div>
+  return `<div class="card qcard">
+    <div class="qmeta"><span>${esc(t.title)}</span><span>Question ${answered ? t.n : t.n + 1}</span></div>
     <div class="qtext">${esc(q.question)}</div>
     <div class="opts">${opts}</div>
     ${below}
   </div>`;
 }
 
-function badge(t, i) {
-  if (t.verdict) return `<span class="badge ${t.verdict}">${VERDICT[t.verdict].short}</span>`;
-  if (i === S.cur) return `<span class="badge active">Now</span>`;
-  return `<span class="badge pending">${t.n ? `${t.n} asked` : 'Up next'}</span>`;
+// Topics as a row of steps above the question: where you are, and what each finished topic got.
+function stepper() {
+  const items = S.topics
+    .map((x, i) => {
+      let cls = '';
+      let st;
+      if (x.verdict) {
+        cls = x.verdict;
+        st = `${VERDICT[x.verdict].short} · ${x.n} asked`;
+      } else if (i === S.cur) {
+        cls = 'now';
+        st = x.n ? `Now · ${x.n} asked` : 'Now';
+      } else {
+        st = x.n ? `${x.n} asked` : 'Up next';
+      }
+      return `<li class="${cls}"><span class="t">${i + 1}. ${esc(x.title)}</span>${st}</li>`;
+    })
+    .join('');
+  return `<ol class="tsteps" style="--n:${S.topics.length}">${items}</ol>`;
 }
 
 function evidencePanel(t) {
   let status;
   if (t.verdict) {
-    status = `<b>${VERDICT[t.verdict].title}</b> after ${t.n} questions (${t.right} of ${t.n} right).`;
-  } else if (t.n === 0) {
-    status = `A right answer moves the line up a little; a wrong answer moves it down a lot.`;
+    status = `<b>${VERDICT[t.verdict].title}</b> after ${t.n} questions, ${t.right} right.`;
   } else {
     const st = stepsTo(test, t.llr);
-    status = `<b>${st.right}</b> more right in a row → Ready &nbsp;·&nbsp; <b>${st.wrong}</b> wrong in a row → Review`;
+    status = `<div><b>${st.right}</b> ${t.n ? 'more ' : ''}right in a row → Ready</div><div><b>${st.wrong}</b> wrong in a row → Review</div>`;
   }
-  const list = S.topics.map((x, i) => `<li class="${i === S.cur ? 'active' : ''}"><span>${i + 1}. ${esc(x.title)}</span>${badge(x, i)}</li>`).join('');
-  return `<h3>Evidence on this topic</h3>
-    ${evidenceSVG(test, t.path, { outcomes: t.outcomes, verdict: t.verdict })}
-    <div class="status">${status}</div>
-    <ul class="topics">${list}</ul>
-    <p class="small muted" id="genstat">${genStat()}</p>`;
+  let fc = '';
+  if (!t.verdict) {
+    const f = forecast(test, t.n, t.right, null);
+    fc = `<div class="ev-forecast"><span class="kicker">Forecast</span> Ready <b>${pct(f.ready)}</b> · Review <b>${pct(f.review)}</b> · Borderline <b>${pct(f.borderline)}</b> · about <b>${f.meanMore.toFixed(1)}</b> more questions<div class="ev-note">Exact, from your answers so far: each next answer is right with chance (right + 1) / (asked + 2).</div></div>`;
+  }
+  const live = S.mode === 'live' && !S.waiting ? `<p class="small muted" id="genstat">${genStat()}</p>` : '';
+  return `<div class="kicker ev-kicker">Evidence · topic ${S.cur + 1} of ${S.topics.length}</div>
+    <div class="ev-status">${status}</div>
+    ${evidenceSVG(test, t.path, { outcomes: t.outcomes, verdict: t.verdict, fan: t.verdict ? null : 'predictive', compact: true, width: 368, height: 290 })}
+    ${fc}
+    <div class="ev-legend">Navy line = your answers (dot = right, ring = wrong, big dot = where you are now) · strands = every move the test can still make, darker = more likely given your answers · dot area = chance the test stops there</div>
+    ${live}`;
 }
 
 function viewQuiz() {
   const t = S.topics[S.cur];
-  return `<section class="quiz"><div>${questionCard(t)}</div><aside class="card evidence">${evidencePanel(t)}</aside></section>`;
+  return `<section class="quiz">${stepper()}<div>${questionCard(t)}</div><aside class="evidence">${evidencePanel(t)}</aside></section>`;
 }
 
 function viewReport() {
-  const total = S.topics.reduce((s, t) => s + t.n, 0);
-  const ready = S.topics.filter((t) => t.verdict === 'ready').length;
-  const fixedTotal = FIXED.n * S.topics.length;
-  const saved = Math.max(0, 1 - total / fixedTotal);
-  const cards = S.topics
-    .map((t, i) => {
-      const missed = S.log.filter((e) => e.topic === i && !e.ok);
-      const reread = sourceLines(missed.flatMap((e) => e.q.lines || []));
-      const rereadHtml = reread.length
-        ? `<div class="reread"><b>Re-read these lines from your notes</b><ol>${reread
-            .map((l) => `<li>${esc(cleanLine(l.text))}</li>`)
-            .join('')}</ol></div>`
-        : '';
-      const list = missed.length
-        ? `<ul class="missed">${missed
-            .map((e) => `<li>${esc(e.q.question)}<br><span class="ans">${KEYS[e.q.answer]}. ${esc(e.q.options[e.q.answer])}</span> — <span class="muted">${esc(e.q.explanation)}</span></li>`)
-            .join('')}</ul>`
-        : '<p class="small muted">No misses on this topic.</p>';
-      return `<div class="tcard">
-        <h3><span>${esc(t.title)}</span><span class="badge ${t.verdict}">${VERDICT[t.verdict].short}</span></h3>
-        <p class="small muted">${t.n} questions · ${t.right} right. ${VERDICT[t.verdict].line(t)}</p>
-        ${evidenceSVG(test, t.path, { outcomes: t.outcomes, verdict: t.verdict, width: 520, height: 190 })}
-        ${rereadHtml}
-        ${list}
-      </div>`;
-    })
-    .join('');
-  const toReview = S.topics.some((t) => t.verdict !== 'ready');
-  return `<h1>Your readiness report</h1>
-    <div class="summary">
-      <div class="stat"><div class="n">${ready} of ${S.topics.length}</div><div class="muted">topics ready</div></div>
-      <div class="stat"><div class="n">${total}</div><div class="muted">questions answered</div></div>
-      <div class="stat"><div class="n">${pct(saved)}</div><div class="muted">fewer questions than a fixed test with the same guarantees (${fixedTotal})</div></div>
-    </div>
-    <div class="tcards">${cards}</div>
-    <div class="row" style="margin-top:24px">
-      ${toReview ? '<button class="btn primary" id="retest">Retest the topics to review</button>' : ''}
-      <button class="btn" id="restart">Start over</button>
-    </div>
-    ${S.flagged.length ? `<p class="small muted" style="margin-top:16px">${S.flagged.length} question${S.flagged.length > 1 ? 's' : ''} flagged as wrong and not counted.</p>` : ''}
-    <p class="small muted" id="genstat" style="margin-top:16px">${genStat()}</p>`;
+  return reportHTML({
+    test, fixed: FIXED, topics: S.topics, log: S.log, flagged: S.flagged, sources: S.sources,
+    audit: S.audit || null, demo: S.demo, mode: S.mode, VERDICT, genStat: genStat(),
+  });
+}
+
+// The whole check as JSON: test settings, every answer and each topic's evidence path.
+function exportData() {
+  const data = {
+    app: 'ReadyCheck', exported: new Date().toISOString(), mode: S.mode,
+    test: { ...test },
+    topics: S.topics.map((t) => ({ title: t.title, verdict: t.verdict, n: t.n, right: t.right, path: t.path, outcomes: t.outcomes })),
+    answers: S.log.map((e) => ({ topic: e.topic, question: e.q.question, options: e.q.options, answer: e.q.answer, picked: e.picked, ok: e.ok, lines: e.q.lines || [] })),
+    flagged: S.flagged.map((e) => ({ topic: e.topic, question: e.q.question })),
+  };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: 'readycheck-report.json' });
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
 function render() {
@@ -577,6 +577,8 @@ app.addEventListener('click', (e) => {
     flag: flagQuestion,
     retest,
     restart,
+    'print-report': () => window.print(),
+    'export-data': exportData,
   };
   if (actions[b.id]) actions[b.id]();
 });

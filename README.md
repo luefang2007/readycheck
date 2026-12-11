@@ -42,7 +42,15 @@ Practice testing itself is one of the best-supported study techniques (Roediger 
      - **Review** rules out mastery of 90% or more: a student at or above 90% gets Review at most 6.1% of the time.
      - Design targets: α = 0.05 (false Ready), β = 0.10 (false Review). Between 60% and 90% either verdict can happen; see the table below.
    - A wrong answer counts 3.4 times a right one, because a student who really knows 90% rarely misses.
-4. **Report.** You get a verdict per topic, the questions you missed with explanations, and a retest of the topics that need review.
+   - **Live forecast.** Beside every question, the evidence chart draws every move the test can still make. Each strand's tone is its exact probability, given your answers so far (Laplace's rule: the next answer is right with chance (right + 1) / (asked + 2)). The panel prints the exact chance of ending Ready, Review or Borderline and the expected number of questions left.
+4. **Technical report.** Each topic gets:
+   - its verdict and guarantee;
+   - a Bayesian estimate of your accuracy with a 90% credible interval, and the same estimate corrected for guessing;
+   - the likelihood ratio of your answers;
+   - the exact chance this test gives each verdict at your level;
+   - the lines of your notes to re-read.
+
+   A line-by-line map shows which parts of your notes held up. A chart places every topic on the test's operating curve, and a method appendix gives every constant. The report prints to PDF and exports its data as JSON. `tools/verify_report_stats.py`, written independently by a different model, reproduces the report's numbers: 48 of 48 forecast and operating-curve values and 35 of 35 posterior and evidence values agree to 6 decimals.
 
 ## What the verdicts guarantee
 
@@ -68,6 +76,16 @@ The shortest fixed-length quiz with the same guarantees needs **17 questions** (
 
 The *Why trust it* page (`proof.html`) reruns these numbers live in the browser and animates simulated students.
 
+## For instructors (simulated)
+
+`class.html` shows the same notes marked by a whole class: one row per line of the notes, one column per student. It names the lines to teach again.
+
+- **Simulated students only.** No real class has used this page. `tools/sim_class.py` (seeded) simulates 120 students taking the real check: the demo bank, the line rotation and the app's stopping rule. Together they gave 5,269 answers, 43.9 per student; a fixed test with the same error limits takes 68.
+- **Counting.** For each note line, only each student's first answer on that line counts. A question that cites two lines counts on both.
+- **Naming rule.** A line is named if it is missed more often than the other lines: a one-sided Fisher exact test, Holm-corrected at 5% across the 27 lines. Overall, 603 of 2,940 first answers were wrong (20.5%).
+- **Result.** It names 3 lines: 12 (38 of 113 missed), 15 (37 of 108) and 23 (57 of 111).
+- **Check.** The simulation builds 9 lines to be harder than average. The rule names 3 of those 9 and none of the other 18. In other words, it finds some of the harder lines, with no false alarms; it does not find all of them.
+
 ## Run it
 
 You need Python 3 and a browser. For live question writing you also need [Ollama](https://ollama.com) with `qwen3.8:27b`.
@@ -85,18 +103,35 @@ To regenerate the demo bank:
 python tools/gen_bank.py demo/notes_microecon.md demo/bank.json --per-topic 20
 ```
 
+## How it was built
+
+One person built this at the hackathon (first commit 10:58), directing a pipeline of AI models:
+
+- **One orchestrating Claude Code session** split the work by file, integrated it, and tested every screen in a browser before each commit.
+- **Five more Claude Code sessions** built parts in parallel: the *Why trust it* page, the demo video, the deck, the evidence chart and the technical report.
+- **A local task queue** (an MCP server with one lane per model) sent independent checks to other models.
+  - Codex wrote both verification scripts from the written spec alone, without seeing this code.
+  - Gemini drafted the pitch Q&A.
+- **On the laptop**, `qwen3.8:27b` wrote the demo questions and `gemma4:31b` audited them blind.
+
+Every number has a second implementation from a different model, and every question has a second reader from a different model family.
+
 ## Files
 
 | path | what |
 |---|---|
 | `js/sprt.js` | the stopping rule, simulation and fixed-test comparison |
 | `js/llm.js`, `prompts.json` | local-model calls; prompts and JSON schemas are shared with `tools/gen_bank.py` |
-| `js/app.js`, `js/charts.js` | the quiz app and the evidence chart |
+| `js/app.js`, `js/charts.js` | the quiz app, the evidence chart (every remaining path, toned by its exact probability) and the operating-curve chart |
+| `js/report.js`, `js/stats.js` | the technical report: posterior intervals, likelihood ratios, notes map, method appendix |
 | `proof.html`, `js/proof.js` | *Why trust it*: live simulations |
-| `demo/` | sample notes, the demo question bank, the proofread log, the second-model audit (`audit.json`) and each question's source line (`sources.json`) |
+| `class.html`, `js/class.js` | *For instructors*: a simulated class on the same notes, and the lines to teach again |
+| `demo/` | sample notes, the demo question bank, the proofread log, the second-model audit (`audit.json`), each question's source line (`sources.json`) and the simulated class (`class.json`) |
 | `tools/verify_sprt.py` | independent check of every number in the guarantees table |
+| `tools/verify_report_stats.py` | independent reference values for the forecast, operating curve and posterior statistics |
 | `tools/audit_bank.py` | blind second-model audit of a question bank (needs `gemma4:31b` in Ollama) |
 | `tools/gen_bank.py` | writes a question bank from notes with the same prompts as the app |
+| `tools/sim_class.py` | simulates the class behind `class.html` (writes `demo/class.json`) |
 | `tools/record_demo.py` | records the demo video and deck screenshots, hands-free |
 | `deck/` | pitch deck (`ReadyCheck_deck.pdf`), built from `deck.html` by `deck/build.py` |
 | `video/` | the demo video |

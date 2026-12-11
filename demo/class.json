@@ -1,0 +1,1331 @@
+{
+ "about": "A simulated class taking the ReadyCheck demo. No real students.",
+ "generated_by": "tools/sim_class.py",
+ "seed": 20261211,
+ "students": 120,
+ "model": {
+  "chance_right": "student level + average difficulty of the note lines the question tests, clipped to [0.05, 0.98]",
+  "level": "uniform between 0.55 and 0.95",
+  "difficulty": "normal, mean 0, standard deviation 0.12"
+ },
+ "counting": "Per line, only each student's first answer on that line is counted. A question that cites two lines counts on both.",
+ "flag_rule": "A line is named if it is missed more often than the other lines: one-sided Fisher exact test on first answers, Holm-corrected across the 27 lines that were asked, at 5%.",
+ "test": {
+  "p0": 0.6,
+  "p1": 0.9,
+  "alpha": 0.05,
+  "beta": 0.1,
+  "maxQ": 20
+ },
+ "totals": {
+  "answers": 5269,
+  "mean_per_student": 43.9,
+  "fixed_test": {
+   "n": 17,
+   "k": 14
+  },
+  "fixed_per_student": 68,
+  "fixed_total": 8160,
+  "first_answers": 2940,
+  "first_answers_wrong": 603,
+  "share_wrong_overall": 0.2051,
+  "lines": 27,
+  "lines_asked": 27,
+  "untagged_questions": 0
+ },
+ "flagged": [
+  12,
+  15,
+  23
+ ],
+ "check": {
+  "what": "By construction every line has a known difficulty. A named line is a false alarm if it is not harder than the average line (difficulty >= 0).",
+  "named": 3,
+  "false_alarms": 0,
+  "harder_than_average_lines": 9,
+  "class_mean_chance_right": 0.8031
+ },
+ "topics": [
+  {
+   "title": "Supply, Demand, and Equilibrium",
+   "ready": 72,
+   "borderline": 26,
+   "review": 22
+  },
+  {
+   "title": "Price Elasticity of Demand",
+   "ready": 68,
+   "borderline": 14,
+   "review": 38
+  },
+  {
+   "title": "Surplus, Controls, and Taxes",
+   "ready": 47,
+   "borderline": 21,
+   "review": 52
+  },
+  {
+   "title": "Externalities and Public Goods",
+   "ready": 37,
+   "borderline": 20,
+   "review": 63
+  }
+ ],
+ "lines": [
+  {
+   "id": 1,
+   "section": 1,
+   "section_title": "1. Supply, demand and market equilibrium",
+   "text": "Law of demand: other things equal, when the price of a good rises, the quantity demanded falls. A change in the good's own price is a movement *along* the demand curve.",
+   "questions": 3,
+   "asked": 114,
+   "wrong": 19,
+   "share_wrong": 0.1667,
+   "p_value": 0.878,
+   "flagged": false,
+   "true_mean": 0.7998,
+   "difficulty": 0.0104
+  },
+  {
+   "id": 2,
+   "section": 1,
+   "section_title": "1. Supply, demand and market equilibrium",
+   "text": "The whole demand curve *shifts* when something other than the good's own price changes: income, tastes, prices of related goods, expectations, or the number of buyers.",
+   "questions": 3,
+   "asked": 115,
+   "wrong": 18,
+   "share_wrong": 0.1565,
+   "p_value": 0.928,
+   "flagged": false,
+   "true_mean": 0.8026,
+   "difficulty": 0.0132
+  },
+  {
+   "id": 3,
+   "section": 1,
+   "section_title": "1. Supply, demand and market equilibrium",
+   "text": "Normal goods: demand rises when income rises. Inferior goods: demand falls when income rises (for example instant noodles or long-distance bus rides).",
+   "questions": 2,
+   "asked": 109,
+   "wrong": 15,
+   "share_wrong": 0.1376,
+   "p_value": 0.976,
+   "flagged": false,
+   "true_mean": 0.8985,
+   "difficulty": 0.1255
+  },
+  {
+   "id": 4,
+   "section": 1,
+   "section_title": "1. Supply, demand and market equilibrium",
+   "text": "Substitutes: if the price of one rises, demand for the other rises (coffee and tea). Complements: if the price of one rises, demand for the other falls (printers and ink cartridges).",
+   "questions": 2,
+   "asked": 116,
+   "wrong": 20,
+   "share_wrong": 0.1724,
+   "p_value": 0.843,
+   "flagged": false,
+   "true_mean": 0.8997,
+   "difficulty": 0.1272
+  },
+  {
+   "id": 5,
+   "section": 1,
+   "section_title": "1. Supply, demand and market equilibrium",
+   "text": "Law of supply: when the price rises, the quantity supplied rises. Supply shifts with input prices, technology, expectations and the number of sellers.",
+   "questions": 5,
+   "asked": 114,
+   "wrong": 18,
+   "share_wrong": 0.1579,
+   "p_value": 0.922,
+   "flagged": false,
+   "true_mean": 0.8173,
+   "difficulty": 0.0279
+  },
+  {
+   "id": 6,
+   "section": 1,
+   "section_title": "1. Supply, demand and market equilibrium",
+   "text": "Equilibrium is where quantity demanded equals quantity supplied. Above the equilibrium price there is a surplus (excess supply) and the price tends to fall; below it there is a shortage and the price tends to rise.",
+   "questions": 3,
+   "asked": 114,
+   "wrong": 22,
+   "share_wrong": 0.193,
+   "p_value": 0.665,
+   "flagged": false,
+   "true_mean": 0.8183,
+   "difficulty": 0.0289
+  },
+  {
+   "id": 7,
+   "section": 1,
+   "section_title": "1. Supply, demand and market equilibrium",
+   "text": "Demand increases → equilibrium price and quantity both rise. Supply increases → price falls and quantity rises. When demand and supply shift at the same time, the effect on either price or quantity is ambiguous unless you know the sizes of the shifts.",
+   "questions": 5,
+   "asked": 117,
+   "wrong": 17,
+   "share_wrong": 0.1453,
+   "p_value": 0.964,
+   "flagged": false,
+   "true_mean": 0.8988,
+   "difficulty": 0.1259
+  },
+  {
+   "id": 8,
+   "section": 2,
+   "section_title": "2. Price elasticity of demand",
+   "text": "Price elasticity of demand = % change in quantity demanded ÷ % change in price (reported as a positive number).",
+   "questions": 4,
+   "asked": 110,
+   "wrong": 13,
+   "share_wrong": 0.1182,
+   "p_value": 0.995,
+   "flagged": false,
+   "true_mean": 0.8253,
+   "difficulty": 0.0359
+  },
+  {
+   "id": 9,
+   "section": 2,
+   "section_title": "2. Price elasticity of demand",
+   "text": "Elastic: greater than 1. Inelastic: less than 1. Unit elastic: exactly 1.",
+   "questions": 4,
+   "asked": 111,
+   "wrong": 6,
+   "share_wrong": 0.0541,
+   "p_value": 1.0,
+   "flagged": false,
+   "true_mean": 0.9379,
+   "difficulty": 0.1955
+  },
+  {
+   "id": 10,
+   "section": 2,
+   "section_title": "2. Price elasticity of demand",
+   "text": "Midpoint method: % change = change ÷ average of the starting and ending values, so the answer is the same in both directions.",
+   "questions": 1,
+   "asked": 112,
+   "wrong": 22,
+   "share_wrong": 0.1964,
+   "p_value": 0.63,
+   "flagged": false,
+   "true_mean": 0.7932,
+   "difficulty": 0.0038
+  },
+  {
+   "id": 11,
+   "section": 2,
+   "section_title": "2. Price elasticity of demand",
+   "text": "Demand is more elastic when close substitutes exist, when the good is a luxury rather than a necessity, when the market is defined narrowly (a single brand rather than \"food\"), when buyers have more time to adjust, and when the good takes a large share of the budget.",
+   "questions": 6,
+   "asked": 114,
+   "wrong": 13,
+   "share_wrong": 0.114,
+   "p_value": 0.997,
+   "flagged": false,
+   "true_mean": 0.8734,
+   "difficulty": 0.0909
+  },
+  {
+   "id": 12,
+   "section": 2,
+   "section_title": "2. Price elasticity of demand",
+   "text": "Total revenue = price × quantity. If demand is inelastic, raising the price raises total revenue. If demand is elastic, raising the price lowers total revenue. Revenue is at its maximum where demand is unit elastic.",
+   "questions": 5,
+   "asked": 113,
+   "wrong": 38,
+   "share_wrong": 0.3363,
+   "p_value": 0.000622,
+   "flagged": true,
+   "true_mean": 0.7211,
+   "difficulty": -0.0683
+  },
+  {
+   "id": 13,
+   "section": 2,
+   "section_title": "2. Price elasticity of demand",
+   "text": "Example: a 10% rise in the price of a campus parking permit cuts the number of permits sold by 2%. Elasticity = 0.2, so demand is inelastic and the university's permit revenue rises.",
+   "questions": 1,
+   "asked": 115,
+   "wrong": 34,
+   "share_wrong": 0.2957,
+   "p_value": 0.012,
+   "flagged": false,
+   "true_mean": 0.7052,
+   "difficulty": -0.0842
+  },
+  {
+   "id": 14,
+   "section": 2,
+   "section_title": "2. Price elasticity of demand",
+   "text": "Income elasticity is positive for normal goods and negative for inferior goods. Cross-price elasticity is positive for substitutes and negative for complements.",
+   "questions": 2,
+   "asked": 113,
+   "wrong": 11,
+   "share_wrong": 0.0973,
+   "p_value": 0.999,
+   "flagged": false,
+   "true_mean": 0.8602,
+   "difficulty": 0.0747
+  },
+  {
+   "id": 15,
+   "section": 3,
+   "section_title": "3. Surplus, price controls and taxes",
+   "text": "Consumer surplus = the most a buyer is willing to pay minus the price actually paid (the area under the demand curve and above the price).",
+   "questions": 2,
+   "asked": 108,
+   "wrong": 37,
+   "share_wrong": 0.3426,
+   "p_value": 0.000487,
+   "flagged": true,
+   "true_mean": 0.6804,
+   "difficulty": -0.109
+  },
+  {
+   "id": 16,
+   "section": 3,
+   "section_title": "3. Surplus, price controls and taxes",
+   "text": "Producer surplus = the price received minus the seller's cost (the area above the supply curve and below the price).",
+   "questions": 2,
+   "asked": 104,
+   "wrong": 13,
+   "share_wrong": 0.125,
+   "p_value": 0.989,
+   "flagged": false,
+   "true_mean": 0.8938,
+   "difficulty": 0.1185
+  },
+  {
+   "id": 17,
+   "section": 3,
+   "section_title": "3. Surplus, price controls and taxes",
+   "text": "Total surplus = consumer surplus + producer surplus. A competitive market at equilibrium maximizes total surplus.",
+   "questions": 2,
+   "asked": 107,
+   "wrong": 32,
+   "share_wrong": 0.2991,
+   "p_value": 0.0122,
+   "flagged": false,
+   "true_mean": 0.6531,
+   "difficulty": -0.1363
+  },
+  {
+   "id": 18,
+   "section": 3,
+   "section_title": "3. Surplus, price controls and taxes",
+   "text": "A price ceiling is a legal maximum price. It only binds if it is set below the equilibrium price, and then it causes a shortage (for example rent control).",
+   "questions": 4,
+   "asked": 103,
+   "wrong": 24,
+   "share_wrong": 0.233,
+   "p_value": 0.273,
+   "flagged": false,
+   "true_mean": 0.779,
+   "difficulty": -0.0104
+  },
+  {
+   "id": 19,
+   "section": 3,
+   "section_title": "3. Surplus, price controls and taxes",
+   "text": "A price floor is a legal minimum price. It only binds if it is set above the equilibrium price, and then it causes a surplus (for example a minimum wage above the market wage creates a surplus of labor, which is unemployment).",
+   "questions": 4,
+   "asked": 102,
+   "wrong": 11,
+   "share_wrong": 0.1078,
+   "p_value": 0.997,
+   "flagged": false,
+   "true_mean": 0.8963,
+   "difficulty": 0.1222
+  },
+  {
+   "id": 20,
+   "section": 3,
+   "section_title": "3. Surplus, price controls and taxes",
+   "text": "Binding price controls and taxes create deadweight loss: surplus that disappears because trades that would have benefited both sides no longer happen.",
+   "questions": 4,
+   "asked": 108,
+   "wrong": 29,
+   "share_wrong": 0.2685,
+   "p_value": 0.0648,
+   "flagged": false,
+   "true_mean": 0.7521,
+   "difficulty": -0.0373
+  },
+  {
+   "id": 21,
+   "section": 3,
+   "section_title": "3. Surplus, price controls and taxes",
+   "text": "Tax incidence: the burden of a tax falls more heavily on the side of the market that is less elastic, no matter which side legally pays the tax.",
+   "questions": 4,
+   "asked": 108,
+   "wrong": 26,
+   "share_wrong": 0.2407,
+   "p_value": 0.206,
+   "flagged": false,
+   "true_mean": 0.7519,
+   "difficulty": -0.0375
+  },
+  {
+   "id": 22,
+   "section": 4,
+   "section_title": "4. Externalities and public goods",
+   "text": "An externality is a cost or benefit that falls on a third party and is not reflected in the market price.",
+   "questions": 2,
+   "asked": 101,
+   "wrong": 30,
+   "share_wrong": 0.297,
+   "p_value": 0.0166,
+   "flagged": false,
+   "true_mean": 0.8797,
+   "difficulty": 0.0989
+  },
+  {
+   "id": 23,
+   "section": 4,
+   "section_title": "4. Externalities and public goods",
+   "text": "Negative externality (for example factory pollution): social cost is higher than private cost, so the market produces too much. A Pigouvian tax equal to the external cost per unit, or a cap-and-trade system, moves output toward the efficient level.",
+   "questions": 4,
+   "asked": 111,
+   "wrong": 57,
+   "share_wrong": 0.5135,
+   "p_value": 1.74e-13,
+   "flagged": true,
+   "true_mean": 0.5296,
+   "difficulty": -0.2598
+  },
+  {
+   "id": 24,
+   "section": 4,
+   "section_title": "4. Externalities and public goods",
+   "text": "Positive externality (for example vaccination or education): social benefit is higher than private benefit, so the market produces too little. A subsidy moves output toward the efficient level.",
+   "questions": 3,
+   "asked": 102,
+   "wrong": 20,
+   "share_wrong": 0.1961,
+   "p_value": 0.631,
+   "flagged": false,
+   "true_mean": 0.8246,
+   "difficulty": 0.0352
+  },
+  {
+   "id": 25,
+   "section": 4,
+   "section_title": "4. Externalities and public goods",
+   "text": "Coase theorem: if property rights are clearly defined and bargaining is costless, private parties can reach the efficient outcome no matter who holds the rights. It breaks down when transaction costs are high or many parties are involved.",
+   "questions": 3,
+   "asked": 100,
+   "wrong": 20,
+   "share_wrong": 0.2,
+   "p_value": 0.592,
+   "flagged": false,
+   "true_mean": 0.7447,
+   "difficulty": -0.0447
+  },
+  {
+   "id": 26,
+   "section": 4,
+   "section_title": "4. Externalities and public goods",
+   "text": "Goods are classified by whether they are excludable and rival. Private goods are both (a sandwich). Public goods are neither (national defense, a city fireworks show). Common resources are rival but not excludable (fish in the open ocean), which leads to the tragedy of the commons. Club goods are excludable but not rival (a streaming service).",
+   "questions": 8,
+   "asked": 98,
+   "wrong": 17,
+   "share_wrong": 0.1735,
+   "p_value": 0.819,
+   "flagged": false,
+   "true_mean": 0.8002,
+   "difficulty": 0.0108
+  },
+  {
+   "id": 27,
+   "section": 4,
+   "section_title": "4. Externalities and public goods",
+   "text": "Free-rider problem: people can enjoy a public good without paying for it, so private markets provide too little of it.",
+   "questions": 1,
+   "asked": 101,
+   "wrong": 21,
+   "share_wrong": 0.2079,
+   "p_value": 0.512,
+   "flagged": false,
+   "true_mean": 0.8481,
+   "difficulty": 0.0606
+  }
+ ],
+ "matrix_legend": {
+  "0": "not asked",
+  "1": "first answer right",
+  "2": "first answer wrong"
+ },
+ "matrix_note": "one string per note line, one character per student; students are in column order: most Ready topics first, then fewest Review topics, then fewest misses",
+ "matrix": [
+  "111111111111111121111112111111111111111111111111112111221111111111211211211111121212111021111111022112121010111021210121",
+  "111111111112111211111111211111111111111111111111121111111111111111111112011112211121111021121111211111122111112002120122",
+  "111101111112111111111111211111111111110111111111111110211111111211111112011111121111111011121110211111122111102002120022",
+  "111111111111111111211111111112111111111111111111111111111111111111121111212121222111121111121111211221110012111221020221",
+  "111111111111121111211111111111112111111111121121211111111111121111112111012111111111111211112111012111202212121001011112",
+  "111111111211111111111111111122111111111112112112111111112111111112121112011211111111211211111122011211120012121102012112",
+  "111111111121111111111111111111112112111111211111111111111111111211111211012221111111111011212112011112112211111211211111",
+  "111111111111111111111111111111111111111121211111111101112111201111111111101111112122111202011110101112001121112121101111",
+  "111111111111111111111111111111111111111111111111111101111111101111111111101111111121111202011110101111001211121111121111",
+  "111111111111111211121221211121111111111121111221111201112121101111111112101111111111211101111112101211001112111110222221",
+  "111111111111111111111111111111111211111111111111111121111111101112111112111111121111111001011122102111221111211211101211",
+  "111111111111121121111111112211111111221101111111122101121211221111211121121112121212212021012220221222202212121212201111",
+  "111111221111112111111111111222111111121121122111112222111111221111111111121111211221121221211120101121002121211222201112",
+  "111111111111111211111111111111111111111101111111111101111111101111111111101111112211211102211110121111021111111122111121",
+  "111211111111111111121111212111110110012112111212111111111102112220121111212102111212222102022221012011121112112020222222",
+  "111111111111111111111111111111111110111111121111111111211111111211111101110100111111112100200021210021001121112212101201",
+  "221111111112111121121112111212210110012122112111212112121121111112211121111120121111111120010011010211221111221010202121",
+  "111111111112111121111111211111122120211111122111211111122121111111111201220100121111221100010021110211011122111110001002",
+  "111111111111111111111111111111112110011111111111111111121121111111111101110202101121111110002111012012012101111000101102",
+  "112112121111211111111111121211120112011111121111121111111202112121111122112100121111121121020211210021012111111122021201",
+  "111111111111111111112211111111120112221111111111111111101111112112122122120221111111111102220012210011221111211020202101",
+  "111111211121111111111111121121111201211112112111111112211210211012102211111021212020111220100001220221112212001210210001",
+  "111111212111121112112221112111211221212221222121121112212222222012102211121211012222111222222021122022212222011210122001",
+  "111111111111111111111112111111211101111111111111111111111020111221120011211112011212211102102021110001211012201002120201",
+  "111111111111111111111111111111011121111111111111111111111000112121120012111211012010122012100201202001121221022102110021",
+  "111111111111111111111111112111011101111111111111111111111002121221202011111011121010111001100002100201111021002220112221",
+  "111111111111111111112111111111011201111121111111111111121100111011100211112011212021111001120202100022221011221021211102"
+ ],
+ "column_students": [
+  {
+   "id": 58,
+   "ready": 4,
+   "borderline": 0,
+   "review": 0,
+   "answers": 36
+  },
+  {
+   "id": 60,
+   "ready": 4,
+   "borderline": 0,
+   "review": 0,
+   "answers": 36
+  },
+  {
+   "id": 73,
+   "ready": 4,
+   "borderline": 0,
+   "review": 0,
+   "answers": 36
+  },
+  {
+   "id": 101,
+   "ready": 4,
+   "borderline": 0,
+   "review": 0,
+   "answers": 36
+  },
+  {
+   "id": 120,
+   "ready": 4,
+   "borderline": 0,
+   "review": 0,
+   "answers": 36
+  },
+  {
+   "id": 10,
+   "ready": 4,
+   "borderline": 0,
+   "review": 0,
+   "answers": 40
+  },
+  {
+   "id": 35,
+   "ready": 4,
+   "borderline": 0,
+   "review": 0,
+   "answers": 40
+  },
+  {
+   "id": 41,
+   "ready": 4,
+   "borderline": 0,
+   "review": 0,
+   "answers": 40
+  },
+  {
+   "id": 47,
+   "ready": 4,
+   "borderline": 0,
+   "review": 0,
+   "answers": 40
+  },
+  {
+   "id": 69,
+   "ready": 4,
+   "borderline": 0,
+   "review": 0,
+   "answers": 40
+  },
+  {
+   "id": 79,
+   "ready": 4,
+   "borderline": 0,
+   "review": 0,
+   "answers": 40
+  },
+  {
+   "id": 25,
+   "ready": 4,
+   "borderline": 0,
+   "review": 0,
+   "answers": 44
+  },
+  {
+   "id": 30,
+   "ready": 4,
+   "borderline": 0,
+   "review": 0,
+   "answers": 44
+  },
+  {
+   "id": 37,
+   "ready": 4,
+   "borderline": 0,
+   "review": 0,
+   "answers": 44
+  },
+  {
+   "id": 105,
+   "ready": 4,
+   "borderline": 0,
+   "review": 0,
+   "answers": 44
+  },
+  {
+   "id": 44,
+   "ready": 4,
+   "borderline": 0,
+   "review": 0,
+   "answers": 52
+  },
+  {
+   "id": 78,
+   "ready": 4,
+   "borderline": 0,
+   "review": 0,
+   "answers": 52
+  },
+  {
+   "id": 9,
+   "ready": 3,
+   "borderline": 1,
+   "review": 0,
+   "answers": 44
+  },
+  {
+   "id": 87,
+   "ready": 3,
+   "borderline": 1,
+   "review": 0,
+   "answers": 44
+  },
+  {
+   "id": 107,
+   "ready": 3,
+   "borderline": 1,
+   "review": 0,
+   "answers": 48
+  },
+  {
+   "id": 4,
+   "ready": 3,
+   "borderline": 1,
+   "review": 0,
+   "answers": 48
+  },
+  {
+   "id": 99,
+   "ready": 3,
+   "borderline": 1,
+   "review": 0,
+   "answers": 52
+  },
+  {
+   "id": 114,
+   "ready": 3,
+   "borderline": 1,
+   "review": 0,
+   "answers": 48
+  },
+  {
+   "id": 53,
+   "ready": 3,
+   "borderline": 1,
+   "review": 0,
+   "answers": 52
+  },
+  {
+   "id": 88,
+   "ready": 3,
+   "borderline": 1,
+   "review": 0,
+   "answers": 56
+  },
+  {
+   "id": 102,
+   "ready": 3,
+   "borderline": 1,
+   "review": 0,
+   "answers": 48
+  },
+  {
+   "id": 98,
+   "ready": 3,
+   "borderline": 1,
+   "review": 0,
+   "answers": 56
+  },
+  {
+   "id": 113,
+   "ready": 3,
+   "borderline": 1,
+   "review": 0,
+   "answers": 60
+  },
+  {
+   "id": 23,
+   "ready": 3,
+   "borderline": 1,
+   "review": 0,
+   "answers": 64
+  },
+  {
+   "id": 84,
+   "ready": 3,
+   "borderline": 1,
+   "review": 0,
+   "answers": 56
+  },
+  {
+   "id": 13,
+   "ready": 3,
+   "borderline": 0,
+   "review": 1,
+   "answers": 31
+  },
+  {
+   "id": 63,
+   "ready": 3,
+   "borderline": 0,
+   "review": 1,
+   "answers": 31
+  },
+  {
+   "id": 110,
+   "ready": 3,
+   "borderline": 0,
+   "review": 1,
+   "answers": 31
+  },
+  {
+   "id": 15,
+   "ready": 3,
+   "borderline": 0,
+   "review": 1,
+   "answers": 34
+  },
+  {
+   "id": 83,
+   "ready": 3,
+   "borderline": 0,
+   "review": 1,
+   "answers": 34
+  },
+  {
+   "id": 91,
+   "ready": 3,
+   "borderline": 0,
+   "review": 1,
+   "answers": 34
+  },
+  {
+   "id": 61,
+   "ready": 3,
+   "borderline": 0,
+   "review": 1,
+   "answers": 39
+  },
+  {
+   "id": 67,
+   "ready": 3,
+   "borderline": 0,
+   "review": 1,
+   "answers": 39
+  },
+  {
+   "id": 71,
+   "ready": 3,
+   "borderline": 0,
+   "review": 1,
+   "answers": 43
+  },
+  {
+   "id": 104,
+   "ready": 3,
+   "borderline": 0,
+   "review": 1,
+   "answers": 44
+  },
+  {
+   "id": 24,
+   "ready": 3,
+   "borderline": 0,
+   "review": 1,
+   "answers": 45
+  },
+  {
+   "id": 26,
+   "ready": 3,
+   "borderline": 0,
+   "review": 1,
+   "answers": 48
+  },
+  {
+   "id": 117,
+   "ready": 3,
+   "borderline": 0,
+   "review": 1,
+   "answers": 48
+  },
+  {
+   "id": 109,
+   "ready": 3,
+   "borderline": 0,
+   "review": 1,
+   "answers": 62
+  },
+  {
+   "id": 20,
+   "ready": 2,
+   "borderline": 2,
+   "review": 0,
+   "answers": 64
+  },
+  {
+   "id": 27,
+   "ready": 2,
+   "borderline": 2,
+   "review": 0,
+   "answers": 60
+  },
+  {
+   "id": 111,
+   "ready": 2,
+   "borderline": 2,
+   "review": 0,
+   "answers": 60
+  },
+  {
+   "id": 57,
+   "ready": 2,
+   "borderline": 2,
+   "review": 0,
+   "answers": 60
+  },
+  {
+   "id": 65,
+   "ready": 2,
+   "borderline": 2,
+   "review": 0,
+   "answers": 60
+  },
+  {
+   "id": 97,
+   "ready": 2,
+   "borderline": 2,
+   "review": 0,
+   "answers": 68
+  },
+  {
+   "id": 18,
+   "ready": 2,
+   "borderline": 2,
+   "review": 0,
+   "answers": 60
+  },
+  {
+   "id": 80,
+   "ready": 2,
+   "borderline": 2,
+   "review": 0,
+   "answers": 64
+  },
+  {
+   "id": 72,
+   "ready": 2,
+   "borderline": 1,
+   "review": 1,
+   "answers": 38
+  },
+  {
+   "id": 66,
+   "ready": 2,
+   "borderline": 1,
+   "review": 1,
+   "answers": 52
+  },
+  {
+   "id": 8,
+   "ready": 2,
+   "borderline": 1,
+   "review": 1,
+   "answers": 58
+  },
+  {
+   "id": 106,
+   "ready": 2,
+   "borderline": 1,
+   "review": 1,
+   "answers": 58
+  },
+  {
+   "id": 96,
+   "ready": 2,
+   "borderline": 1,
+   "review": 1,
+   "answers": 70
+  },
+  {
+   "id": 5,
+   "ready": 2,
+   "borderline": 0,
+   "review": 2,
+   "answers": 33
+  },
+  {
+   "id": 81,
+   "ready": 2,
+   "borderline": 0,
+   "review": 2,
+   "answers": 32
+  },
+  {
+   "id": 90,
+   "ready": 2,
+   "borderline": 0,
+   "review": 2,
+   "answers": 33
+  },
+  {
+   "id": 40,
+   "ready": 2,
+   "borderline": 0,
+   "review": 2,
+   "answers": 37
+  },
+  {
+   "id": 76,
+   "ready": 2,
+   "borderline": 0,
+   "review": 2,
+   "answers": 37
+  },
+  {
+   "id": 70,
+   "ready": 2,
+   "borderline": 0,
+   "review": 2,
+   "answers": 40
+  },
+  {
+   "id": 118,
+   "ready": 2,
+   "borderline": 0,
+   "review": 2,
+   "answers": 42
+  },
+  {
+   "id": 3,
+   "ready": 2,
+   "borderline": 0,
+   "review": 2,
+   "answers": 45
+  },
+  {
+   "id": 19,
+   "ready": 2,
+   "borderline": 0,
+   "review": 2,
+   "answers": 53
+  },
+  {
+   "id": 45,
+   "ready": 1,
+   "borderline": 3,
+   "review": 0,
+   "answers": 72
+  },
+  {
+   "id": 74,
+   "ready": 1,
+   "borderline": 2,
+   "review": 1,
+   "answers": 50
+  },
+  {
+   "id": 12,
+   "ready": 1,
+   "borderline": 2,
+   "review": 1,
+   "answers": 50
+  },
+  {
+   "id": 112,
+   "ready": 1,
+   "borderline": 2,
+   "review": 1,
+   "answers": 50
+  },
+  {
+   "id": 48,
+   "ready": 1,
+   "borderline": 2,
+   "review": 1,
+   "answers": 59
+  },
+  {
+   "id": 108,
+   "ready": 1,
+   "borderline": 2,
+   "review": 1,
+   "answers": 64
+  },
+  {
+   "id": 21,
+   "ready": 1,
+   "borderline": 1,
+   "review": 2,
+   "answers": 41
+  },
+  {
+   "id": 29,
+   "ready": 1,
+   "borderline": 1,
+   "review": 2,
+   "answers": 43
+  },
+  {
+   "id": 32,
+   "ready": 1,
+   "borderline": 1,
+   "review": 2,
+   "answers": 41
+  },
+  {
+   "id": 7,
+   "ready": 1,
+   "borderline": 1,
+   "review": 2,
+   "answers": 41
+  },
+  {
+   "id": 36,
+   "ready": 1,
+   "borderline": 1,
+   "review": 2,
+   "answers": 41
+  },
+  {
+   "id": 64,
+   "ready": 1,
+   "borderline": 1,
+   "review": 2,
+   "answers": 45
+  },
+  {
+   "id": 103,
+   "ready": 1,
+   "borderline": 1,
+   "review": 2,
+   "answers": 45
+  },
+  {
+   "id": 16,
+   "ready": 1,
+   "borderline": 1,
+   "review": 2,
+   "answers": 50
+  },
+  {
+   "id": 51,
+   "ready": 1,
+   "borderline": 1,
+   "review": 2,
+   "answers": 48
+  },
+  {
+   "id": 92,
+   "ready": 1,
+   "borderline": 1,
+   "review": 2,
+   "answers": 45
+  },
+  {
+   "id": 100,
+   "ready": 1,
+   "borderline": 1,
+   "review": 2,
+   "answers": 48
+  },
+  {
+   "id": 52,
+   "ready": 1,
+   "borderline": 1,
+   "review": 2,
+   "answers": 51
+  },
+  {
+   "id": 68,
+   "ready": 1,
+   "borderline": 1,
+   "review": 2,
+   "answers": 53
+  },
+  {
+   "id": 22,
+   "ready": 1,
+   "borderline": 1,
+   "review": 2,
+   "answers": 58
+  },
+  {
+   "id": 115,
+   "ready": 1,
+   "borderline": 1,
+   "review": 2,
+   "answers": 55
+  },
+  {
+   "id": 49,
+   "ready": 1,
+   "borderline": 0,
+   "review": 3,
+   "answers": 19
+  },
+  {
+   "id": 39,
+   "ready": 1,
+   "borderline": 0,
+   "review": 3,
+   "answers": 24
+  },
+  {
+   "id": 82,
+   "ready": 1,
+   "borderline": 0,
+   "review": 3,
+   "answers": 23
+  },
+  {
+   "id": 2,
+   "ready": 1,
+   "borderline": 0,
+   "review": 3,
+   "answers": 27
+  },
+  {
+   "id": 6,
+   "ready": 1,
+   "borderline": 0,
+   "review": 3,
+   "answers": 26
+  },
+  {
+   "id": 33,
+   "ready": 1,
+   "borderline": 0,
+   "review": 3,
+   "answers": 25
+  },
+  {
+   "id": 55,
+   "ready": 1,
+   "borderline": 0,
+   "review": 3,
+   "answers": 31
+  },
+  {
+   "id": 85,
+   "ready": 1,
+   "borderline": 0,
+   "review": 3,
+   "answers": 31
+  },
+  {
+   "id": 116,
+   "ready": 1,
+   "borderline": 0,
+   "review": 3,
+   "answers": 33
+  },
+  {
+   "id": 54,
+   "ready": 1,
+   "borderline": 0,
+   "review": 3,
+   "answers": 37
+  },
+  {
+   "id": 17,
+   "ready": 0,
+   "borderline": 2,
+   "review": 2,
+   "answers": 45
+  },
+  {
+   "id": 86,
+   "ready": 0,
+   "borderline": 2,
+   "review": 2,
+   "answers": 44
+  },
+  {
+   "id": 28,
+   "ready": 0,
+   "borderline": 2,
+   "review": 2,
+   "answers": 44
+  },
+  {
+   "id": 77,
+   "ready": 0,
+   "borderline": 2,
+   "review": 2,
+   "answers": 60
+  },
+  {
+   "id": 89,
+   "ready": 0,
+   "borderline": 2,
+   "review": 2,
+   "answers": 75
+  },
+  {
+   "id": 93,
+   "ready": 0,
+   "borderline": 1,
+   "review": 3,
+   "answers": 31
+  },
+  {
+   "id": 11,
+   "ready": 0,
+   "borderline": 1,
+   "review": 3,
+   "answers": 33
+  },
+  {
+   "id": 95,
+   "ready": 0,
+   "borderline": 1,
+   "review": 3,
+   "answers": 46
+  },
+  {
+   "id": 38,
+   "ready": 0,
+   "borderline": 1,
+   "review": 3,
+   "answers": 41
+  },
+  {
+   "id": 50,
+   "ready": 0,
+   "borderline": 1,
+   "review": 3,
+   "answers": 43
+  },
+  {
+   "id": 75,
+   "ready": 0,
+   "borderline": 1,
+   "review": 3,
+   "answers": 38
+  },
+  {
+   "id": 62,
+   "ready": 0,
+   "borderline": 1,
+   "review": 3,
+   "answers": 47
+  },
+  {
+   "id": 59,
+   "ready": 0,
+   "borderline": 1,
+   "review": 3,
+   "answers": 52
+  },
+  {
+   "id": 34,
+   "ready": 0,
+   "borderline": 1,
+   "review": 3,
+   "answers": 55
+  },
+  {
+   "id": 1,
+   "ready": 0,
+   "borderline": 0,
+   "review": 4,
+   "answers": 15
+  },
+  {
+   "id": 43,
+   "ready": 0,
+   "borderline": 0,
+   "review": 4,
+   "answers": 19
+  },
+  {
+   "id": 94,
+   "ready": 0,
+   "borderline": 0,
+   "review": 4,
+   "answers": 18
+  },
+  {
+   "id": 31,
+   "ready": 0,
+   "borderline": 0,
+   "review": 4,
+   "answers": 22
+  },
+  {
+   "id": 119,
+   "ready": 0,
+   "borderline": 0,
+   "review": 4,
+   "answers": 22
+  },
+  {
+   "id": 14,
+   "ready": 0,
+   "borderline": 0,
+   "review": 4,
+   "answers": 29
+  },
+  {
+   "id": 46,
+   "ready": 0,
+   "borderline": 0,
+   "review": 4,
+   "answers": 29
+  },
+  {
+   "id": 56,
+   "ready": 0,
+   "borderline": 0,
+   "review": 4,
+   "answers": 29
+  },
+  {
+   "id": 42,
+   "ready": 0,
+   "borderline": 0,
+   "review": 4,
+   "answers": 43
+  }
+ ]
+}

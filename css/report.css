@@ -1,0 +1,126 @@
+/* ReadyCheck · readiness report styles (owned by the report session).
+   Colours come from style.css's variables; the fallbacks are the same values, so this file works on its own. */
+
+.report {
+  --r-ink: var(--navy, #19254C);
+  --r-text: var(--text, #4E5672);
+  --r-muted: var(--muted, #737787);
+  --r-line: var(--line, #E5DFD6);
+  --r-ghost: var(--ghost, #BDBCB9);
+  --r-tint: var(--tint, #E9ECF1);
+  --r-dawn: var(--dawn, #E0E6F0);
+  --r-china: var(--china, #839DC3);
+  --r-royal: var(--royal, #4B5F9B);
+  --r-card: var(--card, #FBFAF7);
+  /* light red: only for what to re-read */
+  --r-rose-1: var(--rose-1, #F7E4DC);
+  --r-rose: var(--rose, #C9705A);
+  --r-rose-ink: var(--rose-ink, #A8503C);
+  color: var(--r-text);
+}
+
+.report h1 { color: var(--r-ink); margin-bottom: 0.3em; }
+.report h2 { color: var(--r-ink); font-size: 1.35rem; margin: 0 0 0.35em; }
+.report b { color: var(--r-ink); font-weight: 700; }
+
+/* a. lede: the three numbers live in the sentence, not in stat cards */
+.report .lede { max-width: 860px; font-size: 1.12rem; line-height: 1.6; margin: 0 0 26px; color: var(--r-text); }
+
+/* b. topic cards */
+.report .tcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.report .tcard { min-width: 0; }
+.report .tcard h3 { color: var(--r-ink); margin-bottom: 0.25em; }
+.report .guarantee { font-size: 0.86rem; line-height: 1.45; color: var(--r-muted); margin: 0 0 8px; }
+.report .chart svg { width: 100%; height: auto; display: block; }
+.report .chart { margin: 4px 0 10px; }
+
+.report table.facts { width: 100%; border-collapse: collapse; font-size: 0.84rem; line-height: 1.35; margin: 2px 0 6px; }
+.report .facts th, .report .facts td { text-align: left; vertical-align: top; padding: 6px 0; border-top: 1px solid var(--r-line); }
+.report .facts tr:last-child th, .report .facts tr:last-child td { border-bottom: 1px solid var(--r-line); }
+.report .facts th { font-weight: 600; color: var(--r-text); width: 46%; padding-right: 14px; }
+.report .facts th small { display: block; font-weight: 400; font-size: 0.76rem; color: var(--r-muted); margin-top: 1px; }
+.report .facts td { color: var(--r-text); font-variant-numeric: tabular-nums; }
+.report .facts .iv { color: var(--r-muted); font-size: 0.8rem; margin-left: 4px; }
+
+.report .reread ol { padding-left: 26px; }
+.report .reread li::marker { color: var(--r-muted); font-variant-numeric: tabular-nums; }
+.report .missed-h { margin: 12px 0 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--r-muted); }
+.report .missed { margin: 4px 0 0; padding-left: 18px; }
+.report .missed li { margin: 8px 0; font-size: 0.9rem; line-height: 1.45; color: var(--r-text); }
+.report .missed .picked { color: var(--r-muted); }
+.report .missed .ans { color: var(--r-ink); font-weight: 600; }
+.report .missed .why { color: var(--r-muted); }
+.report .nomiss { font-size: 0.85rem; color: var(--r-muted); margin: 10px 0 0; }
+
+/* sections after the cards */
+.report .rsec { margin: 40px 0 0; }
+.report .legend { font-size: 0.86rem; color: var(--r-muted); margin: 0 0 14px; max-width: 900px; line-height: 1.5; }
+.report .legend .m { margin: 0 3px 0 8px; vertical-align: -1px; }
+.report .legend .m:first-child { margin-left: 0; }
+
+/* c. notes, line by line */
+.report .nsecs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 28px; }
+.report .nsec { min-width: 0; margin-bottom: 14px; }
+.report .nsec-h { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 0 0 5px; margin-bottom: 2px; border-bottom: 1px solid var(--r-line); font-weight: 700; color: var(--r-ink); font-size: 0.9rem; }
+.report .nsec-h .tally { font-weight: 400; font-size: 0.8rem; color: var(--r-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.report .nline { display: grid; grid-template-columns: 22px 64px minmax(0, 1fr); gap: 8px; align-items: center; padding: 4px 0; font-size: 0.86rem; border-bottom: 1px solid color-mix(in srgb, var(--r-line) 55%, transparent); }
+.report .nid { color: var(--r-muted); font-size: 0.76rem; text-align: right; font-variant-numeric: tabular-nums; }
+.report .nmarks { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+.report .ntext { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--r-text); }
+.report .nline.untested .ntext { color: var(--r-muted); }
+.report .nline.shaky .ntext { color: var(--r-ink); font-weight: 600; }
+
+/* Tones: lines with a miss are the darkest thing in the map (navy marks, navy text, navy left rule);
+   lines answered right every time are mid-tone (China); lines never asked are the palest (ghost). */
+.report .m { display: inline-block; width: 9px; height: 9px; border-radius: 50%; box-sizing: border-box; flex: none; }
+.report .m.ok { background: var(--r-china); }
+.report .m.no { background: transparent; border: 1.6px solid var(--r-rose); } /* a ring only ever sits on a shaky line */
+.report .m.ghost { width: 5px; height: 5px; margin: 2px; background: var(--r-ghost); }
+.report .nline { padding-left: 8px; }
+.report .nline.shaky { background: var(--r-rose-1); box-shadow: inset 2.5px 0 0 var(--r-rose); }
+.report .legend .sw { display: inline-block; width: 16px; height: 10px; margin: 0 3px 0 8px; vertical-align: -1px; background: var(--r-rose-1); box-shadow: inset 2.5px 0 0 var(--r-rose); }
+.report .lede b.rv { color: var(--r-rose-ink); }
+.report .nline.shaky .m.ok { background: var(--r-ink); }
+.report .nline.shaky .nid { color: var(--r-ink); font-weight: 700; }
+.report .nline.solid .ntext { color: var(--r-text); }
+.report .nsec-h { color: var(--r-text); font-weight: 600; }
+
+/* d. the test's curve */
+.report .chart.wide { max-width: 900px; }
+.report table.facts.curve { max-width: 760px; }
+.report .facts.curve thead th { font-size: 0.76rem; font-weight: 600; color: var(--r-muted); border-top: 0; }
+
+/* e. method */
+.report .method dl { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 0 18px; margin: 6px 0 0; max-width: 980px; font-size: 0.86rem; line-height: 1.5; }
+.report .method dt { font-weight: 700; color: var(--r-ink); padding: 8px 0; border-top: 1px solid var(--r-line); }
+.report .method dd { margin: 0; padding: 8px 0; border-top: 1px solid var(--r-line); color: var(--r-text); }
+
+/* f. actions */
+.report .actions { margin-top: 32px; }
+.report .flagnote, .report #genstat { margin-top: 14px; }
+
+@media (max-width: 860px) {
+  .report .tcards, .report .nsecs { grid-template-columns: 1fr; }
+  .report .method dl { grid-template-columns: 1fr; }
+  .report .method dd { border-top: 0; padding-top: 0; }
+}
+
+/* Print / "Download PDF report": the report alone, one topic per block, colours kept. */
+@media print {
+  @page { margin: 14mm 13mm; }
+  header.top, footer.fine, .report .actions, .report .flagnote { display: none !important; }
+  body { background: #fff !important; }
+  main.wrap, .wrap { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+  .report { font-size: 11pt; }
+  .report * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .report h1 { font-size: 22pt; }
+  .report .lede { font-size: 11.5pt; margin-bottom: 14px; }
+  .report .tcards { display: block; }
+  .report .tcard { break-inside: avoid; page-break-inside: avoid; margin: 0 0 12px; box-shadow: none; background: #fff; }
+  .report .chart svg { max-width: 560px; }
+  .report .rsec { margin-top: 18px; break-inside: auto; }
+  .report .nsec, .report .method dt, .report .method dd { break-inside: avoid; }
+  .report .curve { break-before: page; }
+  .report .ntext { white-space: normal; }
+  .report #genstat { font-size: 8.5pt; }
+}

@@ -25,7 +25,7 @@
   font-family: var(--serif); font-weight: 700; line-height: 1; letter-spacing: -0.02em;
   font-size: clamp(3.1rem, 8vw, 4.9rem);
 }
-.callout.q5 .n { color: var(--b4); }
+.callout.q5 .n { color: var(--rose-ink); }
 .callout.rc .n { color: var(--b5); }
 .callout figcaption { margin-top: 12px; color: var(--muted); max-width: 17em; }
 .callout figcaption b { color: var(--ink); }
@@ -45,23 +45,23 @@
 .chart .zone-lab.review { fill: var(--warm); }
 .chart .zone-lab.ready { fill: var(--b4); }
 .chart .l-rc { fill: none; stroke: var(--b5); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
-.chart .l-q5 { fill: none; stroke: var(--b3); stroke-width: 2; stroke-linejoin: round; }
+.chart .l-q5 { fill: none; stroke: var(--rose); stroke-width: 2; stroke-linejoin: round; }
 .chart .l-fix { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
 .chart .d-rc { fill: var(--b5); }
-.chart .d-q5 { fill: var(--b4); }
+.chart .d-q5 { fill: var(--rose); }
 .chart .ring { fill: var(--paper); stroke-width: 2; }
 .chart .ring.rc { stroke: var(--b5); }
-.chart .ring.q5 { stroke: var(--b4); }
+.chart .ring.q5 { stroke: var(--rose); }
 .chart .lab, .chart .val {
   paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round;
 }
 .chart .lab { font-size: 13px; font-weight: 600; }
 .chart .lab.rc { fill: var(--b5); font-weight: 700; }
-.chart .lab.q5 { fill: var(--b4); }
+.chart .lab.q5 { fill: var(--rose-ink); }
 .chart .lab.fix { fill: var(--muted); font-weight: 500; }
 .chart .val { font-size: 12.5px; font-weight: 700; }
 .chart .val.rc { fill: var(--b5); }
-.chart .val.q5 { fill: var(--b4); }
+.chart .val.q5 { fill: var(--rose-ink); }
 
 /* 4 · simulated student */
 .sim-grid { display: grid; grid-template-columns: 270px 1fr; gap: 40px; align-items: start; }

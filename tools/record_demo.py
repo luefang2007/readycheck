@@ -307,7 +307,7 @@ HELPERS = r"""
   };
   rc.maxScroll = () => Math.max(0, document.documentElement.scrollHeight - innerHeight);
   // Push scroll position y down until no heading line is cut in half by the sticky header.
-  rc.cleanScroll = (y, sels = ['.qmeta', '.evidence h3']) => {
+  rc.cleanScroll = (y, sels = ['.qmeta', '.evidence .ev-kicker', '.notesmap h2', '.notesmap h3']) => {
     const head = document.querySelector('header.top');
     const hb = head ? head.getBoundingClientRect().bottom : 0;
     let best = y;
@@ -602,6 +602,24 @@ def proof_works(p: Page) -> bool:
         return False
 
 
+CLASS_CAPTION = "For instructors: the same notes, marked by a simulated class"
+
+
+def class_works(p: Page) -> bool:
+    """Open class.html if it exists and wait for its 27 rows; False if it does not render."""
+    if not (ROOT / "class.html").exists():
+        return False
+    try:
+        p.open("class.html")
+        p.wait("document.querySelectorAll('.crow').length >= 27 && !document.getElementById('c-lede').textContent.includes('Loading')",
+               10, "class.html to render")
+        time.sleep(0.3)
+        return True
+    except (TimeoutError, RuntimeError) as e:
+        print(f"  class.html skipped: {e}")
+        return False
+
+
 def record_video(p: Page, rec: Recorder):
     d = Director(p, rec)
     p.boot()
@@ -659,9 +677,22 @@ def record_video(p: Page, rec: Recorder):
     over = p.js("Math.max(window.__rc.overflow('.tcard:nth-child(1) .reread', 14),"
                 " window.__rc.overflow('.tcard:nth-child(2) .reread', 14))")
     spent = d.scroll_to(min(over, p.js("window.__rc.maxScroll()")), 1.4) if over > 0 else 0.0
-    d.hold(3.4 - spent)
-    d.scroll_to(p.js("window.__rc.maxScroll()"), 4.2)
-    d.hold(0.8)
+    d.hold(3.0 - spent)
+    # End the report on the notes map: every note line, darkest where an answer was missed.
+    y = p.js("window.__rc.scrollTargetFor('.notesmap', null)")
+    if y is None:
+        y = p.js("window.__rc.maxScroll()")
+    d.scroll_to(y, 2.6)
+    d.hold(2.4)
+
+    # 4b. For instructors (~3 s): the same notes, marked by a simulated class; navy rows are the lines to teach again.
+    if class_works(p):
+        p.js(f"window.__rc.hideCursor(), window.__rc.caption({json.dumps(CLASS_CAPTION)})")
+        rec.mark("For instructors")
+        d.hold(0.9)
+        y = p.js("window.__rc.scrollTargetFor('.crow.flag', null)")
+        spent = d.scroll_to(max(0, (y or 0) - 160), 0.8)
+        d.hold(2.0 - spent)
 
     # 5. Why trust it (~8 s)
     rec.mark("Why trust it")
@@ -672,7 +703,7 @@ def record_video(p: Page, rec: Recorder):
         if y is None:
             y = p.js("window.__rc.scrollTargetFor('#chart-ready', '#chart-ready')") or 0
         spent = d.scroll_to(y, 1.0)
-        d.hold(5.4 - spent)
+        d.hold(5.0 - spent)
     else:
         p.js(
             "window.__rc.statCard('34%', 'A 5-question quiz (pass 4/5) says “ready” to a student who knows 60%.',"
@@ -761,9 +792,12 @@ def take_screenshots(p: Page, cdp: CDP):
         finish_topic(p, topic)
     p.wait("[...document.querySelectorAll('h1')].some((h) => h.textContent.includes('readiness report'))", what="the report")
     p.scroll_to(0)
-    # Summary row just under the sticky header, so the first topic cards show their re-read lists.
-    p.scroll_to(p.js("(() => { const h = document.querySelector('header.top'), s = document.querySelector('.summary');"
-                     " return h && s ? Math.max(0, Math.round(s.getBoundingClientRect().top + scrollY - h.offsetHeight - 4)) : 0; })()"))
+    # The notes map (every line of the notes, darkest where an answer was missed) just under the sticky header;
+    # without one, the summary row.
+    p.scroll_to(p.js("(() => { const h = document.querySelector('header.top'),"
+                     " s = document.querySelector('.notesmap') || document.querySelector('.summary');"
+                     " return h && s ? Math.max(0, Math.min(Math.round(s.getBoundingClientRect().top + scrollY - h.offsetHeight - 4),"
+                     " document.documentElement.scrollHeight - innerHeight)) : 0; })()"))
     time.sleep(0.2)
     (SHOTS / "report.png").write_bytes(cdp.png())
     print(f"  wrote {SHOTS / 'report.png'}")

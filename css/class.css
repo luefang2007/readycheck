@@ -1,0 +1,61 @@
+/* ReadyCheck · instructor view (class.html). Same paper, navy ink and one blue ramp as the app.
+   Pale marks are right answers and mid blue are misses. The lines the rule names are the one place the page
+   uses the light red: a rose band behind the row and rose marks for its misses. Colours come from css/style.css. */
+.cls h1 { max-width: 16em; }
+.cls .lede { max-width: 46em; }
+.cls h2 { margin-top: 44px; }
+.cls code { font-size: 0.88em; background: var(--tint); padding: 1px 5px; border-radius: 4px; }
+
+.c-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; margin: 26px 0 10px; font-size: 0.8rem; color: var(--muted); }
+.c-legend i { display: inline-block; width: 4px; height: 13px; margin-right: 6px; vertical-align: -2px; }
+.c-legend .sw-ok { background: var(--sky); }
+.c-legend .sw-no { background: var(--china); }
+.c-legend .sw-flag { background: var(--rose); box-shadow: 0 0 0 3px var(--rose-1); }
+.c-legend .sw-none { height: 2px; width: 8px; background: var(--ghost); vertical-align: 4px; }
+
+.cmap { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 24px 22px; }
+.crow, .csec-h, .chead { display: grid; grid-template-columns: 24px minmax(0, 1fr) minmax(260px, 480px) 112px; column-gap: 14px; align-items: center; }
+.crow { min-height: 21px; }
+.crow svg, .chead svg { display: block; width: 100%; height: 14px; }
+.c-ok { fill: var(--sky); }
+.c-no { fill: var(--china); }
+.c-flag { fill: var(--rose); }
+.c-none { fill: var(--ghost); }
+.c-axis { fill: var(--ref); }
+
+.cid { font-size: 0.72rem; color: var(--faint); text-align: right; font-variant-numeric: tabular-nums; }
+.ctext { font-size: 0.86rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ctally { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.crow.flag { background: var(--rose-1); border-radius: 5px; margin: 1px -10px; padding: 2px 10px; }
+.crow.flag .cid, .crow.flag .ctext { color: var(--navy); font-weight: 700; }
+.crow.flag .ctally { color: var(--rose-ink); font-weight: 700; }
+
+.chead { margin-bottom: 2px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+.chead .ch-l { grid-column: 1 / 3; text-align: right; }
+.csec-h { margin-top: 16px; padding-bottom: 5px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+.csec-h .cs-t { grid-column: 1 / 3; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--navy); }
+.csec-h .cs-v { grid-column: 3 / 5; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.rt { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.rt li { display: grid; grid-template-columns: 96px minmax(0, 1fr) 300px; column-gap: 18px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.rt .rt-id { font-weight: 800; color: var(--navy); }
+.rt li { box-shadow: inset 3px 0 0 var(--rose); padding-left: 16px; }
+.rt .rt-id small { display: block; font-weight: 600; font-size: 0.72rem; color: var(--muted); }
+.rt .rt-text { color: var(--text); }
+.rt .rt-n { font-size: 0.9rem; color: var(--muted); text-align: right; }
+.rt .rt-n b { color: var(--rose-ink); font-size: 1.05rem; }
+.c-small { font-size: 0.86rem; color: var(--muted); margin-top: 10px; }
+
+.how { margin: 12px 0 0; padding-left: 20px; max-width: 58em; color: var(--text); font-size: 0.95rem; }
+.how li { margin: 8px 0; }
+
+@media (max-width: 820px) {
+  .crow, .csec-h, .chead { grid-template-columns: 22px minmax(0, 1fr) 96px; row-gap: 2px; }
+  .crow svg, .chead svg { grid-column: 1 / 4; grid-row: 2; }
+  .chead .ch-l { grid-column: 1 / 3; text-align: left; }
+  .csec-h .cs-t { grid-column: 1 / 4; }
+  .csec-h .cs-v { grid-column: 1 / 4; }
+  .crow { margin-bottom: 6px; }
+  .rt li { grid-template-columns: 1fr; row-gap: 4px; }
+  .rt .rt-n { text-align: left; }
+}

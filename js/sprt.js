@@ -101,3 +101,43 @@ export function fixedEquivalent(t) {
   }
   return null;
 }
+
+// Evidence after n answers with r right: every answer moves it by a fixed step, so it depends only on the counts.
+export const llrAt = (t, n, r) => r * t.up + (n - r) * t.down;
+
+// Exact verdict chances from the state (n0 answered, r0 right), by forward dynamic programming
+// over the number of right answers. m is a fixed chance of a right answer; with m = null each next
+// answer is right with Laplace's rule of succession, (r + 1) / (n + 2), given every answer so far
+// (a uniform prior on mastery). With { edges: true } it also returns every move the test can still
+// make ({ n, r, ok, mass }) and every stopping point ({ n, r, verdict, mass }), mass = its probability.
+export function forecast(t, n0 = 0, r0 = 0, m = null, { edges = false } = {}) {
+  const out = { ready: 0, review: 0, borderline: 0, meanMore: 0, edges: [], stops: [] };
+  if (n0 > 0 && decide(t, llrAt(t, n0, r0), n0)) return out; // already decided
+  let layer = new Map([[r0, 1]]);
+  for (let n = n0; n < t.maxQ && layer.size; n++) {
+    const next = new Map();
+    for (const [r, mass] of layer) {
+      const p = m ?? (r + 1) / (n + 2);
+      for (const ok of [true, false]) {
+        const q = mass * (ok ? p : 1 - p);
+        if (q <= 0) continue;
+        const n2 = n + 1;
+        const r2 = r + (ok ? 1 : 0);
+        if (edges) out.edges.push({ n, r, ok, mass: q });
+        const v = decide(t, llrAt(t, n2, r2), n2);
+        if (v) {
+          out[v] += q;
+          out.meanMore += q * (n2 - n0);
+          if (edges) out.stops.push({ n: n2, r: r2, verdict: v, mass: q });
+        } else {
+          next.set(r2, (next.get(r2) || 0) + q);
+        }
+      }
+    }
+    layer = next;
+  }
+  return out;
+}
+
+// Operating characteristic: exact chance of each verdict for a student whose true mastery is m.
+export const oc = (t, m) => forecast(t, 0, 0, m);
