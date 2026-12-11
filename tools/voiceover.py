@@ -24,12 +24,23 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FFBIN = Path(os.environ.get(
-    "FFMPEG_BIN",
-    r"C:/Users/luefa/AppData/Local/Microsoft/WinGet/Packages/"
-    r"Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-9.0.2-full_build/bin"))
-FFMPEG = str(FFBIN / "ffmpeg.exe")
-FFPROBE = str(FFBIN / "ffprobe.exe")
+def _ffbin() -> Path:
+    """ffmpeg's folder: FFMPEG_BIN, else PATH, else a winget install (which skips PATH for open shells)."""
+    if os.environ.get("FFMPEG_BIN"):
+        return Path(os.environ["FFMPEG_BIN"])
+    on_path = shutil.which("ffmpeg")
+    if on_path:
+        return Path(on_path).parent
+    local = os.environ.get("LOCALAPPDATA")
+    hits = sorted(Path(local, "Microsoft", "WinGet", "Packages").glob("*FFmpeg*/*/bin/ffmpeg.exe")) if local else []
+    if hits:
+        return hits[-1].parent
+    sys.exit("ffmpeg not found: put it on PATH or set FFMPEG_BIN to its folder.")
+
+
+FFBIN = _ffbin()
+FFMPEG = str(next((FFBIN / n for n in ("ffmpeg.exe", "ffmpeg") if (FFBIN / n).exists()), FFBIN / "ffmpeg"))
+FFPROBE = str(next((FFBIN / n for n in ("ffprobe.exe", "ffprobe") if (FFBIN / n).exists()), FFBIN / "ffprobe"))
 
 SILENT = ROOT / "out" / "ReadyCheck_demo_silent.mp4"
 FINAL = ROOT / "video" / "ReadyCheck_demo.mp4"
