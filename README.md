@@ -1,9 +1,90 @@
 # ReadyCheck
 
-**Know when you're ready, in the fewest questions possible.**
+**Know when you're ready — in the fewest questions.**
 
-Paste your lecture notes. ReadyCheck writes exam-style questions from them and quizzes you one topic at a time. After every answer it updates the evidence, and it stops each topic as soon as it can say, with a stated error rate, either **Ready** or **Review this**.
+Paste your notes. ReadyCheck writes exam-style questions from them with a local open model, quizzes you one topic at a time, and stops each topic as soon as the evidence is clear: **Ready** or **Review this**. Each verdict comes with a stated error rate.
 
-Built today at NY HACKS | TETR (2026-12-11) for the theme *Built for Students*.
+Built in one day at NY HACKS | TETR (2026-12-11) for the theme *Built for Students*.
 
-Work in progress — more soon.
+## The problem
+
+Students can't tell what they really know before an exam. Re-reading feels like learning, and a short practice quiz is too noisy to trust. A student who knows only 60% of a topic still scores 4/5 or better on a 5-question quiz **33.7%** of the time. So students over-study what they already know and walk into the exam with blind spots.
+
+Practice testing itself is one of the best-supported study techniques (Roediger & Karpicke, 2006; Dunlosky et al., 2013). What is missing is knowing when you have tested enough.
+
+## How it works
+
+1. **Notes → topics.** A local model (`qwen3.8:27b` through Ollama) lists the 3–5 topics an exam on the notes would test.
+2. **Topics → questions.** The model writes multiple-choice questions five at a time, using only the notes.
+   - Each question is answered a second time by the model without the key. If the two answers disagree, the question is thrown out.
+   - The options are shuffled.
+   - Questions keep being written in the background while you answer.
+3. **Answers → evidence.** Each topic is a sequential probability ratio test (Wald, 1945):
+
+   | | evidence |
+   |---|---|
+   | right answer | +0.41 |
+   | wrong answer | −1.39 |
+   | **Ready** line | +2.89 (8 right in a row from the start) |
+   | **Review** line | −2.25 (2 wrong in a row from the start) |
+   | **Borderline** | no verdict after 20 questions |
+
+   - *Ready* means mastery of 90% or more; *Review* means 60% or less. Error targets: α = 0.05 (false Ready), β = 0.10 (false Review).
+   - A wrong answer counts 3.4 times a right one, because a student who really knows 90% rarely misses.
+4. **Report.** You get a verdict per topic, the questions you missed with explanations, and a retest of the topics that need review.
+
+## What the verdicts guarantee
+
+These values are exact: they come from dynamic programming over every possible answer sequence (`js/sprt.js`). They were checked independently by a second implementation.
+
+| true mastery | says Ready | says Review | Borderline | avg. questions | 5-question quiz says "pass" (≥ 4/5) |
+|---|---|---|---|---|---|
+| 40% | 0.1% | 99.8% | 0.1% | 4.1 | 8.7% |
+| 50% | 0.7% | 98.4% | 0.9% | 5.5 | 18.8% |
+| **60%** | **3.6%** | 91.1% | 5.4% | 7.7 | **33.7%** |
+| 70% | 14.0% | 69.2% | 16.8% | 10.5 | 52.8% |
+| 80% | 40.5% | 33.5% | 25.9% | 12.6 | 73.7% |
+| **90%** | 81.2% | **6.1%** | 12.7% | 11.5 | 91.9% |
+| 95% | 96.0% | 1.1% | 2.9% | 9.8 | 97.7% |
+
+The shortest fixed-length quiz with the same guarantees needs **17 questions** (pass mark 14). ReadyCheck averages 4–13 questions, depending on the student.
+
+**Assumptions:**
+- Questions on a topic are similarly hard, and answers are independent.
+- The guarantees hold at the two thresholds (60% and 90%). In between, either verdict is reasonable.
+- Mastery is treated as fixed during one check.
+
+The *Why trust it* page (`proof.html`) reruns these numbers live in the browser and animates simulated students.
+
+## Run it
+
+You need Python 3 and a browser. For live question writing you also need [Ollama](https://ollama.com) with `qwen3.8:27b`.
+
+```bash
+python tools/serve.py          # http://localhost:8770
+```
+
+- **Instant demo** works without a model. It uses 80 questions written today from `demo/notes_microecon.md`.
+- **Check my readiness** writes new questions from any notes you paste. Ollama must be running on the same machine.
+
+To regenerate the demo bank:
+
+```bash
+python tools/gen_bank.py demo/notes_microecon.md demo/bank.json --per-topic 20
+```
+
+## Files
+
+| path | what |
+|---|---|
+| `js/sprt.js` | the stopping rule, simulation and fixed-test comparison |
+| `js/llm.js`, `prompts.json` | local-model calls; prompts and JSON schemas are shared with `tools/gen_bank.py` |
+| `js/app.js`, `js/charts.js` | the quiz app and the evidence chart |
+| `proof.html`, `js/proof.js` | *Why trust it*: live simulations |
+| `demo/` | sample notes and the pre-generated question bank |
+| `deck/` | pitch deck |
+
+## Limits
+
+- Questions are written by a language model. They can still be wrong even after the self-check, and the demo bank was proofread as well.
+- Real questions differ in difficulty. The next step is to calibrate each question's difficulty from answer data, and to schedule retests with spaced repetition.
