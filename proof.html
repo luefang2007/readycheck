@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why trust it · ReadyCheck</title>
+  <meta name="description" content="Why ReadyCheck's Ready and Review verdicts can be trusted: the stopping rule, simulated students and its error rates.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/proof.css">
+  <script type="module" src="js/proof.js"></script>
+</head>
+<body class="proof">
+<header class="top"><a class="brand" href="index.html"><span class="logo">✓</span>ReadyCheck</a><nav><a href="index.html">Check my notes</a><a href="proof.html" class="on">Why trust it</a></nav></header>
+<main class="wrap">
+
+  <!-- Every number on this page is filled in by js/proof.js from js/sprt.js. -->
+
+  <section class="p-hero" aria-labelledby="p-title">
+    <p class="kicker">Why trust it</p>
+    <h1 id="p-title">A 4 out of 5 on a practice quiz proves almost nothing.</h1>
+    <p class="lede">Take a student who really knows <b data-v="p0">…</b> of a topic. They are not ready: on the exam they would get about <span data-v="miss5">…</span> questions wrong. How often does each check tell them they are ready anyway?</p>
+
+    <div class="callouts">
+      <figure class="callout q5">
+        <div class="n" data-v="quiz0">…</div>
+        <figcaption><b>A 5-question quiz with pass mark 4/5</b> says “ready”.</figcaption>
+      </figure>
+      <figure class="callout rc">
+        <div class="n" data-v="ex0Ready">…</div>
+        <figcaption><b>ReadyCheck</b> says “Ready”.</figcaption>
+      </figure>
+    </div>
+    <p class="foot small muted">Quiz: exact chance of 4 or 5 right. ReadyCheck: exact chance over every possible answer sequence, for a student who knows <span data-v="p0">…</span>; the rest hear Review (<span data-v="ex0Review">…</span>) or Borderline (<span data-v="ex0Border">…</span>), after <span data-v="ex0Q">…</span> questions on average. The <span data-v="runs">…</span> simulated students below land at <span data-v="rc0Ready">…</span>.</p>
+  </section>
+
+  <section class="fig" aria-labelledby="f-ready">
+    <h2 id="f-ready">How often each method says Ready</h2>
+    <p class="dek">Each navy dot is <span data-v="runs">…</span> simulated students with that true mastery. Up to <span data-v="p0">…</span> the right verdict is Review; from <span data-v="p1">…</span> it is Ready.</p>
+    <div class="chart" id="chart-ready"></div>
+  </section>
+
+  <section class="fig" aria-labelledby="f-q">
+    <h2 id="f-q">Questions needed</h2>
+    <p class="dek">ReadyCheck stops as soon as the evidence is clear. Its average is highest, <span data-v="qPeak">…</span> questions, for a student who knows <span data-v="qPeakM">…</span>. A fixed test with the same guarantees always takes <span data-v="fixN">…</span>.</p>
+    <div class="chart" id="chart-q"></div>
+  </section>
+
+  <section class="sim" aria-labelledby="f-sim">
+    <h2 id="f-sim">Watch it test a simulated student</h2>
+    <p class="dek">Set how much the student truly knows. Each answer moves the evidence up or down until it crosses a line.</p>
+    <div class="sim-grid">
+      <div class="sim-controls">
+        <label class="slider" for="m-in">
+          <span>True mastery</span>
+          <output id="m-out" for="m-in">60%</output>
+          <input id="m-in" type="range" min="30" max="100" step="1" value="60">
+        </label>
+        <div class="row">
+          <button class="btn primary" id="run1" type="button">Run 1 student</button>
+          <button class="btn" id="run20" type="button">Run 20 students</button>
+        </div>
+        <p class="status" id="sim-status" aria-live="polite">Evidence starts at 0.</p>
+        <dl class="tally" aria-live="polite">
+          <div class="t ready"><dt>Ready</dt><dd id="t-ready">0</dd></div>
+          <div class="t review"><dt>Review</dt><dd id="t-review">0</dd></div>
+          <div class="t borderline"><dt>Borderline</dt><dd id="t-borderline">0</dd></div>
+        </dl>
+        <p class="small muted" id="sim-expect">…</p>
+      </div>
+      <div class="chart sim-chart" id="chart-sim"></div>
+    </div>
+  </section>
+
+  <section class="how" aria-labelledby="f-how">
+    <h2 id="f-how">How it works</h2>
+    <ol class="steps">
+      <li><span class="k" data-v="up">…</span><span>evidence for each right answer.</span></li>
+      <li><span class="k neg" data-v="down">…</span><span>for each wrong answer. A wrong answer counts <b data-v="ratio">…</b> a right one, because a student who knows <span data-v="p1">…</span> rarely misses.</span></li>
+      <li><span class="k" data-v="A">…</span><span><b>Ready.</b> From the start, that is <span data-v="right0">…</span> right answers in a row.</span></li>
+      <li><span class="k neg" data-v="B">…</span><span><b>Review.</b> From the start, that is <span data-v="wrong0">…</span> wrong answers in a row.</span></li>
+      <li><span class="k plain" data-v="maxQ">…</span><span>questions with no verdict: the topic stops as <b>Borderline</b>.</span></li>
+    </ol>
+    <p class="history">This is Wald’s sequential probability ratio test (1945). Abraham Wald developed it during World War II at Columbia’s Statistical Research Group, to test munitions with fewer samples.</p>
+    <p class="math small muted">Where the numbers come from: <span data-v="mathUp">…</span>, <span data-v="mathDown">…</span>, <span data-v="mathA">…</span>, <span data-v="mathB">…</span>. Here <span data-v="p0">…</span> and <span data-v="p1">…</span> are the two mastery levels being told apart, and <span data-v="alpha">…</span> and <span data-v="beta">…</span> are the error rates allowed.</p>
+  </section>
+
+  <section class="fine-print" aria-labelledby="f-fine">
+    <h3 id="f-fine">Fine print</h3>
+    <ul>
+      <li>The method assumes the questions on a topic are similarly hard and answered independently.</li>
+      <li>The guarantees are at the two thresholds. If you truly know <span data-v="p0">…</span> or less, a false “Ready” happens under <span data-v="alpha">…</span> of the time (simulated at <span data-v="p0">…</span>: <span data-v="rc0Ready">…</span>). If you know <span data-v="p1">…</span> or more, a false “Review” happens under <span data-v="beta">…</span> of the time (simulated at <span data-v="p1">…</span>: <span data-v="rc1Review">…</span>). In between, either verdict is reasonable.</li>
+      <li>The curves use <span data-v="totalRuns">…</span> simulated students, <span data-v="runs">…</span> at each of <span data-v="gridN">…</span> mastery levels, from a seeded random number generator, so the page shows the same numbers on every load. The quiz and fixed-test lines are exact binomial chances.</li>
+      <li>Cross-check: the headline number is exact, computed over every possible answer sequence. The simulated students at <span data-v="p0">…</span> give Ready <span data-v="rc0Ready">…</span>, Review <span data-v="rc0Review">…</span>, Borderline <span data-v="rc0Border">…</span> and <span data-v="rc0Q">…</span> questions on average, close to the exact values. <code>tools/verify_sprt.py</code> in the repository checks both independently.</li>
+    </ul>
+  </section>
+
+</main>
+</body>
+</html>

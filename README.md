@@ -6,6 +6,8 @@ Paste your notes. ReadyCheck writes exam-style questions from them with a local 
 
 Built in one day at NY HACKS | TETR (2026-12-11) for the theme *Built for Students*.
 
+**See it:** [55-second demo video](video/ReadyCheck_demo.mp4) · [pitch deck (PDF)](deck/ReadyCheck_deck.pdf) · run the app locally in one command (below).
+
 ## The problem
 
 Students can't tell what they really know before an exam. Re-reading feels like learning, and a short practice quiz is too noisy to trust. A student who knows only 60% of a topic still scores 4/5 or better on a 5-question quiz **33.7%** of the time. So students over-study what they already know and walk into the exam with blind spots.
@@ -91,8 +93,13 @@ python tools/gen_bank.py demo/notes_microecon.md demo/bank.json --per-topic 20
 | `js/llm.js`, `prompts.json` | local-model calls; prompts and JSON schemas are shared with `tools/gen_bank.py` |
 | `js/app.js`, `js/charts.js` | the quiz app and the evidence chart |
 | `proof.html`, `js/proof.js` | *Why trust it*: live simulations |
-| `demo/` | sample notes and the pre-generated question bank |
-| `deck/` | pitch deck |
+| `demo/` | sample notes, the demo question bank, the proofread log, the second-model audit (`audit.json`) and each question's source line (`sources.json`) |
+| `tools/verify_sprt.py` | independent check of every number in the guarantees table |
+| `tools/audit_bank.py` | blind second-model audit of a question bank (needs `gemma4:31b` in Ollama) |
+| `tools/gen_bank.py` | writes a question bank from notes with the same prompts as the app |
+| `tools/record_demo.py` | records the demo video and deck screenshots, hands-free |
+| `deck/` | pitch deck (`ReadyCheck_deck.pdf`), built from `deck.html` by `deck/build.py` |
+| `video/` | the demo video |
 
 ## Limits
 

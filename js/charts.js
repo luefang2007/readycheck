@@ -37,7 +37,8 @@ export function evidenceSVG(test, path = [0], opts = {}) {
   out.push(`<line x1="${padL}" x2="${f(right)}" y1="${f(y(test.B))}" y2="${f(y(test.B))}" stroke="${C.warm}" stroke-width="1.5"/>`);
   out.push(`<line x1="${padL}" x2="${f(right)}" y1="${f(y(0))}" y2="${f(y(0))}" stroke="${C.line}" stroke-width="1" stroke-dasharray="3 4"/>`);
   out.push(`<line x1="${f(right)}" x2="${f(right)}" y1="${f(y(hi))}" y2="${f(y(lo))}" stroke="${C.amber}" stroke-width="1" stroke-dasharray="2 3"/>`);
-  out.push(`<text x="${f(right - 4)}" y="${f(y(0) - 5)}" font-size="10" text-anchor="end" fill="${C.amber}">stop: borderline</text>`);
+  // rotated, just outside the plot, so an evidence path never runs over it
+  out.push(`<text transform="translate(${f(right + 10)} ${f(y(0))}) rotate(-90)" font-size="9.5" text-anchor="middle" fill="${C.amber}">stop: borderline</text>`);
   // x axis
   for (let n = 0; n <= test.maxQ; n += 5) {
     out.push(`<text x="${f(x(n))}" y="${height - 12}" font-size="10.5" text-anchor="middle" fill="${C.muted}">${n}</text>`);
