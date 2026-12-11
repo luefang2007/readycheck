@@ -16,8 +16,9 @@ Practice testing itself is one of the best-supported study techniques (Roediger 
 
 ## How it works
 
-1. **Notes → topics.** A local model (`qwen3.8:27b` through Ollama) lists the 3–5 topics an exam on the notes would test.
-2. **Topics → questions.** The model writes multiple-choice questions five at a time, using only the notes. Questions keep being written in the background while you answer, and the options are shuffled. Several checks guard question quality:
+1. **Notes in.** Upload lecture slides (.pptx), a PDF, a Word file (.docx), text or Markdown, or paste the notes. `tools/serve.py` turns the file into text on the laptop: PyMuPDF for PDF, the document XML for Word and PowerPoint. Nothing is uploaded anywhere.
+2. **Notes → topics.** A local model (`qwen3.8:27b` through Ollama) lists the 3–5 topics an exam on the notes would test.
+3. **Topics → questions.** The model writes multiple-choice questions five at a time, using only the notes. Questions keep being written in the background while you answer, and the options are shuffled. Several checks guard question quality:
    - **Self-check.** The writer model re-answers each question without the key, and disagreements are dropped. On the demo bank this rejected 0 of 80, even with shuffled options, so it is not the real gate.
    - **Second-model audit (demo bank).** In `tools/audit_bank.py`, a model from a different family (gemma4:31b) reviews every question blind.
      - On the 80 questions as written it flagged 9:
@@ -27,7 +28,7 @@ Practice testing itself is one of the best-supported study techniques (Roediger 
      - The current bank passes 79 of 80. The one flag (T3Q16) is the checker's mistake: its best answer is the key.
    - **Source lines.** Every demo question is tied to the line of the notes it tests (`demo/sources.json`). Each line is asked once before any line repeats, and the report lists the lines to re-read.
    - **Flag button.** "This question looks wrong — don't count it" removes an answer from the evidence. Live mode has only the self-check and this button.
-3. **Answers → evidence.** Each topic is a sequential probability ratio test (Wald, 1945):
+4. **Answers → evidence.** Each topic is a sequential probability ratio test (Wald, 1945):
 
    | | evidence |
    |---|---|
@@ -43,7 +44,7 @@ Practice testing itself is one of the best-supported study techniques (Roediger 
      - Design targets: α = 0.05 (false Ready), β = 0.10 (false Review). Between 60% and 90% either verdict can happen; see the table below.
    - A wrong answer counts 3.4 times a right one, because a student who really knows 90% rarely misses.
    - **Live forecast.** Beside every question, the evidence chart draws every move the test can still make. Each strand's tone is its exact probability, given your answers so far (Laplace's rule: the next answer is right with chance (right + 1) / (asked + 2)). The panel prints the exact chance of ending Ready, Review or Borderline and the expected number of questions left.
-4. **Technical report.** Each topic gets:
+5. **Technical report.** Each topic gets:
    - its verdict and guarantee;
    - a Bayesian estimate of your accuracy with a 90% credible interval, and the same estimate corrected for guessing;
    - the likelihood ratio of your answers;
@@ -96,7 +97,8 @@ python tools/serve.py          # http://localhost:8770
 ```
 
 - **Instant demo** works without a model. It uses 80 questions written today from `demo/notes_microecon.md`.
-- **Check my readiness** writes new questions from any notes you paste. Ollama must be running on the same machine.
+- **Check my readiness** writes new questions from any notes you upload or paste. Ollama must be running on the same machine. Reading PDF files needs PyMuPDF (`pip install pymupdf`); Word, PowerPoint, text and Markdown need nothing extra.
+- **Knowledge base.** When a check ends, each topic's course lines and every question missed on it are filed as one entry: on the *Knowledge base* page (`kb.html`, stored in the browser) and as a Markdown file in `kb/`, ready for any notes app. `kb/` is not committed.
 
 To regenerate the demo bank:
 
@@ -126,6 +128,8 @@ Every number has a second implementation from a different model, and every quest
 | `js/app.js`, `js/charts.js` | the quiz app, the evidence chart (every remaining path, toned by its exact probability) and the operating-curve chart |
 | `js/report.js`, `js/stats.js` | the technical report: posterior intervals, likelihood ratios, notes map, method appendix |
 | `proof.html`, `js/proof.js` | *Why trust it*: live simulations |
+| `js/kb.js`, `kb.html`, `js/kbview.js` | the knowledge base: each finished check filed by topic, with its course lines and missed questions |
+| `tools/serve.py` | local server; also turns uploaded PDF, Word and PowerPoint files into text and writes knowledge-base files to `kb/` |
 | `class.html`, `js/class.js` | *For instructors*: a simulated class on the same notes, and the lines to teach again |
 | `demo/` | sample notes, the demo question bank, the proofread log, the second-model audit (`audit.json`), each question's source line (`sources.json`) and the simulated class (`class.json`) |
 | `tools/verify_sprt.py` | independent check of every number in the guarantees table |

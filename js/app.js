@@ -2,6 +2,7 @@ import { DEFAULTS, makeTest, update, decide, stepsTo, fixedEquivalent, forecast 
 import { evidenceSVG } from './charts.js';
 import { engineStatus, extractTopics, writeQuestions, selfCheck } from './llm.js';
 import { reportHTML } from './report.js';
+import { buildEntry, saveEntry } from './kb.js';
 
 const test = makeTest(DEFAULTS);
 const FIXED = fixedEquivalent(test); // shortest fixed quiz with the same guarantees (17 questions, pass at 14)
@@ -36,6 +37,9 @@ const S = {
   screen: 'home', // home | prep | quiz | report
   mode: null, // live | demo
   notes: '',
+  sourceName: null, // file name of an uploaded file
+  fileNote: null, // what the upload read, or why it failed
+  kb: null, // { topics, misses, file } once this check is filed in the knowledge base
   engine: null,
   error: null,
   topics: [],
@@ -353,10 +357,63 @@ function nextTopic() {
   if (i === -1) {
     S.screen = 'report';
     S.q = null;
+    fileCheck();
     return render();
   }
   S.cur = i;
   nextQuestion();
+}
+
+// Course lines + missed questions, per topic, into the knowledge base (kb.html, and kb/*.md on disk).
+function fileCheck() {
+  const first = (S.notes.split('\n').find((l) => l.trim()) || '').replace(/^#+\s*/, '').trim();
+  const entry = buildEntry({
+    topics: S.topics, log: S.log, sources: S.sources, mode: S.mode,
+    source: S.sourceName || first.slice(0, 90) || (S.mode === 'demo' ? 'ECON 101 — Review notes, weeks 4–7 (sample notes)' : 'Your notes'),
+  });
+  const misses = entry.topics.reduce((a, t) => a + t.misses.length, 0);
+  S.kb = { topics: entry.topics.length, misses, file: null };
+  saveEntry(entry).then((r) => {
+    S.kb.file = r.file;
+    const el = document.getElementById('kbfiled');
+    if (el) el.outerHTML = kbFiled();
+  });
+}
+
+function kbFiled() {
+  if (!S.kb) return '';
+  const where = S.kb.file ? ` and saved as <code>${esc(S.kb.file)}</code>` : '';
+  return `<div class="kbfiled" id="kbfiled">Filed in your <a href="kb.html">knowledge base</a>${where}: ${S.kb.topics} topics, each with its course lines and the ${S.kb.misses} question${S.kb.misses === 1 ? '' : 's'} you missed.</div>`;
+}
+
+// Read an uploaded file: text and Markdown here; PDF, Word and PowerPoint through tools/serve.py.
+async function readUpload(file) {
+  if (!file) return;
+  S.error = null;
+  S.fileNote = `Reading ${esc(file.name)}…`;
+  render();
+  try {
+    let text, pages = null;
+    if (/\.(txt|md|markdown)$/i.test(file.name)) {
+      text = await file.text();
+    } else {
+      const r = await fetch('extract', { method: 'POST', headers: { 'X-Filename': encodeURIComponent(file.name) }, body: file });
+      const j = await r.json().catch(() => ({ error: `the local server answered ${r.status}` }));
+      if (!r.ok) throw new Error(r.status === 501 || r.status === 405 ? 'start the app with python tools/serve.py to read PDF, Word and PowerPoint files' : j.error);
+      text = j.text;
+      pages = j.pages;
+    }
+    text = String(text || '').trim();
+    if (text.length < 200) throw new Error('found almost no text in it (a scanned PDF has none: paste the text instead)');
+    S.notes = text;
+    S.sourceName = file.name;
+    const unit = /\.pptx$/i.test(file.name) ? 'slides' : 'pages';
+    S.fileNote = `Read <b>${esc(file.name)}</b>${pages ? `: ${pages} ${unit}` : ''}, ${text.length.toLocaleString('en-US')} characters${text.length > MAX_NOTES ? ` (the first ${MAX_NOTES.toLocaleString('en-US')} are used)` : ''}. Check it below, then start.`;
+  } catch (e) {
+    S.fileNote = null;
+    S.error = `Could not read ${file.name}: ${e.message}.`;
+  }
+  render();
 }
 
 function retest() {
@@ -375,7 +432,7 @@ function retest() {
 }
 
 function restart() {
-  Object.assign(S, { screen: 'home', mode: null, topics: [], cur: 0, q: null, picked: null, waiting: false, log: [], flagged: [], error: null });
+  Object.assign(S, { screen: 'home', mode: null, topics: [], cur: 0, q: null, picked: null, waiting: false, log: [], flagged: [], error: null, kb: null });
   render();
 }
 
@@ -392,11 +449,16 @@ function viewHome() {
   <section class="hero">
     <div>
       <h1>Know when you're ready.</h1>
-      <p class="lede">Paste your notes. ReadyCheck quizzes you one topic at a time and stops as soon as the evidence is clear: <b>Ready</b>, or <b>Review this</b>.</p>
+      <p class="lede">Upload or paste your notes. ReadyCheck quizzes you one topic at a time and stops as soon as the evidence is clear: <b>Ready</b>, or <b>Review this</b>.</p>
       <div class="claim">A 4/5 on a 5-question quiz proves little: a student who knows only <b>60%</b> of a topic scores that well <b class="bad">34%</b> of the time. ReadyCheck gives that student a false "Ready" <b>under 5%</b> of the time.</div>
       <p class="muted small">Ready rules out knowing ${pct(test.p0)} or less: a student at or below that gets Ready at most 3.6% of the time. Review rules out ${pct(test.p1)} or more: at most 6.1% of the time. Most topics take 3–13 questions on average; a fixed test with the same guarantees needs ${FIXED.n}. <a href="proof.html">Why trust it →</a></p>
     </div>
     <div>
+      <div class="upload" id="drop">
+        <label class="btn" for="file">Upload a file</label>
+        <input type="file" id="file" accept=".pdf,.docx,.pptx,.txt,.md" hidden>
+        <span class="small muted">${S.fileNote ? S.fileNote : 'Lecture slides, a PDF, a Word file or plain text. Or drop it here, or paste below.'}</span>
+      </div>
       <textarea class="notes" id="notes" placeholder="Paste lecture notes, a study guide or a chapter summary…">${esc(S.notes)}</textarea>
       <div class="row" style="margin-top:12px">
         <button class="btn primary" id="go" ${live ? '' : 'disabled'}>Check my readiness</button>
@@ -522,7 +584,7 @@ function viewQuiz() {
 }
 
 function viewReport() {
-  return reportHTML({
+  return kbFiled() + reportHTML({
     test, fixed: FIXED, topics: S.topics, log: S.log, flagged: S.flagged, sources: S.sources,
     audit: S.audit || null, demo: S.demo, mode: S.mode, VERDICT, genStat: genStat(),
   });
@@ -558,6 +620,22 @@ function render() {
 
 app.addEventListener('input', (e) => {
   if (e.target.id === 'notes') S.notes = e.target.value;
+});
+
+app.addEventListener('change', (e) => {
+  if (e.target.id === 'file') readUpload(e.target.files?.[0]);
+});
+
+app.addEventListener('dragover', (e) => {
+  if (S.screen !== 'home') return;
+  e.preventDefault();
+  document.getElementById('drop')?.classList.add('over');
+});
+app.addEventListener('dragleave', () => document.getElementById('drop')?.classList.remove('over'));
+app.addEventListener('drop', (e) => {
+  if (S.screen !== 'home' || !e.dataTransfer?.files?.length) return;
+  e.preventDefault();
+  readUpload(e.dataTransfer.files[0]);
 });
 
 app.addEventListener('click', (e) => {

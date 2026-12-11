@@ -222,3 +222,13 @@ footer.fine { max-width: 1160px; margin: 0 auto; padding: 0 28px 40px; font-size
 
 /* a number that is bad news, e.g. how often a short quiz is wrong */
 .bad { color: var(--rose-ink); }
+
+/* ---------- upload + knowledge base note ---------- */
+.upload { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; padding: 10px 12px; border: 1.5px dashed var(--line); border-radius: 10px; background: var(--card); }
+.upload.over { border-color: var(--china); background: var(--tint); }
+.upload .btn { cursor: pointer; }
+.upload b { color: var(--navy); }
+.kbfiled { margin: 0 0 18px; padding: 10px 14px; border-left: 3px solid var(--china); background: var(--tint); border-radius: 0 8px 8px 0; font-size: .92rem; color: var(--text); }
+.kbfiled a { color: var(--navy); font-weight: 600; }
+.kbfiled code { font-size: .85em; color: var(--navy); }
+@media print { .kbfiled { display: none; } }
