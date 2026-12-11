@@ -338,7 +338,7 @@ function viewHome() {
       <h1>Know when you're ready.</h1>
       <p class="lede">Paste your notes. ReadyCheck quizzes you one topic at a time and stops as soon as the evidence is clear: <b>Ready</b>, or <b>Review this</b>.</p>
       <div class="claim">A 4/5 on a 5-question quiz proves little: a student who knows only <b>60%</b> of a topic scores that well <b>34%</b> of the time. ReadyCheck gives that student a false "Ready" <b>under 5%</b> of the time.</div>
-      <p class="muted small">Ready means you'd answer about ${pct(test.p1)} or more of the questions on a topic correctly; Review means ${pct(test.p0)} or less. Most topics take ${Math.round(4)}–13 questions; a fixed test with the same guarantees needs ${FIXED.n}. <a href="proof.html">Why trust it →</a></p>
+      <p class="muted small">Ready means you'd answer about ${pct(test.p1)} or more of the questions on a topic correctly; Review means ${pct(test.p0)} or less. Most topics take 3–13 questions on average; a fixed test with the same guarantees needs ${FIXED.n}. <a href="proof.html">Why trust it →</a></p>
     </div>
     <div>
       <textarea class="notes" id="notes" placeholder="Paste lecture notes, a study guide or a chapter summary…">${esc(S.notes)}</textarea>

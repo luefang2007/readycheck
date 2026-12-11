@@ -47,7 +47,7 @@ These values are exact: they come from dynamic programming over every possible a
 | **90%** | 81.2% | **6.1%** | 12.7% | 11.5 | 91.9% |
 | 95% | 96.0% | 1.1% | 2.9% | 9.8 | 97.7% |
 
-The shortest fixed-length quiz with the same guarantees needs **17 questions** (pass mark 14). ReadyCheck averages 4–13 questions, depending on the student.
+The shortest fixed-length quiz with the same guarantees needs **17 questions** (pass mark 14). ReadyCheck averages 3–13 questions, depending on the student.
 
 **Assumptions:**
 - Questions on a topic are similarly hard, and answers are independent.
