@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ReadyCheck</title>
+<!--
+  ReadyCheck pitch deck, NY HACKS | TETR, 2026-12-11. Eight 1280 x 720 pages.
+  Build:  python deck/build.py   (runs numbers.py, writes data.js, prints ReadyCheck_deck.pdf)
+
+  NUMBERS: every number on these pages comes from data.js, which build.py writes from
+  numbers.json (deck/numbers.py: exact dynamic programming in rational arithmetic) and from
+  the repo (demo/bank.json stats, screenshots in deck/img/, line counts). Nothing is typed by hand
+  except the test's own settings, which numbers.json also carries.
+
+  MARKS
+    p2  one column = one of the 32 ways a 5-question quiz can go; width = its exact chance for a
+        student who knows 60%; filled cell = right answer; tone = answers right (navy = passes 4/5).
+    p4  thin lines = every move the meter can make (53 running states, 21 stopping points);
+        tone = chance a student who knows 80% makes that move (5 steps); navy = one example student.
+    p5  one bar = one exact computation, every 1% of mastery from 30% to 100% (71 bars), split into
+        the three verdicts; navy line = ReadyCheck says Ready; blue line = 5-question quiz passes.
+    p6  one dot = one (mastery, question count) pair; area and tone = chance the topic stops there;
+        ghost dots = counts that cannot happen; navy = mean questions; dashed = fixed 17-question test.
+  TONES  one ramp: warm paper -> Dawn -> Sky -> China -> navy. Navy only for ReadyCheck's answer.
+-->
+<style>
+@page { size: 1280px 720px; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; padding: 0; background: #F8F2EB }
+body {
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  color: #4E5672;
+  font-variant-numeric: tabular-nums lining-nums;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.slide {
+  position: relative; width: 1280px; height: 720px; overflow: hidden;
+  background: #F8F2EB; break-after: page; page-break-after: always;
+}
+.slide:last-of-type { break-after: auto; page-break-after: auto }
+
+.kick, .pg {
+  position: absolute; top: 44px; font-size: 11px; font-weight: 600; line-height: 1;
+  letter-spacing: .14em; text-transform: uppercase; color: #868A97;
+}
+.kick { left: 72px }
+.pg { right: 72px }
+.foot {
+  position: absolute; left: 72px; right: 72px; bottom: 36px;
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 10px; font-weight: 600; line-height: 1; letter-spacing: .1em;
+  text-transform: uppercase; color: #737787;
+}
+.foot .name { font-weight: 700; letter-spacing: .18em; color: #091D57; padding-left: 120px }
+
+h1 {
+  margin: 0; font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif;
+  font-size: 40px; line-height: 1.08; font-weight: 700; letter-spacing: -.028em; color: #091D57;
+}
+.col { position: absolute; left: 72px; top: 84px; width: 420px }
+.lede { margin: 16px 0 0; font-size: 18px; line-height: 1.5 }
+.lede b, .note b { font-weight: 600; color: #091D57 }
+.note { margin: 16px 0 0; font-size: 14.5px; line-height: 1.5; color: #5D6273 }
+.legend { margin: 16px 0 0; font-size: 12.5px; line-height: 1.55; color: #737787 }
+.fig { position: absolute; overflow: visible }
+#s5 .col { width: 452px }
+.bigcap.pre { margin-top: 24px }
+.bigcap.pre + .pair { margin-top: 12px }  /* page 5's chart starts at 548, so its text column can be wider; keeps the lede to three lines */
+
+/* big numbers */
+.pair { display: flex; gap: 34px; margin: 20px 0 0 }
+.big {
+  display: block; font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif;
+  font-size: 60px; line-height: 1; font-weight: 700; letter-spacing: -.035em; color: #091D57;
+}
+.big.alt { color: #7096D1 }
+.bigcap {
+  display: block; margin-top: 8px; font-size: 10.5px; font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase; color: #737787;
+}
+
+/* svg text */
+svg text { font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; font-variant-numeric: tabular-nums lining-nums }
+.t-lbl { font-size: 14px; fill: #4E5672 }
+.t-lblb { font-size: 14px; font-weight: 600; fill: #091D57 }
+.t-num { font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif; font-size: 21px; font-weight: 700; letter-spacing: -.02em; fill: #091D57 }
+.t-numalt { font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif; font-size: 21px; font-weight: 700; letter-spacing: -.02em; fill: #5E82BF }
+.t-big { font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif; font-size: 50px; font-weight: 700; letter-spacing: -.035em; fill: #091D57 }
+.t-cap { font-size: 10.5px; font-weight: 600; letter-spacing: .12em; fill: #737787 }
+.t-capn { font-size: 10.5px; font-weight: 700; letter-spacing: .12em; fill: #091D57 }
+.t-tick { font-size: 11.5px; fill: #87888A }
+.t-note { font-size: 13px; fill: #5D6273 }
+.halo { paint-order: stroke; stroke: #F8F2EB; stroke-width: 5px; stroke-linejoin: round }
+
+/* page 1 */
+.title-block { position: absolute; left: 72px; top: 214px; width: 600px }
+.brand {
+  font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif; font-size: 104px; line-height: 1;
+  font-weight: 700; letter-spacing: -.04em; color: #091D57; margin-left: -5px;
+}
+.tagline { margin-top: 26px; font-size: 30px; line-height: 1.3; color: #4E5672; letter-spacing: -.01em }
+.byline { margin-top: 30px; font-size: 15px; color: #737787 }
+.byline b { font-weight: 600; color: #091D57 }
+
+/* page 3 */
+.wide { position: absolute; left: 72px; top: 84px; width: 1136px }
+.shots { position: absolute; left: 72px; top: 222px; width: 1136px; display: flex; gap: 28px }
+.shots figure { margin: 0; width: 554px }
+.slot {
+  width: 554px; height: 300px; display: flex; align-items: center; justify-content: center;
+}
+.slot img { width: 554px; height: 300px; object-fit: cover; object-position: top center; display: block; border: 1px solid #CFCFCF }
+.slot.empty { border: 1px dashed #BDBCB9; background: #F1ECE5 }
+.slot.empty span { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #868A97 }
+.shots figcaption { margin-top: 8px; font-size: 13px; line-height: 1.45; color: #5D6273 }
+.shots figcaption b { font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #091D57; margin-right: 8px }
+.facts { position: absolute; left: 72px; top: 570px; width: 1136px; display: flex; gap: 28px }
+.facts div { flex: 1; font-size: 14px; line-height: 1.42; color: #4E5672 }
+.facts b { display: block; margin-bottom: 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #091D57 }
+
+/* page 7 */
+.tiers { position: absolute; left: 72px; top: 236px; width: 1136px; display: flex }
+.tier { flex: 1; padding: 0 28px; border-left: 1px solid #CFCFCF }
+.tier:first-child { padding-left: 0; border-left: 0 }
+.tier .who { font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #737787 }
+.tier .what { margin-top: 12px; font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; color: #091D57 }
+.tier p { margin: 12px 0 0; font-size: 16px; line-height: 1.5 }
+.sponsor { position: absolute; left: 72px; top: 476px; width: 1136px; padding-top: 26px; border-top: 1px solid #CFCFCF; display: flex; gap: 40px; align-items: flex-start }
+.sponsor .who { width: 200px; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #737787; padding-top: 8px }
+.sponsor .say { flex: 1; font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif; font-size: 26px; line-height: 1.3; font-weight: 600; letter-spacing: -.015em; color: #091D57 }
+.sponsor .say span { color: #4E5672; font-weight: 400 }
+.sub { margin-top: 14px; font-size: 18px; line-height: 1.5; color: #4E5672; width: 760px }
+
+/* page 8 */
+/* one column that flows top to bottom, so a longer item pushes the rest down instead of overlapping */
+.p8 { position: absolute; left: 72px; right: 72px; top: 152px; bottom: 72px; display: flex; flex-direction: column; justify-content: space-between }
+.built .cols { display: flex; gap: 44px }
+.built .cols .items { flex: 1 }
+.next .items { display: flex; gap: 24px }
+.next .items li { flex: 1; border-bottom: 0 }
+.head { font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #737787; padding-bottom: 10px; border-bottom: 1px solid #CFCFCF }
+.items { list-style: none; margin: 0; padding: 0 }
+.items li { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid #E4DFD8; font-size: 15.5px; line-height: 1.35 }
+.items .k { width: 26px; flex: none; font-size: 12px; font-weight: 700; color: #091D57; padding-top: 3px; letter-spacing: .04em }
+.items .d { flex: 1 }
+.items .d b { font-weight: 600; color: #091D57 }
+.items .d small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: #737787 }
+.repo { font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -.015em; color: #091D57 }
+.repo span { display: block; margin-bottom: 6px; font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #737787 }
+
+#err { position: absolute; z-index: 9; left: 0; top: 0; right: 0; padding: 8px 12px; background: #b00020; color: #fff; font: 13px/1.4 monospace; white-space: pre-wrap }
+</style>
+<script src="data.js"></script>
+</head>
+<body>
+
+<!-- 1 · TITLE ============================================================================ -->
+<section class="slide" id="s1">
+  <div class="kick">NY HACKS | TETR · Built for Students · December 11, 2026</div>
+  <div class="pg">1 / 8</div>
+  <div class="title-block">
+    <div class="brand">ReadyCheck</div>
+    <div class="tagline">Know when you’re ready —<br>in the fewest questions.</div>
+    <div class="byline">Built today at NY HACKS | TETR · <b>Lue Fang</b></div>
+  </div>
+  <svg class="fig" id="f1" style="left:716px; top:128px" width="492" height="470"></svg>
+  <div class="foot"><span>github.com/luefang2007/readycheck</span><span class="name">Lue Fang</span></div>
+</section>
+
+<!-- 2 · PROBLEM ========================================================================== -->
+<section class="slide" id="s2">
+  <div class="kick">ReadyCheck · The problem</div>
+  <div class="pg">2 / 8</div>
+  <div class="col">
+    <h1>Students can’t tell what they really know before an exam.</h1>
+    <p class="lede">Re-reading feels like learning. Short practice quizzes are too noisy to trust: a student who gets only <span data-v="p0"></span> of questions right on average still scores <span data-v="passMark"></span> or better on a <span data-v="quizN"></span>&#8209;question quiz <b data-v="quiz60"></b> of the time.</p>
+    <p class="lede">So students over-study what they already know, and walk into exams with blind spots.</p>
+    <p class="legend">one column = one way a <span data-v="quizN"></span>&#8209;question quiz can go, <span data-v="patterns"></span> in all · width = its chance for a student who gets <span data-v="p0"></span> right · filled = right answer · darker = more right · navy outline = scores <span data-v="passMark"></span> or better</p>
+  </div>
+  <svg class="fig" id="f2" style="left:540px; top:96px" width="668" height="560"></svg>
+  <div class="foot"><span id="foot2"></span><span class="name">Lue Fang</span></div>
+</section>
+
+<!-- 3 · PRODUCT ========================================================================== -->
+<section class="slide" id="s3">
+  <div class="kick">ReadyCheck · The product</div>
+  <div class="pg">3 / 8</div>
+  <h1 class="wide">Paste your notes. Get a verdict for every topic.</h1>
+  <svg class="fig" id="f3" style="left:72px; top:144px" width="1136" height="70"></svg>
+  <div class="shots">
+    <figure><div class="slot" id="slot-quiz"></div><figcaption><b>Quiz</b>feedback after every answer, with the line of your notes it tests</figcaption></figure>
+    <figure><div class="slot" id="slot-report"></div><figcaption><b>Report</b>a verdict per topic, and the lines of your notes to re-read</figcaption></figure>
+  </div>
+  <div class="facts">
+    <div id="f-check"><b>Self-check</b>The writer model re-answers each question from your notes before you see it.</div>
+    <div><b>Flag a question</b>Live questions get the writer’s self-check and a button: “This question looks wrong — don’t count it” takes that answer out of the evidence.</div>
+    <div><b>Private</b>Runs on a local open model, <span data-v="model"></span> via Ollama. Your notes never leave the laptop.</div>
+  </div>
+  <div class="foot"><span>Screens from the working app, instant demo on sample microeconomics notes</span><span class="name">Lue Fang</span></div>
+</section>
+
+<!-- 4 · HOW IT WORKS ===================================================================== -->
+<section class="slide" id="s4">
+  <div class="kick">ReadyCheck · How it works</div>
+  <div class="pg">4 / 8</div>
+  <div class="col">
+    <h1>An evidence meter for every topic.</h1>
+    <p class="lede">A right answer adds <b data-v="up"></b>. A wrong one adds <b data-v="down"></b>: a miss counts <span data-v="ratio"></span> a hit, because a student who gets <span data-v="p1"></span> right rarely misses.</p>
+    <p class="lede">Ready at <b data-v="A"></b>: <span data-v="stepsReady"></span> right in a row from the start. Review at <b data-v="B"></b>: <span data-v="stepsReview"></span> wrong in a row. Borderline after <span data-v="maxQ"></span> questions.</p>
+    <p class="note">This is Wald’s sequential probability ratio test (1945), invented during WWII at Columbia’s Statistical Research Group to test munitions with fewer samples.</p>
+    <p class="legend">navy = one student: <span id="exseq"></span> · thin lines = every move the meter can make · darker = more likely for a student who gets <span data-v="m80"></span> right</p>
+  </div>
+  <svg class="fig" id="f4" style="left:540px; top:92px" width="668" height="560"></svg>
+  <div class="foot"><span id="foot4"></span><span class="name">Lue Fang</span></div>
+</section>
+
+<!-- 5 · PROOF ============================================================================ -->
+<section class="slide" id="s5">
+  <div class="kick">ReadyCheck · The proof</div>
+  <div class="pg">5 / 8</div>
+  <div class="col">
+    <h1>Does it call the wrong students ready<span style="margin-left:-.07em">?</span></h1>
+    <span class="bigcap pre">Chance of Ready for a student at <span data-v="p0"></span> mastery</span>
+    <div class="pair">
+      <div><span class="big alt" data-v="quiz60"></span><span class="bigcap"><span data-v="quizN"></span>&#8209;question quiz</span></div>
+      <div><span class="big" data-v="ready60"></span><span class="bigcap">ReadyCheck</span></div>
+    </div>
+    <p class="lede"><b>Ready rules out mastery of <span data-v="p0"></span> or less</b>: a student at or below <span data-v="p0"></span> gets Ready at most <b data-v="readyLow"></b> of the time. <b>Review rules out <span data-v="p1"></span> or more</b>: at most <b data-v="reviewHigh"></b>. In between, either verdict can happen.</p>
+    <p class="note" id="verified"></p>
+    <p class="legend">one bar = one exact computation, every 1% of mastery · rising = says Ready, hanging = says Review, gap = Borderline · navy line = ReadyCheck says Ready · blue line = quiz passes at <span data-v="passMark"></span></p>
+    <p class="legend">Mastery = the chance of a right answer. With four options a blind guess is right <span data-v="guess"></span> of the time, so <span data-v="p0"></span> right ≈ knowing <span data-v="know60"></span> of the material, and <span data-v="p1"></span> ≈ <span data-v="know90"></span>.</p>
+  </div>
+  <svg class="fig" id="f5" style="left:540px; top:92px" width="668" height="560"></svg>
+  <div class="foot"><span id="foot5"></span><span class="name">Lue Fang</span></div>
+</section>
+
+<!-- 6 · FEWER QUESTIONS ================================================================== -->
+<section class="slide" id="s6">
+  <div class="kick">ReadyCheck · Fewer questions</div>
+  <div class="pg">6 / 8</div>
+  <div class="col">
+    <h1>Same guarantees, far fewer questions.</h1>
+    <div class="pair">
+      <div><span class="big alt" data-v="fixN"></span><span class="bigcap">fixed test, every time</span></div>
+      <div><span class="big" data-v="meanRange"></span><span class="bigcap">ReadyCheck, on average</span></div>
+    </div>
+    <p class="lede">The shortest fixed test with the same guarantees needs <b data-v="fixN"></b> questions (pass at <span data-v="fixK"></span>; at <span data-v="p0"></span> it says Ready <span data-v="fixFR"></span> of the time, at <span data-v="p1"></span> it says Review <span data-v="fixFV"></span>). ReadyCheck asks <b data-v="fewerRange"></b> fewer on average, depending on the student.</p>
+    <p class="legend">one dot = one mastery and question count · area and tone = chance a topic stops there · navy = average questions · dashed = the fixed test</p>
+  </div>
+  <svg class="fig" id="f6" style="left:540px; top:92px" width="668" height="560"></svg>
+  <div class="foot"><span id="foot6"></span><span class="name">Lue Fang</span></div>
+</section>
+
+<!-- 7 · WHO / BUSINESS ==================================================================== -->
+<section class="slide" id="s7">
+  <div class="kick">ReadyCheck · Who it’s for</div>
+  <div class="pg">7 / 8</div>
+  <div class="wide">
+    <h1>Every student, before every exam.</h1>
+    <div class="sub">Any course with notes. A verdict per topic after <span data-v="meanRange"></span> questions on average, so study time goes to the topics that need it.</div>
+  </div>
+  <div class="tiers">
+    <div class="tier"><div class="who">Free</div><div class="what">On your own laptop</div><p>Paste notes, get verdicts and a review list. The model runs on the student’s laptop, so there is no server cost.</p></div>
+    <div class="tier"><div class="who">Paid</div><div class="what">Sync and course packs</div><p>Your verdicts on every device, and ready-made question packs for common courses.</p></div>
+    <div class="tier"><div class="who">Licences</div><div class="what">Tutoring centres and universities</div><p>Instructors get a class-level view of the verdicts, topic by topic, before the exam.</p></div>
+  </div>
+  <div class="sponsor">
+    <div class="who">Sponsor fit · Skillcraft</div>
+    <div class="say">Skillcraft asks “did this actually work?” <span>ReadyCheck answers with a stated error rate: a student at <span data-v="p0"></span> or less hears Ready under <span data-v="alpha"></span> of the time; one at <span data-v="p1"></span> or more hears Review under <span data-v="beta"></span>.</span></div>
+  </div>
+  <div class="foot"><span>Error rates are the test’s design limits, checked exactly in deck/numbers.py</span><span class="name">Lue Fang</span></div>
+</section>
+
+<!-- 8 · BUILT TODAY / NEXT ================================================================ -->
+<section class="slide" id="s8">
+  <div class="kick">ReadyCheck · Built today</div>
+  <div class="pg">8 / 8</div>
+  <div class="wide"><h1>Built this morning. Next: a study plan.</h1></div>
+  <div class="p8">
+  <div class="built">
+    <div class="head" id="builthead">Built today</div>
+    <div class="cols">
+      <ul class="items">
+        <li><span class="k">01</span><span class="d"><b>Browser quiz app</b>: paste notes, answer, get a verdict per topic<small id="b-app"></small></span></li>
+        <li><span class="k">02</span><span class="d"><b>Live question writing on a local model</b>, while you answer<small id="b-pipe"></small></span></li>
+        <li><span class="k">03</span><span class="d"><b id="b-gatename">Self-check</b><span id="b-gatehead">: the writer re-answers each question</span><small id="b-gate"></small></span></li>
+        <li><span class="k">04</span><span class="d"><b>Flag button</b>: “This question looks wrong — don’t count it”<small>takes that answer out of the evidence</small></span></li>
+        <li><span class="k">05</span><span class="d"><b>Sequential test</b>: Wald’s SPRT with a 20&#8209;question cap<small id="b-sprt"></small></span></li>
+      </ul>
+      <ul class="items">
+        <li><span class="k">06</span><span class="d"><b>From your notes</b>: each answer shows the line it tests<small id="b-src">the report lists the lines to re-read · demo bank only</small></span></li>
+        <li><span class="k">07</span><span class="d"><b>Independent verification script</b><span id="b-verifyok"></span><small id="b-verify"></small></span></li>
+        <li><span class="k">08</span><span class="d"><b>“Why trust it” simulation page</b><small id="b-proof"></small></span></li>
+        <li><span class="k">09</span><span class="d"><b id="b-bankname">Demo bank, proofread</b><small id="b-bank"></small></span></li>
+        <li><span class="k">10</span><span class="d"><b id="b-videoname">Demo video</b><small id="b-video"></small></span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="next">
+    <div class="head">Next</div>
+    <ul class="items">
+      <li><span class="k">→</span><span class="d"><b>Upload PDFs and slides</b></span></li>
+      <li><span class="k">→</span><span class="d"><b>Spaced repetition</b> by verdict</span></li>
+      <li><span class="k">→</span><span class="d"><b>Calibrated question difficulty</b></span></li>
+      <li><span class="k">→</span><span class="d"><b>Class dashboards</b> for instructors</span></li>
+    </ul>
+  </div>
+  <div class="repo"><span>Code, proof, demo video and this deck</span>github.com/luefang2007/readycheck</div>
+  </div>
+  <div class="foot"><span id="foot8"></span><span class="name">Lue Fang</span></div>
+</section>
+
+<script>
+'use strict';
+window.addEventListener('error', e => showErr(e.message + ' @ line ' + e.lineno));
+function showErr(msg) {
+  const d = document.createElement('div'); d.id = 'err'; d.textContent = 'DECK ERROR: ' + msg;
+  document.body.prepend(d);
+}
+try {
+if (!window.N) throw new Error('data.js missing: run python deck/build.py');
+const N = window.N, BUILD = window.BUILD || {};
+
+/* ---------- palette ---------------------------------------------------------------- */
+const PAPER = '#F8F2EB', NAVY = '#091D57', BODY = '#4E5672', MINOR = '#737787';
+const DAWN = '#D0E3FF', SKY = '#BAD6EB', CHINA = '#7096D1', ROYAL = '#334EAC';
+const AXIS = '#CFCFCF', REF = '#898C92', TICK = '#87888A', GHOST = '#BDBCB9';
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const hex = c => '#' + c.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+const mix = (h, a) => { const p = rgb(PAPER), c = rgb(h); return hex(p.map((v, i) => v * (1 - a) + c[i] * a)); };
+const AREA = [mix(CHINA, .22), mix(CHINA, .45), mix(CHINA, .70), mix(CHINA, .94)];
+const LIGHT = mix(CHINA, .80);
+
+/* ---------- numbers ------------------------------------------------------------------ */
+const MINUS = '−';
+const fx = (x, d) => (x < 0 ? MINUS : '') + Math.abs(x).toFixed(d);
+const sg = (x, d) => (x < 0 ? MINUS : '+') + Math.abs(x).toFixed(d);
+const pc = (x, d) => (x * 100).toFixed(d) + '%';
+const P = N.params, MT = N.meter, TB = N.table;
+// 'qwen3.8:27b' -> 'Qwen3.8 27B', 'gemma4:31b' -> 'Gemma 4 31B'
+const prettyModel = s => String(s).replace(/^qwen/i, 'Qwen').replace(/^gemma(\d)/i, 'Gemma $1').replace(':', ' ').replace(/b$/i, 'B');
+const OPTIONS = 4;  // every question has four options (js/app.js shuffleOptions)
+const meanQs = TB.map(r => r.mean_q);
+const V = {
+  p0: pc(P.p0, 0), p1: pc(P.p1, 0), alpha: pc(P.alpha, 0), beta: pc(P.beta, 0), maxQ: P.max_q,
+  quizN: N.quiz5.n, passMark: N.quiz5.pass_at + '/' + N.quiz5.n, patterns: N.quiz5.patterns.length,
+  quiz60: pc(N.quiz5.pass60, 1),
+  up: sg(MT.up, 2), down: sg(MT.down, 2), ratio: MT.miss_vs_hit.toFixed(1) + '×',
+  A: sg(MT.ready_at, 2), B: sg(MT.review_at, 2),
+  stepsReady: MT.steps_ready, stepsReview: MT.steps_review, m80: pc(MT.lattice_m, 0),
+  ready60: pc(N.at60.ready, 1), review90: pc(N.at90.review, 1),
+  // rule-out bounds: the most Ready gets at or below p0, the most Review gets at or above p1 (every 1% of mastery)
+  readyLow: pc(Math.max(...N.fine.filter(r => r.m <= P.p0 + 1e-9).map(r => r.ready)), 1),
+  reviewHigh: pc(Math.max(...N.fine.filter(r => r.m >= P.p1 - 1e-9).map(r => r.review)), 1),
+  // mastery is the chance of a right answer; with OPTIONS choices a blind guess is right 1/OPTIONS of the time
+  guess: pc(1 / OPTIONS, 0),
+  know60: pc((P.p0 - 1 / OPTIONS) / (1 - 1 / OPTIONS), 0), know90: pc((P.p1 - 1 / OPTIONS) / (1 - 1 / OPTIONS), 0),
+  fixN: N.fixed.n, fixK: N.fixed.pass_at, fixFR: pc(N.fixed.false_ready, 1), fixFV: pc(N.fixed.false_review, 1),
+  meanRange: Math.min(...meanQs).toFixed(1) + '–' + Math.max(...meanQs).toFixed(1),
+  fewerRange: pc(N.savings_range.min, 0).replace('%', '') + '–' + pc(N.savings_range.max, 0),
+  model: prettyModel(BUILD.model || 'qwen3.8:27b'),
+};
+// the rule-out bounds must be the values at p0 and p1, or the slides' "at most" wording is wrong
+if (V.readyLow !== V.ready60 || V.reviewHigh !== V.review90)
+  throw new Error(`rule-out bound is not at p0/p1: ${V.readyLow} vs ${V.ready60}, ${V.reviewHigh} vs ${V.review90}`);
+document.querySelectorAll('[data-v]').forEach(el => {
+  const k = el.dataset.v;
+  if (!(k in V)) throw new Error('no value for ' + k);
+  el.textContent = V[k];
+});
+const PARAMS = `p0 ${P.p0.toFixed(1)} · p1 ${P.p1.toFixed(1)} · alpha ${P.alpha.toFixed(2)} · beta ${P.beta.toFixed(2)} · cap ${P.max_q}`;
+
+/* ---------- svg helpers ------------------------------------------------------------------ */
+const NS = 'http://www.w3.org/2000/svg';
+function S(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) if (attrs[k] !== undefined) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function T(parent, x, y, str, cls, attrs = {}) {
+  const t = S('text', { x, y, class: cls, ...attrs }, parent);
+  t.textContent = cls && cls.includes('t-cap') ? String(str).toUpperCase() : str;
+  return t;
+}
+const line = (g, x1, y1, x2, y2, stroke, w, extra = {}) => S('line', { x1, y1, x2, y2, stroke, 'stroke-width': w, ...extra }, g);
+const dashed = { 'stroke-dasharray': '2 5.1' };
+const poly = pts => pts.map(p => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' ');
+function dot(g, x, y, r, fill, ring = 0) {
+  if (ring) S('circle', { cx: x, cy: y, r: r + ring, fill: PAPER }, g);
+  return S('circle', { cx: x, cy: y, r, fill }, g);
+}
+
+/* ======================================================================================
+   THE METER (pages 1 and 4): every move the meter can make, and one example student.
+   ====================================================================================== */
+function drawMeter(svg, opt) {
+  const W = +svg.getAttribute('width'), H = +svg.getAttribute('height');
+  const { x0, x1, yTop, yBot } = opt;
+  const ymax = 3.45, ymin = -3.75;
+  const X = n => x0 + (x1 - x0) * n / P.max_q;
+  const Y = v => yTop + (yBot - yTop) * (ymax - v) / (ymax - ymin);
+  const g = S('g', {}, svg);
+
+  // skeleton: zero, the two thresholds, the cap
+  line(g, X(0), Y(0), X(P.max_q), Y(0), AXIS, 0.8);
+  line(g, X(0), Y(MT.ready_at), X(P.max_q), Y(MT.ready_at), REF, 1, dashed);
+  line(g, X(0), Y(MT.review_at), X(P.max_q), Y(MT.review_at), REF, 1, dashed);
+  line(g, X(P.max_q), Y(MT.ready_at), X(P.max_q), Y(MT.review_at), REF, 1, dashed);
+
+  // every move: running state -> next state (running or stopped)
+  const key = (n, r, w) => n + ',' + r + ',' + w;
+  const states = new Map(MT.lattice_states.map(s => [key(s.n, s.r, s.w), s]));
+  const stops = new Map(MT.lattice_stops.map(s => [key(s.n, s.r, s.w), s]));
+  const m = MT.lattice_m, edges = [];
+  for (const s of MT.lattice_states) {
+    for (const [rr, ww, q] of [[s.r + 1, s.w, m], [s.r, s.w + 1, 1 - m]]) {
+      const t = states.get(key(s.n + 1, rr, ww)) || stops.get(key(s.n + 1, rr, ww));
+      if (t) edges.push({ a: s, b: t, p: s.p80 * q });
+    }
+  }
+  const cuts = [0.01, 0.04, 0.12, 0.3];
+  const tone = [DAWN, SKY, mix(CHINA, .7), CHINA, ROYAL];
+  const bin = p => cuts.filter(c => p >= c).length;
+  edges.sort((a, b) => a.p - b.p);
+  for (const e of edges) line(g, X(e.a.n), Y(e.a.llr), X(e.b.n), Y(e.b.llr), tone[bin(e.p)], bin(e.p) >= 3 ? 1.2 : 0.9, { 'stroke-linecap': 'round' });
+  for (const s of MT.lattice_states) dot(g, X(s.n), Y(s.llr), 1.7, tone[bin(s.p80)]);
+  for (const s of MT.lattice_stops) S('circle', { cx: X(s.n), cy: Y(s.llr), r: 2.3, fill: PAPER, stroke: REF, 'stroke-width': 0.8 }, g);
+
+  // the example student
+  const ex = MT.example;
+  S('polyline', { points: poly(ex.map(s => [X(s.n), Y(s.llr)])), fill: 'none', stroke: NAVY, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }, g);
+  ex.forEach((s, i) => {
+    if (i === 0) { dot(g, X(0), Y(0), 3.2, NAVY, 1.7); return; }
+    const last = i === ex.length - 1;
+    if (s.answer) dot(g, X(s.n), Y(s.llr), last ? 5 : 3.6, NAVY, 1.7);
+    else { S('circle', { cx: X(s.n), cy: Y(s.llr), r: 5.3, fill: PAPER }, g); S('circle', { cx: X(s.n), cy: Y(s.llr), r: 3.6, fill: PAPER, stroke: NAVY, 'stroke-width': 1.6 }, g); }
+  });
+  return { X, Y, g, ex };
+}
+
+/* page 1: the emblem, lightly labelled */
+(function () {
+  const svg = document.getElementById('f1');
+  const { X, Y, g, ex } = drawMeter(svg, { x0: 6, x1: 420, yTop: 16, yBot: 452 });
+  T(g, X(P.max_q) + 12, Y(MT.ready_at) + 4, 'Ready', 't-capn');
+  T(g, X(P.max_q) + 12, Y(MT.review_at) + 4, 'Review', 't-cap');
+  const end = ex[ex.length - 1];
+  T(g, X(end.n) - 8, Y(end.llr) - 14, `Ready after ${end.n} answers`, 't-lblb halo', { 'text-anchor': 'end' });
+})();
+
+/* page 4: the full meter */
+(function () {
+  const svg = document.getElementById('f4');
+  const { X, Y, g, ex } = drawMeter(svg, { x0: 112, x1: 560, yTop: 18, yBot: 492 });
+  // threshold labels at the right end
+  const rx = X(P.max_q) + 12;
+  T(g, rx, Y(MT.ready_at) - 3, 'Ready', 't-capn');
+  T(g, rx, Y(MT.ready_at) + 13, sg(MT.ready_at, 2), 't-tick');
+  T(g, rx, Y(MT.review_at) - 3, 'Review', 't-capn');
+  T(g, rx, Y(MT.review_at) + 13, sg(MT.review_at, 2), 't-tick');
+  T(g, rx, Y(0) + 4, '0', 't-tick');
+  T(g, rx, Y(-1.0), 'Borderline', 't-capn');
+  T(g, rx, Y(-1.0) + 15, `after ${P.max_q}`, 't-cap');
+  // x axis
+  const yb = 528;
+  line(g, X(0), yb - 14, X(P.max_q), yb - 14, AXIS, 0.8);
+  for (const n of [0, 5, 10, 15, 20]) { line(g, X(n), yb - 14, X(n), yb - 10, TICK, 0.8); T(g, X(n), yb + 4, n, 't-tick', { 'text-anchor': 'middle' }); }
+  T(g, X(10), yb + 24, 'questions answered', 't-cap', { 'text-anchor': 'middle' });
+  T(g, X(0) - 6, 8, 'evidence', 't-cap');
+  // step annotations on the example
+  const w = ex.find(s => s.answer === false);
+  const before = ex[ex.indexOf(w) - 1];
+  T(g, X(w.n) + 10, Y(w.llr) + 30, sg(MT.down, 2), 't-num halo');
+  T(g, X(w.n) + 10, Y(w.llr) + 46, 'one wrong answer', 't-cap halo');
+  T(g, X(0) - 14, Y(0) - 8, sg(MT.up, 2), 't-num halo', { 'text-anchor': 'end' });
+  T(g, X(0) - 14, Y(0) - 32, 'each right answer', 't-cap halo', { 'text-anchor': 'end' });
+  T(g, X(0) - 14, Y(0) + 18, 'start', 't-cap', { 'text-anchor': 'end' });
+  const end = ex[ex.length - 1];
+  T(g, X(end.n) + 10, Y(end.llr) - 12, `Ready at question ${end.n}`, 't-lblb halo');
+  document.getElementById('exseq').textContent =
+    ex.slice(1).map(s => s.answer ? 'right' : 'wrong').reduce((acc, a) => {
+      const last = acc[acc.length - 1];
+      if (last && last.a === a) last.k++; else acc.push({ a, k: 1 });
+      return acc;
+    }, []).map(r => `${r.k} ${r.a}`).join(', ');
+  document.getElementById('foot4').textContent =
+    `${MT.lattice_states.length} states + ${MT.lattice_stops.length} stopping points · ${PARAMS}`;
+})();
+
+/* ======================================================================================
+   PAGE 2: the 32 ways a 5-question quiz can go, width = chance for a 60% student
+   ====================================================================================== */
+(function () {
+  const svg = document.getElementById('f2');
+  const g = S('g', {}, svg);
+  const pats = N.quiz5.patterns, Q = N.quiz5.n, pass = N.quiz5.pass_at;
+  const left = 34, right = 668, colGap = 2, groupGap = 14;
+  const groups = [...new Set(pats.map(p => p.right))];
+  const avail = (right - left) - (pats.length - groups.length) * colGap - (groups.length - 1) * groupGap;
+  const top = 168, cellH = 50, cellGap = 4;
+  const tone = k => k >= pass ? AREA[3] : [AREA[0], AREA[0], AREA[1], AREA[2]][k];
+  const span = {};
+  let x = left;
+  pats.forEach((p, i) => {
+    if (i > 0) x += p.right !== pats[i - 1].right ? groupGap : colGap;
+    const w = p.p60 * avail;
+    span[p.right] = span[p.right] || { x0: x, x1: x, p: 0, n: 0 };
+    span[p.right].x1 = x + w; span[p.right].p += p.p60; span[p.right].n++;
+    p.answers.forEach((ok, j) => {
+      const y = top + j * (cellH + cellGap);
+      if (ok && p.right >= pass) S('rect', { x: x + 0.675, y: y + 0.675, width: w - 1.35, height: cellH - 1.35, fill: tone(p.right), stroke: NAVY, 'stroke-width': 1.35 }, g);
+      else if (ok) S('rect', { x, y, width: w, height: cellH, fill: tone(p.right) }, g);
+      else S('rect', { x: x + 0.4, y: y + 0.4, width: Math.max(0.1, w - 0.8), height: cellH - 0.8, fill: 'none', stroke: AXIS, 'stroke-width': 0.8 }, g);
+    });
+    x += w;
+  });
+  // row names
+  for (let j = 0; j < Q; j++) T(g, left - 10, top + j * (cellH + cellGap) + cellH / 2 + 4, 'Q' + (j + 1), 't-tick', { 'text-anchor': 'end' });
+  // group labels: answers right, and the group's chance
+  const yb = top + Q * (cellH + cellGap) + 14;
+  for (const k of groups) {
+    const s = span[k], cx = (s.x0 + s.x1) / 2;
+    T(g, cx, yb + 6, k, k >= pass ? 't-lblb' : 't-lbl', { 'text-anchor': 'middle' });
+    T(g, cx, yb + 26, (s.p * 100).toFixed(1), k >= pass ? 't-capn' : 't-tick', { 'text-anchor': 'middle' });
+  }
+  T(g, left, yb + 52, `answers right out of ${Q} · % of the time`, 't-cap');
+  // the answer: bracket over the passing columns
+  const a = span[pass].x0, b = span[Q].x1, yB = top - 16;
+  S('path', { d: `M${a},${yB + 7} V${yB} H${b} V${yB + 7}`, fill: 'none', stroke: NAVY, 'stroke-width': 1.35 }, g);
+  T(g, b, yB - 14, pc(N.quiz5.pass60, 1), 't-big', { 'text-anchor': 'end' });
+  T(g, b, yB - 70, `pass at ${pass}/${Q}: ${N.quiz5.pass_patterns} of ${pats.length} ways`, 't-capn', { 'text-anchor': 'end' });
+  const sum = groups.map(k => (span[k].p * 100).toFixed(1));
+  const total = sum.reduce((s, v) => s + +v, 0).toFixed(1);
+  document.getElementById('foot2').textContent =
+    `${sum.join(' + ')} = ${total}% of the time · ${pats.length} answer patterns · exact binomial`;
+})();
+
+/* ======================================================================================
+   PAGE 3: the flow
+   ====================================================================================== */
+(function () {
+  const svg = document.getElementById('f3');
+  const g = S('g', {}, svg);
+  const steps = [
+    ['Paste your notes', 'any course'],
+    ['AI writes questions', 'exam-style, for each topic'],
+    ['Answer one at a time', 'the meter moves each time'],
+    ['A verdict per topic', 'Ready, Review or Borderline'],
+    ['A review list', 'the lines to re-read'],
+  ];
+  const x0 = 10, x1 = 1136 - 216, y = 10;
+  const X = i => x0 + (x1 - x0) * i / (steps.length - 1);
+  line(g, X(0), y, X(steps.length - 1), y, REF, 1.2);
+  steps.forEach(([a, b], i) => {
+    S('circle', { cx: X(i), cy: y, r: 9, fill: PAPER, stroke: i === 3 ? NAVY : REF, 'stroke-width': i === 3 ? 1.6 : 1.2 }, g);
+    T(g, X(i), y + 4, i + 1, i === 3 ? 't-capn' : 't-cap', { 'text-anchor': 'middle' });
+    T(g, X(i) - 10, y + 34, a, 't-lblb');
+    T(g, X(i) - 10, y + 53, b, 't-lbl');
+  });
+})();
+
+/* page 3, first card: the second-model audit of the demo bank (demo/audit.json) */
+(function () {
+  const A = BUILD.audit;
+  if (!A) return;
+  const c = A.counts, pass = c.current_questions - c.current_flagged.length;
+  const tied = A.tagged == null ? ''
+    : A.tagged === c.current_questions ? 'Each is tied to the line of the notes it tests.'
+    : `${A.tagged} of ${c.current_questions} are tied to the line of the notes they test.`;
+  document.getElementById('f-check').innerHTML = '<b>Two models, not one</b>' +
+    `Demo questions by ${prettyModel(A.writer)}, audited blind by ${prettyModel(A.checker)}: ${pass} of ${c.current_questions} pass. ${tied}`;
+})();
+
+/* screenshots: build.py says which exist */
+(function () {
+  for (const name of ['quiz', 'report']) {
+    const slot = document.getElementById('slot-' + name);
+    const img = (BUILD.images || {})[name];
+    if (img) {
+      const el = document.createElement('img');
+      el.src = img.src; el.alt = name;
+      slot.appendChild(el);
+    } else {
+      slot.classList.add('empty');
+      slot.innerHTML = `<span>${name} screenshot</span>`;
+    }
+  }
+})();
+
+/* ======================================================================================
+   PAGE 5: chance the verdict is Ready, against true mastery
+   ====================================================================================== */
+(function () {
+  const svg = document.getElementById('f5');
+  const g = S('g', {}, svg);
+  const x0 = 54, x1 = 630, yt = 30, yb = 452;
+  const X = m => x0 + (x1 - x0) * (m - 0.3) / 0.7;
+  const Y = p => yb - (yb - yt) * p;
+  // bars: one per 1% of mastery, split into Ready / Borderline / Review
+  // Ready rises from the bottom, Review hangs from the top, the gap between is Borderline.
+  const bw = 3.2;
+  for (const r of N.fine) {
+    const x = X(r.m) - bw / 2;
+    const yR = Y(r.ready), yV = Y(1 - r.review);
+    if (yR - yV > 0.5) line(g, X(r.m), yV, X(r.m), yR, AXIS, 0.8);
+    if (r.ready > 0) S('rect', { x, y: yR, width: bw, height: Y(0) - yR, fill: AREA[1] }, g);
+    if (r.review > 0) S('rect', { x, y: Y(1), width: bw, height: yV - Y(1), fill: AREA[0] }, g);
+  }
+  // axes
+  for (const p of [0, 0.25, 0.5, 0.75, 1]) T(g, x0 - 14, Y(p) + 4, pc(p, 0), 't-tick', { 'text-anchor': 'end' });
+  for (let i = 3; i <= 10; i++) T(g, X(i / 10), yb + 22, (i * 10) + '%', 't-tick', { 'text-anchor': 'middle' });
+  T(g, x0 - 46, yt - 16, 'chance the verdict is Ready', 't-cap');
+  // zones
+  const yz = yb + 44;
+  const zone = (a, b, labels) => {
+    S('path', { d: `M${X(a) + 2},${yz - 5} V${yz} H${X(b) - 2} V${yz - 5}`, fill: 'none', stroke: REF, 'stroke-width': 0.8 }, g);
+    labels.forEach((s, i) => T(g, (X(a) + X(b)) / 2, yz + 18 + 14 * i, s, 't-cap', { 'text-anchor': 'middle' }));
+  };
+  // rule-out framing: below p0 Ready is rare, above p1 Review is rare, in between either can happen
+  zone(0.3, P.p0, [`Ready at most ${V.readyLow}`]);
+  zone(P.p0, P.p1, ['either verdict can happen']);
+  zone(P.p1, 1.0, ['Review', `at most ${V.reviewHigh}`]);
+  T(g, X(0.3), yz + 52, 'true mastery: the chance of answering a fresh question on the topic right', 't-cap');
+  // band names
+  T(g, X(0.42), Y(0.62), 'Review', 't-cap');
+  // the Borderline gap is a narrow diagonal band; sit the label above the navy line, which passes 0.50 at m = 0.825
+  T(g, X(0.78), Y(0.53), 'Borderline', 't-cap halo', { 'text-anchor': 'middle' });
+  T(g, X(0.965), Y(0.42), 'Ready', 't-cap halo', { 'text-anchor': 'middle' });
+  // lines
+  const F = N.fine;
+  S('polyline', { points: poly(F.map(r => [X(r.m), Y(r.quiz5_pass)])), fill: 'none', stroke: CHINA, 'stroke-width': 1.6 }, g);
+  S('polyline', { points: poly(F.map(r => [X(r.m), Y(r.ready)])), fill: 'none', stroke: NAVY, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }, g);
+  for (const r of TB) dot(g, X(r.m), Y(r.quiz5_pass), 3.2, CHINA, 1.7);
+  for (const r of TB) dot(g, X(r.m), Y(r.ready), 3.9, NAVY, 1.7);
+  // callouts at p0 and p1
+  const r60 = TB.find(r => r.m === P.p0), r90 = TB.find(r => r.m === P.p1);
+  T(g, X(P.p0) - 10, Y(r60.quiz5_pass) - 12, pc(r60.quiz5_pass, 1), 't-numalt halo', { 'text-anchor': 'end' });
+  T(g, X(P.p0) - 10, Y(r60.quiz5_pass) + 6, 'quiz', 't-cap halo', { 'text-anchor': 'end' });
+  T(g, X(P.p0) + 10, Y(r60.ready) - 22, pc(r60.ready, 1), 't-num halo');
+  T(g, X(P.p0) + 10, Y(r60.ready) - 6, 'ReadyCheck', 't-capn halo');
+  // review at p1: the gap at the top of the 90% bar
+  const xr = X(P.p1), yA = Y(1), yBr = Y(r90.ready + r90.borderline);
+  S('path', { d: `M${xr - 7},${yA} H${xr - 12} V${yBr} H${xr - 7}`, fill: 'none', stroke: NAVY, 'stroke-width': 1.2 }, g);
+  T(g, xr - 18, yA + 14, pc(r90.review, 1), 't-num halo', { 'text-anchor': 'end' });
+  T(g, xr - 18, yA + 30, `says Review at ${pc(P.p1, 0)}`, 't-capn halo', { 'text-anchor': 'end' });
+  T(g, xr - 18, yA + 45, `promise: under ${pc(P.beta, 0)}`, 't-cap halo', { 'text-anchor': 'end' });
+  const VF = BUILD.verify;
+  if (VF && VF.ok) document.getElementById('verified').textContent =
+    `Checked twice: a separate script (${VF.script}) recomputes these numbers with exact fractions and simulates ${VF.trials.toLocaleString('en-US')} students per mastery. It prints “ALL CLAIMS VERIFIED”.`;
+  document.getElementById('foot5').textContent = `${N.fine.length} masteries, 30% to 100% · exact sums over every answer path · deck/numbers.py`;
+})();
+
+/* ======================================================================================
+   PAGE 6: how many questions a topic takes
+   ====================================================================================== */
+(function () {
+  const svg = document.getElementById('f6');
+  const g = S('g', {}, svg);
+  const x0 = 54, x1 = 600, yt = 30, yb = 470;
+  const X = m => x0 + (x1 - x0) * (m - 0.3) / 0.7;
+  const Y = q => yb - (yb - yt) * q / P.max_q;
+  // axes
+  for (const q of [0, 5, 10, 15, 20]) T(g, x0 - 22, Y(q) + 4, q, 't-tick', { 'text-anchor': 'end' });
+  for (let i = 3; i <= 10; i++) T(g, X(i / 10), yb + 26, (i * 10) + '%', 't-tick', { 'text-anchor': 'middle' });
+  T(g, (x0 + x1) / 2, yb + 50, 'true mastery', 't-cap', { 'text-anchor': 'middle' });
+  T(g, x0 - 46, yt - 16, 'questions asked on one topic', 't-cap');
+  // the fixed test, under the field
+  line(g, X(0.3) - 8, Y(N.fixed.n), X(1) + 8, Y(N.fixed.n), REF, 1, dashed);
+  T(g, X(1) + 14, Y(N.fixed.n) + 7, N.fixed.n, 't-numalt');
+  // field: chance of stopping at each question count
+  const rowGap = (yb - yt) / P.max_q;
+  const r1 = 0.5 * rowGap;               // p = 1 fills half a row each side
+  const cuts = [0.02, 0.06, 0.15];
+  const tone = p => AREA[cuts.filter(c => p >= c).length];
+  for (const col of N.field) {
+    const byN = {};
+    for (const c of col.cells) byN[c.n] = (byN[c.n] || 0) + c.p;
+    for (let n = 1; n <= P.max_q; n++) {
+      const p = byN[n] || 0;
+      if (p <= 0) { dot(g, X(col.m), Y(n), 0.9, GHOST); continue; }
+      dot(g, X(col.m), Y(n), r1 * Math.sqrt(p), tone(p));
+    }
+  }
+  T(g, X(1) + 8, Y(N.fixed.n) - 9, 'fixed test, same guarantees', 't-cap halo', { 'text-anchor': 'end' });
+  // the average
+  S('polyline', { points: poly(N.fine.map(r => [X(r.m), Y(r.mean_q)])), fill: 'none', stroke: NAVY, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }, g);
+  for (const r of TB) dot(g, X(r.m), Y(r.mean_q), 3.9, NAVY, 1.7);
+  const lo = TB[0], hi = TB.reduce((a, b) => b.mean_q > a.mean_q ? b : a), last = TB[TB.length - 1];
+  const sav = m => N.savings.find(s => s.m === m).fewer;
+  // the saving: from the average up to the fixed test, between two columns
+  const gap = (r, from) => {
+    const x = X(r.m) + 13, ya = Y(r.mean_q) - from, yz = Y(N.fixed.n) + 4;
+    S('path', { d: `M${x - 5},${ya} H${x} V${yz} H${x - 5}`, fill: 'none', stroke: NAVY, 'stroke-width': 1.35 }, g);
+    T(g, x + 7, (ya + yz) / 2 + 2, MINUS + pc(sav(r.m), 0), 't-num halo');
+    T(g, x + 7, (ya + yz) / 2 + 17, 'vs fixed test', 't-capn halo');
+  };
+  T(g, X(lo.m) - 10, Y(lo.mean_q) + 6, lo.mean_q.toFixed(1), 't-num halo', { 'text-anchor': 'end' });
+  gap(lo, 6);
+  T(g, X(hi.m), Y(hi.mean_q) - 14, hi.mean_q.toFixed(1), 't-num halo', { 'text-anchor': 'middle' });
+  gap(hi, 34);
+  T(g, X(last.m) + 14, Y(last.mean_q) + 6, last.mean_q.toFixed(1), 't-num halo');
+  document.getElementById('foot6').textContent =
+    `${N.field.length} masteries × ${P.max_q} question counts · exact · fixed test: smallest n with both limits`;
+})();
+
+/* ======================================================================================
+   PAGE 8: what is in the repo
+   ====================================================================================== */
+(function () {
+  const R = BUILD.repo || {}, B = BUILD.bank;
+  const fmt = n => n.toLocaleString('en-US');
+  const files = R.files || [];
+  const put = (id, txt) => { document.getElementById(id).textContent = txt || ''; };
+  const group = paths => {
+    const have = paths.filter(p => files.some(f => f.path === p));
+    const n = files.filter(f => have.includes(f.path)).reduce((s, f) => s + f.lines, 0);
+    return have.length ? `${have.join(', ')} · ${fmt(n)} lines` : '';
+  };
+  put('b-app', group(['index.html', 'js/app.js', 'js/charts.js', 'css/style.css']));
+  put('b-pipe', `${V.model} via Ollama · ` + group(['prompts.json', 'js/llm.js', 'tools/gen_bank.py']));
+  put('b-sprt', group(['js/sprt.js']));
+  const A = BUILD.audit;
+  if (A) {
+    const c = A.counts, pass = c.current_questions - c.current_flagged.length;
+    document.getElementById('b-gatename').textContent = 'Blind second-model audit';
+    put('b-gatehead', ' of the demo bank');
+    const of = (a, b) => `${a}\u00a0of\u00a0${b}`;
+    put('b-gate', `${prettyModel(A.checker)} · flagged ${of(c.as_written_flagged, c.written)} as written, ` +
+      `${c.flagged_and_changed_by_proofread} of them also changed by the proofread · ${of(pass, c.current_questions)} pass now · ` +
+      group(['tools/audit_bank.py']));
+    put('b-src', `the report lists the lines to re-read · demo bank only, ` +
+      (c.current_lines_cited === c.note_lines ? `all ${c.note_lines} note lines covered` : `${c.current_lines_cited} of ${c.note_lines} note lines covered`));
+  }
+  const VF = BUILD.verify;
+  if (VF && VF.ok) put('b-verifyok', ': prints “ALL CLAIMS VERIFIED”');
+  put('b-verify', VF && VF.ok
+    ? `${VF.script} · exact fractions and ${fmt(VF.trials)} simulated students per mastery`
+    : group(['tools/verify_sprt.py']));
+  put('b-proof', group(['proof.html', 'js/proof.js', 'css/proof.css']));
+  if (B && B.topics && B.stats) {
+    const nq = B.topics.reduce((s, t) => s + t.questions, 0), st = B.stats, rv = B.review;
+    document.getElementById('b-bankname').textContent = rv ? `${nq}-question demo bank, proofread` : `${nq}-question demo bank`;
+    let txt = `${B.topics.length} topics by ${V.model} · the self-check caught ${st.failed_self_check} of ${st.written}`;
+    if (rv) txt += `; a proofread fixed ${rv.keys_fixed} wrong answer keys (${pc(rv.keys_fixed / rv.checked, 1)}), replaced ${rv.replaced} near-duplicate or off-topic questions and reworded ${rv.reworded}`;
+    put('b-bank', txt);
+  }
+  const VD = BUILD.video;
+  if (VD) {
+    if (VD.seconds) document.getElementById('b-videoname').textContent = `${Math.round(VD.seconds)} s demo video`;
+    put('b-video', `${VD.path}, recorded by a script (tools/record_demo.py)`);
+  }
+  if (files.length) document.getElementById('builthead').textContent = `Built today · ${files.length} files · ${fmt(R.lines)} lines of code`;
+  document.getElementById('foot8').textContent =
+    `Counts from the repo at build time, non-blank lines${B ? ' · demo notes: ' + B.notes : ''}`;
+})();
+
+} catch (err) { showErr(err && err.stack || String(err)); }
+</script>
+</body>
+</html>
