@@ -1,7 +1,7 @@
 {
  "checker": "gemma4:31b",
  "writer": "qwen3.8:27b",
- "generated": "2026-12-11 11:43",
+ "generated": "2026-12-11 11:45",
  "checker_seconds": 390,
  "seed": 20261211,
  "rule": "pass = the checker's best answer is the key AND the key is the only option it marks correct. The checker sees the options in a seeded random order and never sees the key.",
