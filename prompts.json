@@ -1,0 +1,54 @@
+{
+  "model": "qwen3.8:27b",
+  "options": { "num_ctx": 8192, "temperature": 0.6 },
+  "system": "You are ReadyCheck, a careful study assistant for university students. You only use facts that are in the student's notes.",
+  "topics": {
+    "options": { "temperature": 0.2 },
+    "user": "NOTES:\n{notes}\n\nTASK: List the 3 to 5 main topics an exam on these notes would test, in the order they appear. For each, give a short title (at most 6 words) and a one-sentence summary of what it covers.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": { "title": { "type": "string" }, "summary": { "type": "string" } },
+            "required": ["title", "summary"]
+          }
+        }
+      },
+      "required": ["topics"]
+    }
+  },
+  "questions": {
+    "user": "NOTES:\n{notes}\n\nTASK: Write {n} multiple-choice exam questions on this topic only: {title} — {summary}\n\nRules:\n- Test understanding: apply a rule to a new example, predict an effect, compare two ideas, or catch a common mistake. No trivia, and do not copy sentences from the notes.\n- Exactly one option is correct. The other three are plausible mistakes a student might make.\n- No \"all of the above\" or \"none of the above\".\n- Keep each question under 35 words and each option under 14 words.\n- \"answer\" is the index (0-3) of the correct option.\n- \"explanation\" is one sentence on why the correct option is right, based on the notes.{avoid}",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "question": { "type": "string" },
+              "options": { "type": "array", "items": { "type": "string" } },
+              "answer": { "type": "integer" },
+              "explanation": { "type": "string" }
+            },
+            "required": ["question", "options", "answer", "explanation"]
+          }
+        }
+      },
+      "required": ["questions"]
+    }
+  },
+  "check": {
+    "options": { "temperature": 0 },
+    "user": "NOTES:\n{notes}\n\nTASK: Answer this multiple-choice question using only the notes.\nQUESTION: {question}\nOPTIONS:\n{options}\nReturn the index (0-3) of the correct option.",
+    "schema": {
+      "type": "object",
+      "properties": { "answer": { "type": "integer" } },
+      "required": ["answer"]
+    }
+  }
+}
