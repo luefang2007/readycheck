@@ -621,15 +621,15 @@
      "explanation": "Deadweight loss represents the surplus that disappears because beneficial trades no longer happen."
     },
     {
-     "question": "If a subsidy is provided for a good with a positive externality, what happens to the market quantity?",
+     "question": "A city caps taxi fares below the market equilibrium. Fewer rides happen, including rides that both drivers and riders would gladly have agreed to. What is the value of those lost rides called?",
      "options": [
-      "Quantity falls below the efficient level",
-      "Quantity rises toward the efficient level",
-      "Quantity remains at the private optimum",
-      "Quantity becomes ambiguous without price data"
+      "Producer surplus",
+      "Consumer surplus",
+      "Deadweight loss",
+      "Tax incidence"
      ],
-     "answer": 1,
-     "explanation": "A subsidy moves output toward the efficient level when the market produces too little due to a positive externality."
+     "answer": 2,
+     "explanation": "Binding price controls create deadweight loss: surplus that disappears because trades that would have benefited both sides no longer happen."
     },
     {
      "question": "A tax is levied on buyers. Who bears more of the burden if demand is less elastic than supply?",
@@ -919,7 +919,7 @@
   "checked": 80,
   "keys_fixed": 2,
   "reworded": 5,
-  "replaced": 22,
+  "replaced": 23,
   "log": "demo/review_log.md"
  }
 }

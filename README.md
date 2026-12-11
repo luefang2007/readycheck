@@ -15,10 +15,16 @@ Practice testing itself is one of the best-supported study techniques (Roediger 
 ## How it works
 
 1. **Notes → topics.** A local model (`qwen3.8:27b` through Ollama) lists the 3–5 topics an exam on the notes would test.
-2. **Topics → questions.** The model writes multiple-choice questions five at a time, using only the notes.
-   - Each question is answered a second time by the model without the key. If the two answers disagree, the question is thrown out.
-   - The options are shuffled.
-   - Questions keep being written in the background while you answer.
+2. **Topics → questions.** The model writes multiple-choice questions five at a time, using only the notes. Questions keep being written in the background while you answer, and the options are shuffled. Several checks guard question quality:
+   - **Self-check.** The writer model re-answers each question without the key, and disagreements are dropped. On the demo bank this rejected 0 of 80, even with shuffled options, so it is not the real gate.
+   - **Second-model audit (demo bank).** In `tools/audit_bank.py`, a model from a different family (gemma4:31b) reviews every question blind.
+     - On the 80 questions as written it flagged 9:
+       - 5 failed the answer check, including both questions that had two correct options and 1 of the 2 wrong answer keys;
+       - 4 were off-topic.
+     - It cannot see duplicates or badly worded stems, so the bank was also proofread (`demo/review_log.md`).
+     - The current bank passes 79 of 80. The one flag (T3Q16) is the checker's mistake: its best answer is the key.
+   - **Source lines.** Every demo question is tied to the line of the notes it tests (`demo/sources.json`). Each line is asked once before any line repeats, and the report lists the lines to re-read.
+   - **Flag button.** "This question looks wrong — don't count it" removes an answer from the evidence. Live mode has only the self-check and this button.
 3. **Answers → evidence.** Each topic is a sequential probability ratio test (Wald, 1945):
 
    | | evidence |
@@ -90,5 +96,5 @@ python tools/gen_bank.py demo/notes_microecon.md demo/bank.json --per-topic 20
 
 ## Limits
 
-- Questions are written by a language model and can be wrong. The model's self-check rejected none of the 80 demo questions. A proofread afterwards found 2 wrong answer keys and 5 ambiguous questions, and replaced 22 near-duplicates; see `demo/review_log.md`. That is why every question has a **"This question looks wrong — don't count it"** button: it removes the answer from the evidence.
+- Questions are written by a language model and can be wrong. The second-model audit and the proofread ran on the demo bank only. The proofread fixed 2 wrong answer keys, reworded 5 questions and replaced 23 near-duplicate or off-topic ones; see `demo/review_log.md` and `demo/audit.json`. Live mode relies on the writer's self-check, which caught nothing on the demo bank, plus the flag button. Running the second-model audit live is a next step.
 - Real questions differ in difficulty. The next step is to calibrate each question's difficulty from answer data, and to schedule retests with spaced repetition.

@@ -3,8 +3,8 @@
 - Questions checked: 80 (4 topics x 20)
 - Answer keys fixed: 2
 - Questions reworded (stem or option text changed, still the same question): 7 (includes the 2 key fixes)
-- Questions rewritten (near-duplicates or off-topic, replaced by a new question on the same topic): 22
-- Total questions changed: 29; unchanged: 51
+- Questions rewritten (near-duplicates or off-topic, replaced by a new question on the same topic): 23
+- Total questions changed: 30; unchanged: 50
 
 Option letters: A=0, B=1, C=2, D=3. Unlisted questions were checked and left as they were.
 
@@ -37,3 +37,4 @@ Option letters: A=0, B=1, C=2, D=3. Unlisted questions were checked and left as 
 - T4Q18 [rewrite]: near-duplicate of Q8 (Coase breaks down with high transaction costs). Rewritten as an 'excludable' definition question.
 - T4Q19 [rewrite]: near-duplicate of Q7 (vaccinations, market produces too little). Rewritten as an example-of-positive-externality question.
 - T4Q20 [rewrite]: near-duplicate of Q9 (open-ocean fish as common resource). Rewritten as a tragedy-of-the-commons question.
+- T3Q15 [rewrite, after the second-model audit]: the subsidy / positive-externality question tested note line 24 (topic 4, externalities) while sitting in topic 3. Replaced with an applied deadweight-loss question on a binding price ceiling (note line 20). Key C.

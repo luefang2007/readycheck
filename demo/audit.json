@@ -1,0 +1,5276 @@
+{
+ "checker": "gemma4:31b",
+ "writer": "qwen3.8:27b",
+ "generated": "2026-12-11 11:43",
+ "checker_seconds": 390,
+ "seed": 20261211,
+ "rule": "pass = the checker's best answer is the key AND the key is the only option it marks correct. The checker sees the options in a seeded random order and never sees the key.",
+ "writer_self_check": {
+  "written": 80,
+  "invalid": 0,
+  "failed_self_check": 0,
+  "kept": 80
+ },
+ "counts": {
+  "written": 80,
+  "writer_self_check_rejected": 0,
+  "as_written_flagged": 9,
+  "as_written_failed_answer_check": 5,
+  "as_written_off_topic": 4,
+  "proofread_changed": 29,
+  "flagged_and_changed_by_proofread": 7,
+  "flagged_not_changed_by_proofread": [
+   "T3Q15",
+   "T3Q16"
+  ],
+  "current_questions": 80,
+  "current_flagged": [
+   "T3Q16"
+  ],
+  "current_failed_answer_check": 1,
+  "current_off_topic": 0,
+  "note_lines": 27,
+  "as_written_lines_cited": 23,
+  "current_lines_cited": 27
+ },
+ "as_written": {
+  "source": "git 685845c:demo/bank.json",
+  "n": 80,
+  "audited": 80,
+  "pass": 75,
+  "fail": 5,
+  "best_differs": 2,
+  "several_correct": 3,
+  "none_correct": 2,
+  "off_topic": 4,
+  "no_source": 0,
+  "failed": [
+   {
+    "id": "T1Q12",
+    "reasons": [
+     "several_correct"
+    ],
+    "key": 1,
+    "best": 1,
+    "correct": [
+     false,
+     true,
+     false,
+     true
+    ]
+   },
+   {
+    "id": "T2Q8",
+    "reasons": [
+     "several_correct"
+    ],
+    "key": 0,
+    "best": 0,
+    "correct": [
+     true,
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "T3Q13",
+    "reasons": [
+     "best_differs",
+     "none_correct"
+    ],
+    "key": 1,
+    "best": null,
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "T3Q16",
+    "reasons": [
+     "several_correct"
+    ],
+    "key": 0,
+    "best": 0,
+    "correct": [
+     true,
+     false,
+     false,
+     true
+    ]
+   },
+   {
+    "id": "T4Q5",
+    "reasons": [
+     "best_differs",
+     "none_correct"
+    ],
+    "key": 3,
+    "best": null,
+    "correct": [
+     false,
+     false,
+     false,
+     false
+    ]
+   }
+  ],
+  "off_topic_ids": [
+   "T1Q19",
+   "T3Q6",
+   "T3Q9",
+   "T3Q15"
+  ],
+  "grid": [
+   {
+    "id": "T1Q1",
+    "topic": 0,
+    "index": 0,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     4
+    ]
+   },
+   {
+    "id": "T1Q2",
+    "topic": 0,
+    "index": 1,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     2
+    ]
+   },
+   {
+    "id": "T1Q3",
+    "topic": 0,
+    "index": 2,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     6
+    ]
+   },
+   {
+    "id": "T1Q4",
+    "topic": 0,
+    "index": 3,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     5
+    ]
+   },
+   {
+    "id": "T1Q5",
+    "topic": 0,
+    "index": 4,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     7
+    ]
+   },
+   {
+    "id": "T1Q6",
+    "topic": 0,
+    "index": 5,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     4
+    ]
+   },
+   {
+    "id": "T1Q7",
+    "topic": 0,
+    "index": 6,
+    "in_other_bank": false,
+    "proofread": [
+     "other_reword"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "T1Q8",
+    "topic": 0,
+    "index": 7,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     7
+    ]
+   },
+   {
+    "id": "T1Q9",
+    "topic": 0,
+    "index": 8,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     1
+    ]
+   },
+   {
+    "id": "T1Q10",
+    "topic": 0,
+    "index": 9,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     7
+    ]
+   },
+   {
+    "id": "T1Q11",
+    "topic": 0,
+    "index": 10,
+    "in_other_bank": false,
+    "proofread": [
+     "other_reword"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     1
+    ]
+   },
+   {
+    "id": "T1Q12",
+    "topic": 0,
+    "index": 11,
+    "in_other_bank": false,
+    "proofread": [
+     "two_correct"
+    ],
+    "pass": false,
+    "reasons": [
+     "several_correct"
+    ],
+    "on_topic": true,
+    "lines": [
+     5
+    ]
+   },
+   {
+    "id": "T1Q13",
+    "topic": 0,
+    "index": 12,
+    "in_other_bank": false,
+    "proofread": [
+     "wrong_key"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     6
+    ]
+   },
+   {
+    "id": "T1Q14",
+    "topic": 0,
+    "index": 13,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     5
+    ]
+   },
+   {
+    "id": "T1Q15",
+    "topic": 0,
+    "index": 14,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     7
+    ]
+   },
+   {
+    "id": "T1Q16",
+    "topic": 0,
+    "index": 15,
+    "in_other_bank": false,
+    "proofread": [
+     "duplicate"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     1
+    ]
+   },
+   {
+    "id": "T1Q17",
+    "topic": 0,
+    "index": 16,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     5,
+     7
+    ]
+   },
+   {
+    "id": "T1Q18",
+    "topic": 0,
+    "index": 17,
+    "in_other_bank": false,
+    "proofread": [
+     "duplicate"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     4
+    ]
+   },
+   {
+    "id": "T1Q19",
+    "topic": 0,
+    "index": 18,
+    "in_other_bank": false,
+    "proofread": [
+     "off_topic",
+     "duplicate"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": false,
+    "lines": [
+     21
+    ]
+   },
+   {
+    "id": "T1Q20",
+    "topic": 0,
+    "index": 19,
+    "in_other_bank": false,
+    "proofread": [
+     "duplicate"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     7
+    ]
+   },
+   {
+    "id": "T2Q1",
+    "topic": 1,
+    "index": 0,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     8,
+     9
+    ]
+   },
+   {
+    "id": "T2Q2",
+    "topic": 1,
+    "index": 1,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     12
+    ]
+   },
+   {
+    "id": "T2Q3",
+    "topic": 1,
+    "index": 2,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     11
+    ]
+   },
+   {
+    "id": "T2Q4",
+    "topic": 1,
+    "index": 3,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     9
+    ]
+   },
+   {
+    "id": "T2Q5",
+    "topic": 1,
+    "index": 4,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     11
+    ]
+   },
+   {
+    "id": "T2Q6",
+    "topic": 1,
+    "index": 5,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     8,
+     9
+    ]
+   },
+   {
+    "id": "T2Q7",
+    "topic": 1,
+    "index": 6,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     12
+    ]
+   },
+   {
+    "id": "T2Q8",
+    "topic": 1,
+    "index": 7,
+    "in_other_bank": false,
+    "proofread": [
+     "two_correct"
+    ],
+    "pass": false,
+    "reasons": [
+     "several_correct"
+    ],
+    "on_topic": true,
+    "lines": [
+     11
+    ]
+   },
+   {
+    "id": "T2Q9",
+    "topic": 1,
+    "index": 8,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     12
+    ]
+   },
+   {
+    "id": "T2Q10",
+    "topic": 1,
+    "index": 9,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     11
+    ]
+   },
+   {
+    "id": "T2Q11",
+    "topic": 1,
+    "index": 10,
+    "in_other_bank": false,
+    "proofread": [
+     "duplicate"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     8,
+     9
+    ]
+   },
+   {
+    "id": "T2Q12",
+    "topic": 1,
+    "index": 11,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     11
+    ]
+   },
+   {
+    "id": "T2Q13",
+    "topic": 1,
+    "index": 12,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     12
+    ]
+   },
+   {
+    "id": "T2Q14",
+    "topic": 1,
+    "index": 13,
+    "in_other_bank": false,
+    "proofread": [
+     "duplicate"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     11
+    ]
+   },
+   {
+    "id": "T2Q15",
+    "topic": 1,
+    "index": 14,
+    "in_other_bank": false,
+    "proofread": [
+     "duplicate"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     12
+    ]
+   },
+   {
+    "id": "T2Q16",
+    "topic": 1,
+    "index": 15,
+    "in_other_bank": false,
+    "proofread": [
+     "duplicate"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     8,
+     9
+    ]
+   },
+   {
+    "id": "T2Q17",
+    "topic": 1,
+    "index": 16,
+    "in_other_bank": false,
+    "proofread": [
+     "duplicate"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     11
+    ]
+   },
+   {
+    "id": "T2Q18",
+    "topic": 1,
+    "index": 17,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     12
+    ]
+   },
+   {
+    "id": "T2Q19",
+    "topic": 1,
+    "index": 18,
+    "in_other_bank": false,
+    "proofread": [
+     "duplicate"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     11
+    ]
+   },
+   {
+    "id": "T2Q20",
+    "topic": 1,
+    "index": 19,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     8,
+     9
+    ]
+   },
+   {
+    "id": "T3Q1",
+    "topic": 2,
+    "index": 0,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     18
+    ]
+   },
+   {
+    "id": "T3Q2",
+    "topic": 2,
+    "index": 1,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     21
+    ]
+   },
+   {
+    "id": "T3Q3",
+    "topic": 2,
+    "index": 2,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     15
+    ]
+   },
+   {
+    "id": "T3Q4",
+    "topic": 2,
+    "index": 3,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     19
+    ]
+   },
+   {
+    "id": "T3Q5",
+    "topic": 2,
+    "index": 4,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     20
+    ]
+   },
+   {
+    "id": "T3Q6",
+    "topic": 2,
+    "index": 5,
+    "in_other_bank": false,
+    "proofread": [
+     "off_topic"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": false,
+    "lines": [
+     4
+    ]
+   },
+   {
+    "id": "T3Q7",
+    "topic": 2,
+    "index": 6,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     18
+    ]
+   },
+   {
+    "id": "T3Q8",
+    "topic": 2,
+    "index": 7,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     19
+    ]
+   },
+   {
+    "id": "T3Q9",
+    "topic": 2,
+    "index": 8,
+    "in_other_bank": false,
+    "proofread": [
+     "off_topic"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": false,
+    "lines": [
+     12
+    ]
+   },
+   {
+    "id": "T3Q10",
+    "topic": 2,
+    "index": 9,
+    "in_other_bank": false,
+    "proofread": [
+     "duplicate"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     20
+    ]
+   },
+   {
+    "id": "T3Q11",
+    "topic": 2,
+    "index": 10,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     18
+    ]
+   },
+   {
+    "id": "T3Q12",
+    "topic": 2,
+    "index": 11,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     21
+    ]
+   },
+   {
+    "id": "T3Q13",
+    "topic": 2,
+    "index": 12,
+    "in_other_bank": false,
+    "proofread": [
+     "duplicate"
+    ],
+    "pass": false,
+    "reasons": [
+     "best_differs",
+     "none_correct"
+    ],
+    "on_topic": true,
+    "lines": [
+     19
+    ]
+   },
+   {
+    "id": "T3Q14",
+    "topic": 2,
+    "index": 13,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     20
+    ]
+   },
+   {
+    "id": "T3Q15",
+    "topic": 2,
+    "index": 14,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": false,
+    "lines": [
+     24
+    ]
+   },
+   {
+    "id": "T3Q16",
+    "topic": 2,
+    "index": 15,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": false,
+    "reasons": [
+     "several_correct"
+    ],
+    "on_topic": true,
+    "lines": [
+     21
+    ]
+   },
+   {
+    "id": "T3Q17",
+    "topic": 2,
+    "index": 16,
+    "in_other_bank": false,
+    "proofread": [
+     "duplicate"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     20
+    ]
+   },
+   {
+    "id": "T3Q18",
+    "topic": 2,
+    "index": 17,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     17
+    ]
+   },
+   {
+    "id": "T3Q19",
+    "topic": 2,
+    "index": 18,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     20,
+     21
+    ]
+   },
+   {
+    "id": "T3Q20",
+    "topic": 2,
+    "index": 19,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     19
+    ]
+   },
+   {
+    "id": "T4Q1",
+    "topic": 3,
+    "index": 0,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     23
+    ]
+   },
+   {
+    "id": "T4Q2",
+    "topic": 3,
+    "index": 1,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     26
+    ]
+   },
+   {
+    "id": "T4Q3",
+    "topic": 3,
+    "index": 2,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     27
+    ]
+   },
+   {
+    "id": "T4Q4",
+    "topic": 3,
+    "index": 3,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     25
+    ]
+   },
+   {
+    "id": "T4Q5",
+    "topic": 3,
+    "index": 4,
+    "in_other_bank": false,
+    "proofread": [
+     "wrong_key"
+    ],
+    "pass": false,
+    "reasons": [
+     "best_differs",
+     "none_correct"
+    ],
+    "on_topic": true,
+    "lines": [
+     26
+    ]
+   },
+   {
+    "id": "T4Q6",
+    "topic": 3,
+    "index": 5,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     23
+    ]
+   },
+   {
+    "id": "T4Q7",
+    "topic": 3,
+    "index": 6,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     24
+    ]
+   },
+   {
+    "id": "T4Q8",
+    "topic": 3,
+    "index": 7,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     25
+    ]
+   },
+   {
+    "id": "T4Q9",
+    "topic": 3,
+    "index": 8,
+    "in_other_bank": false,
+    "proofread": [
+     "duplicate"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     26
+    ]
+   },
+   {
+    "id": "T4Q10",
+    "topic": 3,
+    "index": 9,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     26
+    ]
+   },
+   {
+    "id": "T4Q11",
+    "topic": 3,
+    "index": 10,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     22,
+     23
+    ]
+   },
+   {
+    "id": "T4Q12",
+    "topic": 3,
+    "index": 11,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     26
+    ]
+   },
+   {
+    "id": "T4Q13",
+    "topic": 3,
+    "index": 12,
+    "in_other_bank": false,
+    "proofread": [
+     "duplicate"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     23
+    ]
+   },
+   {
+    "id": "T4Q14",
+    "topic": 3,
+    "index": 13,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     24
+    ]
+   },
+   {
+    "id": "T4Q15",
+    "topic": 3,
+    "index": 14,
+    "in_other_bank": false,
+    "proofread": [
+     "other_reword"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     25
+    ]
+   },
+   {
+    "id": "T4Q16",
+    "topic": 3,
+    "index": 15,
+    "in_other_bank": false,
+    "proofread": [
+     "duplicate"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     26
+    ]
+   },
+   {
+    "id": "T4Q17",
+    "topic": 3,
+    "index": 16,
+    "in_other_bank": false,
+    "proofread": [
+     "duplicate"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     23
+    ]
+   },
+   {
+    "id": "T4Q18",
+    "topic": 3,
+    "index": 17,
+    "in_other_bank": false,
+    "proofread": [
+     "duplicate"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     25
+    ]
+   },
+   {
+    "id": "T4Q19",
+    "topic": 3,
+    "index": 18,
+    "in_other_bank": false,
+    "proofread": [
+     "duplicate"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     24
+    ]
+   },
+   {
+    "id": "T4Q20",
+    "topic": 3,
+    "index": 19,
+    "in_other_bank": false,
+    "proofread": [
+     "duplicate"
+    ],
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     26
+    ]
+   }
+  ],
+  "coverage": [
+   {
+    "topic": 0,
+    "lines_total": 7,
+    "lines_asked": 6,
+    "never_asked": [
+     3
+    ],
+    "most_on_one_line": 5,
+    "questions_per_line": {
+     "1": 3,
+     "2": 2,
+     "3": 0,
+     "4": 3,
+     "5": 4,
+     "6": 2,
+     "7": 5
+    }
+   },
+   {
+    "topic": 1,
+    "lines_total": 7,
+    "lines_asked": 4,
+    "never_asked": [
+     10,
+     13,
+     14
+    ],
+    "most_on_one_line": 8,
+    "questions_per_line": {
+     "8": 5,
+     "9": 1,
+     "10": 0,
+     "11": 8,
+     "12": 6,
+     "13": 0,
+     "14": 0
+    }
+   },
+   {
+    "topic": 2,
+    "lines_total": 7,
+    "lines_asked": 6,
+    "never_asked": [
+     16
+    ],
+    "most_on_one_line": 5,
+    "questions_per_line": {
+     "15": 1,
+     "16": 0,
+     "17": 1,
+     "18": 3,
+     "19": 4,
+     "20": 5,
+     "21": 3
+    }
+   },
+   {
+    "topic": 3,
+    "lines_total": 6,
+    "lines_asked": 6,
+    "never_asked": [],
+    "most_on_one_line": 7,
+    "questions_per_line": {
+     "22": 1,
+     "23": 4,
+     "24": 3,
+     "25": 4,
+     "26": 7,
+     "27": 1
+    }
+   }
+  ],
+  "lines_total": 27,
+  "lines_asked": 22
+ },
+ "current": {
+  "source": "demo/bank.json",
+  "n": 80,
+  "audited": 80,
+  "pass": 79,
+  "fail": 1,
+  "best_differs": 0,
+  "several_correct": 1,
+  "none_correct": 0,
+  "off_topic": 0,
+  "no_source": 0,
+  "failed": [
+   {
+    "id": "T3Q16",
+    "reasons": [
+     "several_correct"
+    ],
+    "key": 0,
+    "best": 0,
+    "correct": [
+     true,
+     false,
+     false,
+     true
+    ]
+   }
+  ],
+  "off_topic_ids": [],
+  "grid": [
+   {
+    "id": "T1Q1",
+    "topic": 0,
+    "index": 0,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     4
+    ]
+   },
+   {
+    "id": "T1Q2",
+    "topic": 0,
+    "index": 1,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     2
+    ]
+   },
+   {
+    "id": "T1Q3",
+    "topic": 0,
+    "index": 2,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     6
+    ]
+   },
+   {
+    "id": "T1Q4",
+    "topic": 0,
+    "index": 3,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     5
+    ]
+   },
+   {
+    "id": "T1Q5",
+    "topic": 0,
+    "index": 4,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     7
+    ]
+   },
+   {
+    "id": "T1Q6",
+    "topic": 0,
+    "index": 5,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     4
+    ]
+   },
+   {
+    "id": "T1Q7",
+    "topic": 0,
+    "index": 6,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "T1Q8",
+    "topic": 0,
+    "index": 7,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     7
+    ]
+   },
+   {
+    "id": "T1Q9",
+    "topic": 0,
+    "index": 8,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     1
+    ]
+   },
+   {
+    "id": "T1Q10",
+    "topic": 0,
+    "index": 9,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     7
+    ]
+   },
+   {
+    "id": "T1Q11",
+    "topic": 0,
+    "index": 10,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     1
+    ]
+   },
+   {
+    "id": "T1Q12",
+    "topic": 0,
+    "index": 11,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     5
+    ]
+   },
+   {
+    "id": "T1Q13",
+    "topic": 0,
+    "index": 12,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     6
+    ]
+   },
+   {
+    "id": "T1Q14",
+    "topic": 0,
+    "index": 13,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     5
+    ]
+   },
+   {
+    "id": "T1Q15",
+    "topic": 0,
+    "index": 14,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     7
+    ]
+   },
+   {
+    "id": "T1Q16",
+    "topic": 0,
+    "index": 15,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "id": "T1Q17",
+    "topic": 0,
+    "index": 16,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     5,
+     7
+    ]
+   },
+   {
+    "id": "T1Q18",
+    "topic": 0,
+    "index": 17,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     5
+    ]
+   },
+   {
+    "id": "T1Q19",
+    "topic": 0,
+    "index": 18,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     1
+    ]
+   },
+   {
+    "id": "T1Q20",
+    "topic": 0,
+    "index": 19,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     6
+    ]
+   },
+   {
+    "id": "T2Q1",
+    "topic": 1,
+    "index": 0,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     8,
+     9
+    ]
+   },
+   {
+    "id": "T2Q2",
+    "topic": 1,
+    "index": 1,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     12
+    ]
+   },
+   {
+    "id": "T2Q3",
+    "topic": 1,
+    "index": 2,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     11
+    ]
+   },
+   {
+    "id": "T2Q4",
+    "topic": 1,
+    "index": 3,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     9
+    ]
+   },
+   {
+    "id": "T2Q5",
+    "topic": 1,
+    "index": 4,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     11
+    ]
+   },
+   {
+    "id": "T2Q6",
+    "topic": 1,
+    "index": 5,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     8,
+     9
+    ]
+   },
+   {
+    "id": "T2Q7",
+    "topic": 1,
+    "index": 6,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     12
+    ]
+   },
+   {
+    "id": "T2Q8",
+    "topic": 1,
+    "index": 7,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     11
+    ]
+   },
+   {
+    "id": "T2Q9",
+    "topic": 1,
+    "index": 8,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     12
+    ]
+   },
+   {
+    "id": "T2Q10",
+    "topic": 1,
+    "index": 9,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     11
+    ]
+   },
+   {
+    "id": "T2Q11",
+    "topic": 1,
+    "index": 10,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     14
+    ]
+   },
+   {
+    "id": "T2Q12",
+    "topic": 1,
+    "index": 11,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     11
+    ]
+   },
+   {
+    "id": "T2Q13",
+    "topic": 1,
+    "index": 12,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     12
+    ]
+   },
+   {
+    "id": "T2Q14",
+    "topic": 1,
+    "index": 13,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     8
+    ]
+   },
+   {
+    "id": "T2Q15",
+    "topic": 1,
+    "index": 14,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     13
+    ]
+   },
+   {
+    "id": "T2Q16",
+    "topic": 1,
+    "index": 15,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     10
+    ]
+   },
+   {
+    "id": "T2Q17",
+    "topic": 1,
+    "index": 16,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     14
+    ]
+   },
+   {
+    "id": "T2Q18",
+    "topic": 1,
+    "index": 17,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     12
+    ]
+   },
+   {
+    "id": "T2Q19",
+    "topic": 1,
+    "index": 18,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     11
+    ]
+   },
+   {
+    "id": "T2Q20",
+    "topic": 1,
+    "index": 19,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     8,
+     9
+    ]
+   },
+   {
+    "id": "T3Q1",
+    "topic": 2,
+    "index": 0,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     18
+    ]
+   },
+   {
+    "id": "T3Q2",
+    "topic": 2,
+    "index": 1,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     21
+    ]
+   },
+   {
+    "id": "T3Q3",
+    "topic": 2,
+    "index": 2,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     15
+    ]
+   },
+   {
+    "id": "T3Q4",
+    "topic": 2,
+    "index": 3,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     19
+    ]
+   },
+   {
+    "id": "T3Q5",
+    "topic": 2,
+    "index": 4,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     20
+    ]
+   },
+   {
+    "id": "T3Q6",
+    "topic": 2,
+    "index": 5,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     16
+    ]
+   },
+   {
+    "id": "T3Q7",
+    "topic": 2,
+    "index": 6,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     18
+    ]
+   },
+   {
+    "id": "T3Q8",
+    "topic": 2,
+    "index": 7,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     19
+    ]
+   },
+   {
+    "id": "T3Q9",
+    "topic": 2,
+    "index": 8,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     17
+    ]
+   },
+   {
+    "id": "T3Q10",
+    "topic": 2,
+    "index": 9,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     16
+    ]
+   },
+   {
+    "id": "T3Q11",
+    "topic": 2,
+    "index": 10,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     18
+    ]
+   },
+   {
+    "id": "T3Q12",
+    "topic": 2,
+    "index": 11,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     21
+    ]
+   },
+   {
+    "id": "T3Q13",
+    "topic": 2,
+    "index": 12,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     19
+    ]
+   },
+   {
+    "id": "T3Q14",
+    "topic": 2,
+    "index": 13,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     20
+    ]
+   },
+   {
+    "id": "T3Q15",
+    "topic": 2,
+    "index": 14,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     18,
+     20
+    ]
+   },
+   {
+    "id": "T3Q16",
+    "topic": 2,
+    "index": 15,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": false,
+    "reasons": [
+     "several_correct"
+    ],
+    "on_topic": true,
+    "lines": [
+     21
+    ]
+   },
+   {
+    "id": "T3Q17",
+    "topic": 2,
+    "index": 16,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     15
+    ]
+   },
+   {
+    "id": "T3Q18",
+    "topic": 2,
+    "index": 17,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     17
+    ]
+   },
+   {
+    "id": "T3Q19",
+    "topic": 2,
+    "index": 18,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     20,
+     21
+    ]
+   },
+   {
+    "id": "T3Q20",
+    "topic": 2,
+    "index": 19,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     19
+    ]
+   },
+   {
+    "id": "T4Q1",
+    "topic": 3,
+    "index": 0,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     23
+    ]
+   },
+   {
+    "id": "T4Q2",
+    "topic": 3,
+    "index": 1,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     26
+    ]
+   },
+   {
+    "id": "T4Q3",
+    "topic": 3,
+    "index": 2,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     27
+    ]
+   },
+   {
+    "id": "T4Q4",
+    "topic": 3,
+    "index": 3,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     25
+    ]
+   },
+   {
+    "id": "T4Q5",
+    "topic": 3,
+    "index": 4,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     26
+    ]
+   },
+   {
+    "id": "T4Q6",
+    "topic": 3,
+    "index": 5,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     23
+    ]
+   },
+   {
+    "id": "T4Q7",
+    "topic": 3,
+    "index": 6,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     24
+    ]
+   },
+   {
+    "id": "T4Q8",
+    "topic": 3,
+    "index": 7,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     25
+    ]
+   },
+   {
+    "id": "T4Q9",
+    "topic": 3,
+    "index": 8,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     26
+    ]
+   },
+   {
+    "id": "T4Q10",
+    "topic": 3,
+    "index": 9,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     26
+    ]
+   },
+   {
+    "id": "T4Q11",
+    "topic": 3,
+    "index": 10,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     22,
+     23
+    ]
+   },
+   {
+    "id": "T4Q12",
+    "topic": 3,
+    "index": 11,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     26
+    ]
+   },
+   {
+    "id": "T4Q13",
+    "topic": 3,
+    "index": 12,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     22
+    ]
+   },
+   {
+    "id": "T4Q14",
+    "topic": 3,
+    "index": 13,
+    "in_other_bank": true,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     24
+    ]
+   },
+   {
+    "id": "T4Q15",
+    "topic": 3,
+    "index": 14,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     25
+    ]
+   },
+   {
+    "id": "T4Q16",
+    "topic": 3,
+    "index": 15,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     26
+    ]
+   },
+   {
+    "id": "T4Q17",
+    "topic": 3,
+    "index": 16,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     23
+    ]
+   },
+   {
+    "id": "T4Q18",
+    "topic": 3,
+    "index": 17,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     26
+    ]
+   },
+   {
+    "id": "T4Q19",
+    "topic": 3,
+    "index": 18,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     24
+    ]
+   },
+   {
+    "id": "T4Q20",
+    "topic": 3,
+    "index": 19,
+    "in_other_bank": false,
+    "proofread": null,
+    "pass": true,
+    "reasons": [],
+    "on_topic": true,
+    "lines": [
+     26
+    ]
+   }
+  ],
+  "coverage": [
+   {
+    "topic": 0,
+    "lines_total": 7,
+    "lines_asked": 6,
+    "never_asked": [
+     3
+    ],
+    "most_on_one_line": 5,
+    "questions_per_line": {
+     "1": 3,
+     "2": 3,
+     "3": 0,
+     "4": 2,
+     "5": 5,
+     "6": 3,
+     "7": 4
+    }
+   },
+   {
+    "topic": 1,
+    "lines_total": 7,
+    "lines_asked": 7,
+    "never_asked": [],
+    "most_on_one_line": 6,
+    "questions_per_line": {
+     "8": 4,
+     "9": 1,
+     "10": 1,
+     "11": 6,
+     "12": 5,
+     "13": 1,
+     "14": 2
+    }
+   },
+   {
+    "topic": 2,
+    "lines_total": 7,
+    "lines_asked": 7,
+    "never_asked": [],
+    "most_on_one_line": 4,
+    "questions_per_line": {
+     "15": 2,
+     "16": 2,
+     "17": 2,
+     "18": 4,
+     "19": 4,
+     "20": 3,
+     "21": 3
+    }
+   },
+   {
+    "topic": 3,
+    "lines_total": 6,
+    "lines_asked": 6,
+    "never_asked": [],
+    "most_on_one_line": 8,
+    "questions_per_line": {
+     "22": 2,
+     "23": 3,
+     "24": 3,
+     "25": 3,
+     "26": 8,
+     "27": 1
+    }
+   }
+  ],
+  "lines_total": 27,
+  "lines_asked": 26
+ },
+ "vs_proofread": {
+  "wrong_key": {
+   "labelled": [
+    "T1Q13",
+    "T4Q5"
+   ],
+   "failed_gate": [
+    "T4Q5"
+   ],
+   "flagged_off_topic": []
+  },
+  "two_correct": {
+   "labelled": [
+    "T1Q12",
+    "T2Q8"
+   ],
+   "failed_gate": [
+    "T1Q12",
+    "T2Q8"
+   ],
+   "flagged_off_topic": []
+  },
+  "other_reword": {
+   "labelled": [
+    "T1Q7",
+    "T1Q11",
+    "T4Q15"
+   ],
+   "failed_gate": [],
+   "flagged_off_topic": []
+  },
+  "off_topic": {
+   "labelled": [
+    "T1Q19",
+    "T3Q6",
+    "T3Q9"
+   ],
+   "failed_gate": [],
+   "flagged_off_topic": [
+    "T1Q19",
+    "T3Q6",
+    "T3Q9"
+   ]
+  },
+  "duplicate": {
+   "labelled": [
+    "T1Q16",
+    "T1Q18",
+    "T1Q19",
+    "T1Q20",
+    "T2Q11",
+    "T2Q14",
+    "T2Q15",
+    "T2Q16",
+    "T2Q17",
+    "T2Q19",
+    "T3Q10",
+    "T3Q13",
+    "T3Q17",
+    "T4Q9",
+    "T4Q13",
+    "T4Q16",
+    "T4Q17",
+    "T4Q18",
+    "T4Q19",
+    "T4Q20"
+   ],
+   "failed_gate": [
+    "T3Q13"
+   ],
+   "flagged_off_topic": [
+    "T1Q19"
+   ]
+  },
+  "unchanged_by_proofread": {
+   "n": 51,
+   "failed_gate": [
+    "T3Q16"
+   ],
+   "flagged_off_topic": [
+    "T3Q15"
+   ]
+  }
+ },
+ "questions": {
+  "bb63b817c884": {
+   "ids": [
+    "as_written:T1Q1",
+    "current:T1Q1"
+   ],
+   "order": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    4
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "254f4ee75cc5": {
+   "ids": [
+    "as_written:T1Q2",
+    "current:T1Q2"
+   ],
+   "order": [
+    1,
+    2,
+    0,
+    3
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    2
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "bbe1a4d6b1f1": {
+   "ids": [
+    "as_written:T1Q3",
+    "current:T1Q3"
+   ],
+   "order": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    6
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "4a3c8f929981": {
+   "ids": [
+    "as_written:T1Q4",
+    "current:T1Q4"
+   ],
+   "order": [
+    0,
+    3,
+    2,
+    1
+   ],
+   "correct": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "best": 2,
+   "lines": [
+    5
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "6b50e2a385bc": {
+   "ids": [
+    "as_written:T1Q5",
+    "current:T1Q5"
+   ],
+   "order": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    7
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "46212f898fe9": {
+   "ids": [
+    "as_written:T1Q6",
+    "current:T1Q6"
+   ],
+   "order": [
+    2,
+    3,
+    1,
+    0
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    4
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "bde1f9d7aadf": {
+   "ids": [
+    "current:T1Q7"
+   ],
+   "order": [
+    2,
+    3,
+    1,
+    0
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    2,
+    3
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "875cea1c4e2d": {
+   "ids": [
+    "as_written:T1Q8",
+    "current:T1Q8"
+   ],
+   "order": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    7
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "266fb6dbafdb": {
+   "ids": [
+    "as_written:T1Q9",
+    "current:T1Q9"
+   ],
+   "order": [
+    3,
+    0,
+    1,
+    2
+   ],
+   "correct": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "best": 2,
+   "lines": [
+    1
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "a465ac958b8a": {
+   "ids": [
+    "as_written:T1Q10",
+    "current:T1Q10"
+   ],
+   "order": [
+    3,
+    0,
+    2,
+    1
+   ],
+   "correct": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "best": 3,
+   "lines": [
+    7
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "fa6b3ee6dd08": {
+   "ids": [
+    "current:T1Q11"
+   ],
+   "order": [
+    3,
+    1,
+    0,
+    2
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    1
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "30425f2ad743": {
+   "ids": [
+    "current:T1Q12"
+   ],
+   "order": [
+    2,
+    0,
+    3,
+    1
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    5
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "861745cf66f1": {
+   "ids": [
+    "current:T1Q13"
+   ],
+   "order": [
+    1,
+    3,
+    2,
+    0
+   ],
+   "correct": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "best": 0,
+   "lines": [
+    6
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "11e0663512a5": {
+   "ids": [
+    "as_written:T1Q14",
+    "current:T1Q14"
+   ],
+   "order": [
+    3,
+    0,
+    2,
+    1
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    5
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "c161c845b035": {
+   "ids": [
+    "as_written:T1Q15",
+    "current:T1Q15"
+   ],
+   "order": [
+    2,
+    3,
+    1,
+    0
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    7
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "36a4f61afa99": {
+   "ids": [
+    "current:T1Q16"
+   ],
+   "order": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    2,
+    3
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "43a51327edcb": {
+   "ids": [
+    "as_written:T1Q17",
+    "current:T1Q17"
+   ],
+   "order": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    5,
+    7
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "784abd60d612": {
+   "ids": [
+    "current:T1Q18"
+   ],
+   "order": [
+    2,
+    3,
+    1,
+    0
+   ],
+   "correct": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "best": 0,
+   "lines": [
+    5
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "53ba93144731": {
+   "ids": [
+    "current:T1Q19"
+   ],
+   "order": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "correct": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "best": 0,
+   "lines": [
+    1
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "b8a11c0f8628": {
+   "ids": [
+    "current:T1Q20"
+   ],
+   "order": [
+    1,
+    0,
+    3,
+    2
+   ],
+   "correct": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "best": 0,
+   "lines": [
+    6
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "1e972f6545cd": {
+   "ids": [
+    "as_written:T2Q1",
+    "current:T2Q1"
+   ],
+   "order": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    8,
+    9
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "c8329e414b6e": {
+   "ids": [
+    "as_written:T2Q2",
+    "current:T2Q2"
+   ],
+   "order": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "correct": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "best": 2,
+   "lines": [
+    12
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "e2c0214f4ac1": {
+   "ids": [
+    "as_written:T2Q3",
+    "current:T2Q3"
+   ],
+   "order": [
+    3,
+    0,
+    1,
+    2
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    11
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "527239af691d": {
+   "ids": [
+    "as_written:T2Q4",
+    "current:T2Q4"
+   ],
+   "order": [
+    2,
+    3,
+    1,
+    0
+   ],
+   "correct": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "best": 2,
+   "lines": [
+    9
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "635c7e6919f8": {
+   "ids": [
+    "as_written:T2Q5",
+    "current:T2Q5"
+   ],
+   "order": [
+    3,
+    0,
+    1,
+    2
+   ],
+   "correct": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "best": 2,
+   "lines": [
+    11
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "be556e1cd4ba": {
+   "ids": [
+    "as_written:T2Q6",
+    "current:T2Q6"
+   ],
+   "order": [
+    3,
+    0,
+    1,
+    2
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    8,
+    9
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "862331ce49fd": {
+   "ids": [
+    "as_written:T2Q7",
+    "current:T2Q7"
+   ],
+   "order": [
+    1,
+    3,
+    2,
+    0
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    12
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "76f5dfc257d0": {
+   "ids": [
+    "current:T2Q8"
+   ],
+   "order": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "correct": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "best": 0,
+   "lines": [
+    11
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "1eb679763d89": {
+   "ids": [
+    "as_written:T2Q9",
+    "current:T2Q9"
+   ],
+   "order": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    12
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "17e07ad0f79d": {
+   "ids": [
+    "as_written:T2Q10",
+    "current:T2Q10"
+   ],
+   "order": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    11
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "2d04901975a2": {
+   "ids": [
+    "current:T2Q11"
+   ],
+   "order": [
+    3,
+    1,
+    0,
+    2
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    14
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "8cb235e1668c": {
+   "ids": [
+    "as_written:T2Q12",
+    "current:T2Q12"
+   ],
+   "order": [
+    3,
+    0,
+    1,
+    2
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    11
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "b57e7ed4616c": {
+   "ids": [
+    "as_written:T2Q13",
+    "current:T2Q13"
+   ],
+   "order": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "correct": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "best": 2,
+   "lines": [
+    12
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "a278bfb620dd": {
+   "ids": [
+    "current:T2Q14"
+   ],
+   "order": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    8
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "49f49ef67bde": {
+   "ids": [
+    "current:T2Q15"
+   ],
+   "order": [
+    3,
+    1,
+    0,
+    2
+   ],
+   "correct": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "best": 0,
+   "lines": [
+    13
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "8f4f7373a86f": {
+   "ids": [
+    "current:T2Q16"
+   ],
+   "order": [
+    3,
+    0,
+    1,
+    2
+   ],
+   "correct": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "best": 0,
+   "lines": [
+    10
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "c495a5f72e9b": {
+   "ids": [
+    "current:T2Q17"
+   ],
+   "order": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    14
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "41ce45bb7b0b": {
+   "ids": [
+    "as_written:T2Q18",
+    "current:T2Q18"
+   ],
+   "order": [
+    3,
+    1,
+    0,
+    2
+   ],
+   "correct": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "best": 2,
+   "lines": [
+    12
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "a394a864892c": {
+   "ids": [
+    "current:T2Q19"
+   ],
+   "order": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "correct": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "best": 0,
+   "lines": [
+    11
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "fddb4dbfa85a": {
+   "ids": [
+    "as_written:T2Q20",
+    "current:T2Q20"
+   ],
+   "order": [
+    2,
+    0,
+    3,
+    1
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    8,
+    9
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "de6282532c2a": {
+   "ids": [
+    "as_written:T3Q1",
+    "current:T3Q1"
+   ],
+   "order": [
+    0,
+    3,
+    2,
+    1
+   ],
+   "correct": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "best": 0,
+   "lines": [
+    18
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "1f6b799b9ba8": {
+   "ids": [
+    "as_written:T3Q2",
+    "current:T3Q2"
+   ],
+   "order": [
+    3,
+    1,
+    0,
+    2
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    21
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "6a11c7184cb4": {
+   "ids": [
+    "as_written:T3Q3",
+    "current:T3Q3"
+   ],
+   "order": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    15
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "d0f2e9b676ee": {
+   "ids": [
+    "as_written:T3Q4",
+    "current:T3Q4"
+   ],
+   "order": [
+    0,
+    3,
+    2,
+    1
+   ],
+   "correct": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "best": 2,
+   "lines": [
+    19
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "34e69159431c": {
+   "ids": [
+    "as_written:T3Q5",
+    "current:T3Q5"
+   ],
+   "order": [
+    0,
+    1,
+    3,
+    2
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    20
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "3bc51b71f0c0": {
+   "ids": [
+    "current:T3Q6"
+   ],
+   "order": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    16
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "8c4a9691790f": {
+   "ids": [
+    "as_written:T3Q7",
+    "current:T3Q7"
+   ],
+   "order": [
+    2,
+    3,
+    1,
+    0
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    18
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "5f19c5a245e7": {
+   "ids": [
+    "as_written:T3Q8",
+    "current:T3Q8"
+   ],
+   "order": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    19
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "3dded363a848": {
+   "ids": [
+    "current:T3Q9"
+   ],
+   "order": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "correct": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "best": 0,
+   "lines": [
+    17
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "81a4a6ae8b46": {
+   "ids": [
+    "current:T3Q10"
+   ],
+   "order": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    16
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "460d471f7315": {
+   "ids": [
+    "as_written:T3Q11",
+    "current:T3Q11"
+   ],
+   "order": [
+    2,
+    0,
+    3,
+    1
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    18
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "1d39d6609f74": {
+   "ids": [
+    "as_written:T3Q12",
+    "current:T3Q12"
+   ],
+   "order": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    21
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "f86fe2810ed2": {
+   "ids": [
+    "current:T3Q13"
+   ],
+   "order": [
+    1,
+    0,
+    3,
+    2
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    19
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "a6834e8811f8": {
+   "ids": [
+    "as_written:T3Q14",
+    "current:T3Q14"
+   ],
+   "order": [
+    2,
+    0,
+    1,
+    3
+   ],
+   "correct": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "best": 2,
+   "lines": [
+    20
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "555689b2d458": {
+   "ids": [
+    "current:T3Q15"
+   ],
+   "order": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "correct": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "best": 2,
+   "lines": [
+    18,
+    20
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "ab0ce91b0a75": {
+   "ids": [
+    "as_written:T3Q16",
+    "current:T3Q16"
+   ],
+   "order": [
+    2,
+    0,
+    3,
+    1
+   ],
+   "correct": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "best": 0,
+   "lines": [
+    21
+   ],
+   "pass": false,
+   "reasons": [
+    "several_correct"
+   ],
+   "on_topic": true
+  },
+  "c66a7bf90a44": {
+   "ids": [
+    "current:T3Q17"
+   ],
+   "order": [
+    1,
+    0,
+    3,
+    2
+   ],
+   "correct": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "best": 0,
+   "lines": [
+    15
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "d9ca9aed6039": {
+   "ids": [
+    "as_written:T3Q18",
+    "current:T3Q18"
+   ],
+   "order": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    17
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "2077fb61d7f9": {
+   "ids": [
+    "as_written:T3Q19",
+    "current:T3Q19"
+   ],
+   "order": [
+    1,
+    3,
+    2,
+    0
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    20,
+    21
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "3ff403455ef0": {
+   "ids": [
+    "as_written:T3Q20",
+    "current:T3Q20"
+   ],
+   "order": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "correct": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "best": 2,
+   "lines": [
+    19
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "361983fe2d97": {
+   "ids": [
+    "as_written:T4Q1",
+    "current:T4Q1"
+   ],
+   "order": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    23
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "121904edd19e": {
+   "ids": [
+    "as_written:T4Q2",
+    "current:T4Q2"
+   ],
+   "order": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "correct": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "best": 2,
+   "lines": [
+    26
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "edb7024ac40d": {
+   "ids": [
+    "as_written:T4Q3",
+    "current:T4Q3"
+   ],
+   "order": [
+    2,
+    3,
+    1,
+    0
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    27
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "e7fb4b5b4ed7": {
+   "ids": [
+    "as_written:T4Q4",
+    "current:T4Q4"
+   ],
+   "order": [
+    0,
+    3,
+    2,
+    1
+   ],
+   "correct": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "best": 2,
+   "lines": [
+    25
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "a7cf08bd5882": {
+   "ids": [
+    "current:T4Q5"
+   ],
+   "order": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    26
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "c2b100c137cf": {
+   "ids": [
+    "as_written:T4Q6",
+    "current:T4Q6"
+   ],
+   "order": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    23
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "5dedeeb76b82": {
+   "ids": [
+    "as_written:T4Q7",
+    "current:T4Q7"
+   ],
+   "order": [
+    2,
+    0,
+    3,
+    1
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    24
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "649c1def4b9d": {
+   "ids": [
+    "as_written:T4Q8",
+    "current:T4Q8"
+   ],
+   "order": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    25
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "05a75da3cfa4": {
+   "ids": [
+    "current:T4Q9"
+   ],
+   "order": [
+    2,
+    0,
+    3,
+    1
+   ],
+   "correct": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "best": 0,
+   "lines": [
+    26
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "62d75df71797": {
+   "ids": [
+    "as_written:T4Q10",
+    "current:T4Q10"
+   ],
+   "order": [
+    1,
+    2,
+    0,
+    3
+   ],
+   "correct": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "best": 3,
+   "lines": [
+    26
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "d5cd96328943": {
+   "ids": [
+    "as_written:T4Q11",
+    "current:T4Q11"
+   ],
+   "order": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    22,
+    23
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "55f9e69261db": {
+   "ids": [
+    "as_written:T4Q12",
+    "current:T4Q12"
+   ],
+   "order": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "correct": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "best": 3,
+   "lines": [
+    26
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "41a34ab4d30d": {
+   "ids": [
+    "current:T4Q13"
+   ],
+   "order": [
+    1,
+    2,
+    0,
+    3
+   ],
+   "correct": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "best": 0,
+   "lines": [
+    22
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "2a3c54ae28c5": {
+   "ids": [
+    "as_written:T4Q14",
+    "current:T4Q14"
+   ],
+   "order": [
+    1,
+    2,
+    0,
+    3
+   ],
+   "correct": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "best": 2,
+   "lines": [
+    24
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "a3baec7fa301": {
+   "ids": [
+    "current:T4Q15"
+   ],
+   "order": [
+    2,
+    1,
+    3,
+    0
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    25
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "bcf6ade80eea": {
+   "ids": [
+    "current:T4Q16"
+   ],
+   "order": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "correct": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "best": 0,
+   "lines": [
+    26
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "d4a31399b5e0": {
+   "ids": [
+    "current:T4Q17"
+   ],
+   "order": [
+    1,
+    0,
+    3,
+    2
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    23
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "33c2b775b424": {
+   "ids": [
+    "current:T4Q18"
+   ],
+   "order": [
+    1,
+    2,
+    0,
+    3
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    26
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "4c099c8d3c63": {
+   "ids": [
+    "current:T4Q19"
+   ],
+   "order": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    24
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "dd43fe11e7f5": {
+   "ids": [
+    "current:T4Q20"
+   ],
+   "order": [
+    3,
+    0,
+    1,
+    2
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    26
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "b12d67ee7ed3": {
+   "ids": [
+    "as_written:T1Q7"
+   ],
+   "order": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    2,
+    3
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "52d12ff36c53": {
+   "ids": [
+    "as_written:T1Q11"
+   ],
+   "order": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    1
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "23308a317d64": {
+   "ids": [
+    "as_written:T1Q12"
+   ],
+   "order": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "best": 1,
+   "lines": [
+    5
+   ],
+   "pass": false,
+   "reasons": [
+    "several_correct"
+   ],
+   "on_topic": true
+  },
+  "0926c3eba9ad": {
+   "ids": [
+    "as_written:T1Q13"
+   ],
+   "order": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    6
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "148033defbff": {
+   "ids": [
+    "as_written:T1Q16"
+   ],
+   "order": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    1
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "84f2ef41f71a": {
+   "ids": [
+    "as_written:T1Q18"
+   ],
+   "order": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "correct": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "best": 2,
+   "lines": [
+    4
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "76abf4ae8ed0": {
+   "ids": [
+    "as_written:T1Q19"
+   ],
+   "order": [
+    1,
+    3,
+    0,
+    2
+   ],
+   "correct": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "best": 2,
+   "lines": [
+    21
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": false
+  },
+  "34e514a0fd23": {
+   "ids": [
+    "as_written:T1Q20"
+   ],
+   "order": [
+    2,
+    0,
+    1,
+    3
+   ],
+   "correct": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "best": 3,
+   "lines": [
+    7
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "e77c76b69708": {
+   "ids": [
+    "as_written:T2Q8"
+   ],
+   "order": [
+    0,
+    3,
+    1,
+    2
+   ],
+   "correct": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "best": 0,
+   "lines": [
+    11
+   ],
+   "pass": false,
+   "reasons": [
+    "several_correct"
+   ],
+   "on_topic": true
+  },
+  "e303ce8cc165": {
+   "ids": [
+    "as_written:T2Q11"
+   ],
+   "order": [
+    1,
+    2,
+    0,
+    3
+   ],
+   "correct": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "best": 0,
+   "lines": [
+    8,
+    9
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "618ec6eb7124": {
+   "ids": [
+    "as_written:T2Q14"
+   ],
+   "order": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    11
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "fa3e65ccc737": {
+   "ids": [
+    "as_written:T2Q15"
+   ],
+   "order": [
+    2,
+    1,
+    3,
+    0
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    12
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "2b8c8497998a": {
+   "ids": [
+    "as_written:T2Q16"
+   ],
+   "order": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    8,
+    9
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "dfe710046b30": {
+   "ids": [
+    "as_written:T2Q17"
+   ],
+   "order": [
+    1,
+    3,
+    2,
+    0
+   ],
+   "correct": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "best": 2,
+   "lines": [
+    11
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "b5744ea5b304": {
+   "ids": [
+    "as_written:T2Q19"
+   ],
+   "order": [
+    0,
+    3,
+    1,
+    2
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    11
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "a41d6ed260dc": {
+   "ids": [
+    "as_written:T3Q6"
+   ],
+   "order": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    4
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": false
+  },
+  "5bdb294c9381": {
+   "ids": [
+    "as_written:T3Q9"
+   ],
+   "order": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    12
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": false
+  },
+  "c949719f6e67": {
+   "ids": [
+    "as_written:T3Q10"
+   ],
+   "order": [
+    3,
+    0,
+    2,
+    1
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    20
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "524e8fd4b850": {
+   "ids": [
+    "as_written:T3Q13"
+   ],
+   "order": [
+    2,
+    3,
+    1,
+    0
+   ],
+   "correct": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "best": null,
+   "lines": [
+    19
+   ],
+   "pass": false,
+   "reasons": [
+    "best_differs",
+    "none_correct"
+   ],
+   "on_topic": true
+  },
+  "1a1c25f70f41": {
+   "ids": [
+    "as_written:T3Q15"
+   ],
+   "order": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    24
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": false
+  },
+  "34bf2898471f": {
+   "ids": [
+    "as_written:T3Q17"
+   ],
+   "order": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    20
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "841a3257c83b": {
+   "ids": [
+    "as_written:T4Q5"
+   ],
+   "order": [
+    2,
+    1,
+    3,
+    0
+   ],
+   "correct": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "best": null,
+   "lines": [
+    26
+   ],
+   "pass": false,
+   "reasons": [
+    "best_differs",
+    "none_correct"
+   ],
+   "on_topic": true
+  },
+  "5a2bebd201e6": {
+   "ids": [
+    "as_written:T4Q9"
+   ],
+   "order": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "correct": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "best": 2,
+   "lines": [
+    26
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "71af0da749d5": {
+   "ids": [
+    "as_written:T4Q13"
+   ],
+   "order": [
+    1,
+    0,
+    3,
+    2
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    23
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "a9be902137ac": {
+   "ids": [
+    "as_written:T4Q15"
+   ],
+   "order": [
+    3,
+    0,
+    2,
+    1
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    25
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "4a14208fe561": {
+   "ids": [
+    "as_written:T4Q16"
+   ],
+   "order": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "correct": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "best": 2,
+   "lines": [
+    26
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "a9dc39d44eeb": {
+   "ids": [
+    "as_written:T4Q17"
+   ],
+   "order": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    23
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "e2bfc3f3c53f": {
+   "ids": [
+    "as_written:T4Q18"
+   ],
+   "order": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "correct": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "best": 2,
+   "lines": [
+    25
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "c6e23f1155b8": {
+   "ids": [
+    "as_written:T4Q19"
+   ],
+   "order": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "best": 1,
+   "lines": [
+    24
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  },
+  "322bdbc892c0": {
+   "ids": [
+    "as_written:T4Q20"
+   ],
+   "order": [
+    0,
+    1,
+    3,
+    2
+   ],
+   "correct": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "best": 2,
+   "lines": [
+    26
+   ],
+   "pass": true,
+   "reasons": [],
+   "on_topic": true
+  }
+ }
+}

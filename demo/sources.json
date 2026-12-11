@@ -1,0 +1,1093 @@
+{
+ "notes": "demo/notes_microecon.md",
+ "tagger": "gemma4:31b",
+ "cross_check": "qwen3-embedding:0.6b",
+ "how": "lines = the note line(s) the checker says the right answer depends on; embed_line = the note line most similar to the question, its right answer and its explanation; agree = embed_line is in lines.",
+ "summary": {
+  "questions": 80,
+  "tagged": 80,
+  "agree": 74
+ },
+ "lines": [
+  {
+   "id": 1,
+   "file_line": 4,
+   "section": 1,
+   "section_title": "1. Supply, demand and market equilibrium",
+   "text": "Law of demand: other things equal, when the price of a good rises, the quantity demanded falls. A change in the good's own price is a movement *along* the demand curve."
+  },
+  {
+   "id": 2,
+   "file_line": 5,
+   "section": 1,
+   "section_title": "1. Supply, demand and market equilibrium",
+   "text": "The whole demand curve *shifts* when something other than the good's own price changes: income, tastes, prices of related goods, expectations, or the number of buyers."
+  },
+  {
+   "id": 3,
+   "file_line": 6,
+   "section": 1,
+   "section_title": "1. Supply, demand and market equilibrium",
+   "text": "Normal goods: demand rises when income rises. Inferior goods: demand falls when income rises (for example instant noodles or long-distance bus rides)."
+  },
+  {
+   "id": 4,
+   "file_line": 7,
+   "section": 1,
+   "section_title": "1. Supply, demand and market equilibrium",
+   "text": "Substitutes: if the price of one rises, demand for the other rises (coffee and tea). Complements: if the price of one rises, demand for the other falls (printers and ink cartridges)."
+  },
+  {
+   "id": 5,
+   "file_line": 8,
+   "section": 1,
+   "section_title": "1. Supply, demand and market equilibrium",
+   "text": "Law of supply: when the price rises, the quantity supplied rises. Supply shifts with input prices, technology, expectations and the number of sellers."
+  },
+  {
+   "id": 6,
+   "file_line": 9,
+   "section": 1,
+   "section_title": "1. Supply, demand and market equilibrium",
+   "text": "Equilibrium is where quantity demanded equals quantity supplied. Above the equilibrium price there is a surplus (excess supply) and the price tends to fall; below it there is a shortage and the price tends to rise."
+  },
+  {
+   "id": 7,
+   "file_line": 10,
+   "section": 1,
+   "section_title": "1. Supply, demand and market equilibrium",
+   "text": "Demand increases → equilibrium price and quantity both rise. Supply increases → price falls and quantity rises. When demand and supply shift at the same time, the effect on either price or quantity is ambiguous unless you know the sizes of the shifts."
+  },
+  {
+   "id": 8,
+   "file_line": 13,
+   "section": 2,
+   "section_title": "2. Price elasticity of demand",
+   "text": "Price elasticity of demand = % change in quantity demanded ÷ % change in price (reported as a positive number)."
+  },
+  {
+   "id": 9,
+   "file_line": 14,
+   "section": 2,
+   "section_title": "2. Price elasticity of demand",
+   "text": "Elastic: greater than 1. Inelastic: less than 1. Unit elastic: exactly 1."
+  },
+  {
+   "id": 10,
+   "file_line": 15,
+   "section": 2,
+   "section_title": "2. Price elasticity of demand",
+   "text": "Midpoint method: % change = change ÷ average of the starting and ending values, so the answer is the same in both directions."
+  },
+  {
+   "id": 11,
+   "file_line": 16,
+   "section": 2,
+   "section_title": "2. Price elasticity of demand",
+   "text": "Demand is more elastic when close substitutes exist, when the good is a luxury rather than a necessity, when the market is defined narrowly (a single brand rather than \"food\"), when buyers have more time to adjust, and when the good takes a large share of the budget."
+  },
+  {
+   "id": 12,
+   "file_line": 17,
+   "section": 2,
+   "section_title": "2. Price elasticity of demand",
+   "text": "Total revenue = price × quantity. If demand is inelastic, raising the price raises total revenue. If demand is elastic, raising the price lowers total revenue. Revenue is at its maximum where demand is unit elastic."
+  },
+  {
+   "id": 13,
+   "file_line": 18,
+   "section": 2,
+   "section_title": "2. Price elasticity of demand",
+   "text": "Example: a 10% rise in the price of a campus parking permit cuts the number of permits sold by 2%. Elasticity = 0.2, so demand is inelastic and the university's permit revenue rises."
+  },
+  {
+   "id": 14,
+   "file_line": 19,
+   "section": 2,
+   "section_title": "2. Price elasticity of demand",
+   "text": "Income elasticity is positive for normal goods and negative for inferior goods. Cross-price elasticity is positive for substitutes and negative for complements."
+  },
+  {
+   "id": 15,
+   "file_line": 22,
+   "section": 3,
+   "section_title": "3. Surplus, price controls and taxes",
+   "text": "Consumer surplus = the most a buyer is willing to pay minus the price actually paid (the area under the demand curve and above the price)."
+  },
+  {
+   "id": 16,
+   "file_line": 23,
+   "section": 3,
+   "section_title": "3. Surplus, price controls and taxes",
+   "text": "Producer surplus = the price received minus the seller's cost (the area above the supply curve and below the price)."
+  },
+  {
+   "id": 17,
+   "file_line": 24,
+   "section": 3,
+   "section_title": "3. Surplus, price controls and taxes",
+   "text": "Total surplus = consumer surplus + producer surplus. A competitive market at equilibrium maximizes total surplus."
+  },
+  {
+   "id": 18,
+   "file_line": 25,
+   "section": 3,
+   "section_title": "3. Surplus, price controls and taxes",
+   "text": "A price ceiling is a legal maximum price. It only binds if it is set below the equilibrium price, and then it causes a shortage (for example rent control)."
+  },
+  {
+   "id": 19,
+   "file_line": 26,
+   "section": 3,
+   "section_title": "3. Surplus, price controls and taxes",
+   "text": "A price floor is a legal minimum price. It only binds if it is set above the equilibrium price, and then it causes a surplus (for example a minimum wage above the market wage creates a surplus of labor, which is unemployment)."
+  },
+  {
+   "id": 20,
+   "file_line": 27,
+   "section": 3,
+   "section_title": "3. Surplus, price controls and taxes",
+   "text": "Binding price controls and taxes create deadweight loss: surplus that disappears because trades that would have benefited both sides no longer happen."
+  },
+  {
+   "id": 21,
+   "file_line": 28,
+   "section": 3,
+   "section_title": "3. Surplus, price controls and taxes",
+   "text": "Tax incidence: the burden of a tax falls more heavily on the side of the market that is less elastic, no matter which side legally pays the tax."
+  },
+  {
+   "id": 22,
+   "file_line": 31,
+   "section": 4,
+   "section_title": "4. Externalities and public goods",
+   "text": "An externality is a cost or benefit that falls on a third party and is not reflected in the market price."
+  },
+  {
+   "id": 23,
+   "file_line": 32,
+   "section": 4,
+   "section_title": "4. Externalities and public goods",
+   "text": "Negative externality (for example factory pollution): social cost is higher than private cost, so the market produces too much. A Pigouvian tax equal to the external cost per unit, or a cap-and-trade system, moves output toward the efficient level."
+  },
+  {
+   "id": 24,
+   "file_line": 33,
+   "section": 4,
+   "section_title": "4. Externalities and public goods",
+   "text": "Positive externality (for example vaccination or education): social benefit is higher than private benefit, so the market produces too little. A subsidy moves output toward the efficient level."
+  },
+  {
+   "id": 25,
+   "file_line": 34,
+   "section": 4,
+   "section_title": "4. Externalities and public goods",
+   "text": "Coase theorem: if property rights are clearly defined and bargaining is costless, private parties can reach the efficient outcome no matter who holds the rights. It breaks down when transaction costs are high or many parties are involved."
+  },
+  {
+   "id": 26,
+   "file_line": 35,
+   "section": 4,
+   "section_title": "4. Externalities and public goods",
+   "text": "Goods are classified by whether they are excludable and rival. Private goods are both (a sandwich). Public goods are neither (national defense, a city fireworks show). Common resources are rival but not excludable (fish in the open ocean), which leads to the tragedy of the commons. Club goods are excludable but not rival (a streaming service)."
+  },
+  {
+   "id": 27,
+   "file_line": 36,
+   "section": 4,
+   "section_title": "4. Externalities and public goods",
+   "text": "Free-rider problem: people can enjoy a public good without paying for it, so private markets provide too little of it."
+  }
+ ],
+ "questions": [
+  {
+   "id": "T1Q1",
+   "topic": 0,
+   "index": 0,
+   "hash": "bb63b817c884",
+   "lines": [
+    4
+   ],
+   "embed_line": 4,
+   "agree": true
+  },
+  {
+   "id": "T1Q2",
+   "topic": 0,
+   "index": 1,
+   "hash": "254f4ee75cc5",
+   "lines": [
+    2
+   ],
+   "embed_line": 2,
+   "agree": true
+  },
+  {
+   "id": "T1Q3",
+   "topic": 0,
+   "index": 2,
+   "hash": "bbe1a4d6b1f1",
+   "lines": [
+    6
+   ],
+   "embed_line": 6,
+   "agree": true
+  },
+  {
+   "id": "T1Q4",
+   "topic": 0,
+   "index": 3,
+   "hash": "4a3c8f929981",
+   "lines": [
+    5
+   ],
+   "embed_line": 2,
+   "agree": false
+  },
+  {
+   "id": "T1Q5",
+   "topic": 0,
+   "index": 4,
+   "hash": "6b50e2a385bc",
+   "lines": [
+    7
+   ],
+   "embed_line": 7,
+   "agree": true
+  },
+  {
+   "id": "T1Q6",
+   "topic": 0,
+   "index": 5,
+   "hash": "46212f898fe9",
+   "lines": [
+    4
+   ],
+   "embed_line": 4,
+   "agree": true
+  },
+  {
+   "id": "T1Q7",
+   "topic": 0,
+   "index": 6,
+   "hash": "bde1f9d7aadf",
+   "lines": [
+    2,
+    3
+   ],
+   "embed_line": 2,
+   "agree": true
+  },
+  {
+   "id": "T1Q8",
+   "topic": 0,
+   "index": 7,
+   "hash": "875cea1c4e2d",
+   "lines": [
+    7
+   ],
+   "embed_line": 7,
+   "agree": true
+  },
+  {
+   "id": "T1Q9",
+   "topic": 0,
+   "index": 8,
+   "hash": "266fb6dbafdb",
+   "lines": [
+    1
+   ],
+   "embed_line": 2,
+   "agree": false
+  },
+  {
+   "id": "T1Q10",
+   "topic": 0,
+   "index": 9,
+   "hash": "a465ac958b8a",
+   "lines": [
+    7
+   ],
+   "embed_line": 7,
+   "agree": true
+  },
+  {
+   "id": "T1Q11",
+   "topic": 0,
+   "index": 10,
+   "hash": "fa6b3ee6dd08",
+   "lines": [
+    1
+   ],
+   "embed_line": 1,
+   "agree": true
+  },
+  {
+   "id": "T1Q12",
+   "topic": 0,
+   "index": 11,
+   "hash": "30425f2ad743",
+   "lines": [
+    5
+   ],
+   "embed_line": 5,
+   "agree": true
+  },
+  {
+   "id": "T1Q13",
+   "topic": 0,
+   "index": 12,
+   "hash": "861745cf66f1",
+   "lines": [
+    6
+   ],
+   "embed_line": 6,
+   "agree": true
+  },
+  {
+   "id": "T1Q14",
+   "topic": 0,
+   "index": 13,
+   "hash": "11e0663512a5",
+   "lines": [
+    5
+   ],
+   "embed_line": 5,
+   "agree": true
+  },
+  {
+   "id": "T1Q15",
+   "topic": 0,
+   "index": 14,
+   "hash": "c161c845b035",
+   "lines": [
+    7
+   ],
+   "embed_line": 7,
+   "agree": true
+  },
+  {
+   "id": "T1Q16",
+   "topic": 0,
+   "index": 15,
+   "hash": "36a4f61afa99",
+   "lines": [
+    2,
+    3
+   ],
+   "embed_line": 3,
+   "agree": true
+  },
+  {
+   "id": "T1Q17",
+   "topic": 0,
+   "index": 16,
+   "hash": "43a51327edcb",
+   "lines": [
+    5,
+    7
+   ],
+   "embed_line": 7,
+   "agree": true
+  },
+  {
+   "id": "T1Q18",
+   "topic": 0,
+   "index": 17,
+   "hash": "784abd60d612",
+   "lines": [
+    5
+   ],
+   "embed_line": 5,
+   "agree": true
+  },
+  {
+   "id": "T1Q19",
+   "topic": 0,
+   "index": 18,
+   "hash": "53ba93144731",
+   "lines": [
+    1
+   ],
+   "embed_line": 1,
+   "agree": true
+  },
+  {
+   "id": "T1Q20",
+   "topic": 0,
+   "index": 19,
+   "hash": "b8a11c0f8628",
+   "lines": [
+    6
+   ],
+   "embed_line": 6,
+   "agree": true
+  },
+  {
+   "id": "T2Q1",
+   "topic": 1,
+   "index": 0,
+   "hash": "1e972f6545cd",
+   "lines": [
+    8,
+    9
+   ],
+   "embed_line": 13,
+   "agree": false
+  },
+  {
+   "id": "T2Q2",
+   "topic": 1,
+   "index": 1,
+   "hash": "c8329e414b6e",
+   "lines": [
+    12
+   ],
+   "embed_line": 12,
+   "agree": true
+  },
+  {
+   "id": "T2Q3",
+   "topic": 1,
+   "index": 2,
+   "hash": "e2c0214f4ac1",
+   "lines": [
+    11
+   ],
+   "embed_line": 11,
+   "agree": true
+  },
+  {
+   "id": "T2Q4",
+   "topic": 1,
+   "index": 3,
+   "hash": "527239af691d",
+   "lines": [
+    9
+   ],
+   "embed_line": 13,
+   "agree": false
+  },
+  {
+   "id": "T2Q5",
+   "topic": 1,
+   "index": 4,
+   "hash": "635c7e6919f8",
+   "lines": [
+    11
+   ],
+   "embed_line": 11,
+   "agree": true
+  },
+  {
+   "id": "T2Q6",
+   "topic": 1,
+   "index": 5,
+   "hash": "be556e1cd4ba",
+   "lines": [
+    8,
+    9
+   ],
+   "embed_line": 13,
+   "agree": false
+  },
+  {
+   "id": "T2Q7",
+   "topic": 1,
+   "index": 6,
+   "hash": "862331ce49fd",
+   "lines": [
+    12
+   ],
+   "embed_line": 12,
+   "agree": true
+  },
+  {
+   "id": "T2Q8",
+   "topic": 1,
+   "index": 7,
+   "hash": "76f5dfc257d0",
+   "lines": [
+    11
+   ],
+   "embed_line": 11,
+   "agree": true
+  },
+  {
+   "id": "T2Q9",
+   "topic": 1,
+   "index": 8,
+   "hash": "1eb679763d89",
+   "lines": [
+    12
+   ],
+   "embed_line": 12,
+   "agree": true
+  },
+  {
+   "id": "T2Q10",
+   "topic": 1,
+   "index": 9,
+   "hash": "17e07ad0f79d",
+   "lines": [
+    11
+   ],
+   "embed_line": 11,
+   "agree": true
+  },
+  {
+   "id": "T2Q11",
+   "topic": 1,
+   "index": 10,
+   "hash": "2d04901975a2",
+   "lines": [
+    14
+   ],
+   "embed_line": 14,
+   "agree": true
+  },
+  {
+   "id": "T2Q12",
+   "topic": 1,
+   "index": 11,
+   "hash": "8cb235e1668c",
+   "lines": [
+    11
+   ],
+   "embed_line": 11,
+   "agree": true
+  },
+  {
+   "id": "T2Q13",
+   "topic": 1,
+   "index": 12,
+   "hash": "b57e7ed4616c",
+   "lines": [
+    12
+   ],
+   "embed_line": 12,
+   "agree": true
+  },
+  {
+   "id": "T2Q14",
+   "topic": 1,
+   "index": 13,
+   "hash": "a278bfb620dd",
+   "lines": [
+    8
+   ],
+   "embed_line": 8,
+   "agree": true
+  },
+  {
+   "id": "T2Q15",
+   "topic": 1,
+   "index": 14,
+   "hash": "49f49ef67bde",
+   "lines": [
+    13
+   ],
+   "embed_line": 13,
+   "agree": true
+  },
+  {
+   "id": "T2Q16",
+   "topic": 1,
+   "index": 15,
+   "hash": "8f4f7373a86f",
+   "lines": [
+    10
+   ],
+   "embed_line": 10,
+   "agree": true
+  },
+  {
+   "id": "T2Q17",
+   "topic": 1,
+   "index": 16,
+   "hash": "c495a5f72e9b",
+   "lines": [
+    14
+   ],
+   "embed_line": 14,
+   "agree": true
+  },
+  {
+   "id": "T2Q18",
+   "topic": 1,
+   "index": 17,
+   "hash": "41ce45bb7b0b",
+   "lines": [
+    12
+   ],
+   "embed_line": 12,
+   "agree": true
+  },
+  {
+   "id": "T2Q19",
+   "topic": 1,
+   "index": 18,
+   "hash": "a394a864892c",
+   "lines": [
+    11
+   ],
+   "embed_line": 11,
+   "agree": true
+  },
+  {
+   "id": "T2Q20",
+   "topic": 1,
+   "index": 19,
+   "hash": "fddb4dbfa85a",
+   "lines": [
+    8,
+    9
+   ],
+   "embed_line": 13,
+   "agree": false
+  },
+  {
+   "id": "T3Q1",
+   "topic": 2,
+   "index": 0,
+   "hash": "de6282532c2a",
+   "lines": [
+    18
+   ],
+   "embed_line": 18,
+   "agree": true
+  },
+  {
+   "id": "T3Q2",
+   "topic": 2,
+   "index": 1,
+   "hash": "1f6b799b9ba8",
+   "lines": [
+    21
+   ],
+   "embed_line": 21,
+   "agree": true
+  },
+  {
+   "id": "T3Q3",
+   "topic": 2,
+   "index": 2,
+   "hash": "6a11c7184cb4",
+   "lines": [
+    15
+   ],
+   "embed_line": 15,
+   "agree": true
+  },
+  {
+   "id": "T3Q4",
+   "topic": 2,
+   "index": 3,
+   "hash": "d0f2e9b676ee",
+   "lines": [
+    19
+   ],
+   "embed_line": 19,
+   "agree": true
+  },
+  {
+   "id": "T3Q5",
+   "topic": 2,
+   "index": 4,
+   "hash": "34e69159431c",
+   "lines": [
+    20
+   ],
+   "embed_line": 20,
+   "agree": true
+  },
+  {
+   "id": "T3Q6",
+   "topic": 2,
+   "index": 5,
+   "hash": "3bc51b71f0c0",
+   "lines": [
+    16
+   ],
+   "embed_line": 16,
+   "agree": true
+  },
+  {
+   "id": "T3Q7",
+   "topic": 2,
+   "index": 6,
+   "hash": "8c4a9691790f",
+   "lines": [
+    18
+   ],
+   "embed_line": 18,
+   "agree": true
+  },
+  {
+   "id": "T3Q8",
+   "topic": 2,
+   "index": 7,
+   "hash": "5f19c5a245e7",
+   "lines": [
+    19
+   ],
+   "embed_line": 19,
+   "agree": true
+  },
+  {
+   "id": "T3Q9",
+   "topic": 2,
+   "index": 8,
+   "hash": "3dded363a848",
+   "lines": [
+    17
+   ],
+   "embed_line": 17,
+   "agree": true
+  },
+  {
+   "id": "T3Q10",
+   "topic": 2,
+   "index": 9,
+   "hash": "81a4a6ae8b46",
+   "lines": [
+    16
+   ],
+   "embed_line": 16,
+   "agree": true
+  },
+  {
+   "id": "T3Q11",
+   "topic": 2,
+   "index": 10,
+   "hash": "460d471f7315",
+   "lines": [
+    18
+   ],
+   "embed_line": 18,
+   "agree": true
+  },
+  {
+   "id": "T3Q12",
+   "topic": 2,
+   "index": 11,
+   "hash": "1d39d6609f74",
+   "lines": [
+    21
+   ],
+   "embed_line": 21,
+   "agree": true
+  },
+  {
+   "id": "T3Q13",
+   "topic": 2,
+   "index": 12,
+   "hash": "f86fe2810ed2",
+   "lines": [
+    19
+   ],
+   "embed_line": 19,
+   "agree": true
+  },
+  {
+   "id": "T3Q14",
+   "topic": 2,
+   "index": 13,
+   "hash": "a6834e8811f8",
+   "lines": [
+    20
+   ],
+   "embed_line": 20,
+   "agree": true
+  },
+  {
+   "id": "T3Q15",
+   "topic": 2,
+   "index": 14,
+   "hash": "555689b2d458",
+   "lines": [
+    18,
+    20
+   ],
+   "embed_line": 20,
+   "agree": true
+  },
+  {
+   "id": "T3Q16",
+   "topic": 2,
+   "index": 15,
+   "hash": "ab0ce91b0a75",
+   "lines": [
+    21
+   ],
+   "embed_line": 21,
+   "agree": true
+  },
+  {
+   "id": "T3Q17",
+   "topic": 2,
+   "index": 16,
+   "hash": "c66a7bf90a44",
+   "lines": [
+    15
+   ],
+   "embed_line": 15,
+   "agree": true
+  },
+  {
+   "id": "T3Q18",
+   "topic": 2,
+   "index": 17,
+   "hash": "d9ca9aed6039",
+   "lines": [
+    17
+   ],
+   "embed_line": 17,
+   "agree": true
+  },
+  {
+   "id": "T3Q19",
+   "topic": 2,
+   "index": 18,
+   "hash": "2077fb61d7f9",
+   "lines": [
+    20,
+    21
+   ],
+   "embed_line": 20,
+   "agree": true
+  },
+  {
+   "id": "T3Q20",
+   "topic": 2,
+   "index": 19,
+   "hash": "3ff403455ef0",
+   "lines": [
+    19
+   ],
+   "embed_line": 19,
+   "agree": true
+  },
+  {
+   "id": "T4Q1",
+   "topic": 3,
+   "index": 0,
+   "hash": "361983fe2d97",
+   "lines": [
+    23
+   ],
+   "embed_line": 23,
+   "agree": true
+  },
+  {
+   "id": "T4Q2",
+   "topic": 3,
+   "index": 1,
+   "hash": "121904edd19e",
+   "lines": [
+    26
+   ],
+   "embed_line": 26,
+   "agree": true
+  },
+  {
+   "id": "T4Q3",
+   "topic": 3,
+   "index": 2,
+   "hash": "edb7024ac40d",
+   "lines": [
+    27
+   ],
+   "embed_line": 27,
+   "agree": true
+  },
+  {
+   "id": "T4Q4",
+   "topic": 3,
+   "index": 3,
+   "hash": "e7fb4b5b4ed7",
+   "lines": [
+    25
+   ],
+   "embed_line": 25,
+   "agree": true
+  },
+  {
+   "id": "T4Q5",
+   "topic": 3,
+   "index": 4,
+   "hash": "a7cf08bd5882",
+   "lines": [
+    26
+   ],
+   "embed_line": 26,
+   "agree": true
+  },
+  {
+   "id": "T4Q6",
+   "topic": 3,
+   "index": 5,
+   "hash": "c2b100c137cf",
+   "lines": [
+    23
+   ],
+   "embed_line": 23,
+   "agree": true
+  },
+  {
+   "id": "T4Q7",
+   "topic": 3,
+   "index": 6,
+   "hash": "5dedeeb76b82",
+   "lines": [
+    24
+   ],
+   "embed_line": 24,
+   "agree": true
+  },
+  {
+   "id": "T4Q8",
+   "topic": 3,
+   "index": 7,
+   "hash": "649c1def4b9d",
+   "lines": [
+    25
+   ],
+   "embed_line": 25,
+   "agree": true
+  },
+  {
+   "id": "T4Q9",
+   "topic": 3,
+   "index": 8,
+   "hash": "05a75da3cfa4",
+   "lines": [
+    26
+   ],
+   "embed_line": 26,
+   "agree": true
+  },
+  {
+   "id": "T4Q10",
+   "topic": 3,
+   "index": 9,
+   "hash": "62d75df71797",
+   "lines": [
+    26
+   ],
+   "embed_line": 26,
+   "agree": true
+  },
+  {
+   "id": "T4Q11",
+   "topic": 3,
+   "index": 10,
+   "hash": "d5cd96328943",
+   "lines": [
+    22,
+    23
+   ],
+   "embed_line": 22,
+   "agree": true
+  },
+  {
+   "id": "T4Q12",
+   "topic": 3,
+   "index": 11,
+   "hash": "55f9e69261db",
+   "lines": [
+    26
+   ],
+   "embed_line": 26,
+   "agree": true
+  },
+  {
+   "id": "T4Q13",
+   "topic": 3,
+   "index": 12,
+   "hash": "41a34ab4d30d",
+   "lines": [
+    22
+   ],
+   "embed_line": 22,
+   "agree": true
+  },
+  {
+   "id": "T4Q14",
+   "topic": 3,
+   "index": 13,
+   "hash": "2a3c54ae28c5",
+   "lines": [
+    24
+   ],
+   "embed_line": 24,
+   "agree": true
+  },
+  {
+   "id": "T4Q15",
+   "topic": 3,
+   "index": 14,
+   "hash": "a3baec7fa301",
+   "lines": [
+    25
+   ],
+   "embed_line": 25,
+   "agree": true
+  },
+  {
+   "id": "T4Q16",
+   "topic": 3,
+   "index": 15,
+   "hash": "bcf6ade80eea",
+   "lines": [
+    26
+   ],
+   "embed_line": 26,
+   "agree": true
+  },
+  {
+   "id": "T4Q17",
+   "topic": 3,
+   "index": 16,
+   "hash": "d4a31399b5e0",
+   "lines": [
+    23
+   ],
+   "embed_line": 23,
+   "agree": true
+  },
+  {
+   "id": "T4Q18",
+   "topic": 3,
+   "index": 17,
+   "hash": "33c2b775b424",
+   "lines": [
+    26
+   ],
+   "embed_line": 26,
+   "agree": true
+  },
+  {
+   "id": "T4Q19",
+   "topic": 3,
+   "index": 18,
+   "hash": "4c099c8d3c63",
+   "lines": [
+    24
+   ],
+   "embed_line": 24,
+   "agree": true
+  },
+  {
+   "id": "T4Q20",
+   "topic": 3,
+   "index": 19,
+   "hash": "dd43fe11e7f5",
+   "lines": [
+    26
+   ],
+   "embed_line": 26,
+   "agree": true
+  }
+ ]
+}

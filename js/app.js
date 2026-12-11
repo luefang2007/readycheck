@@ -200,8 +200,12 @@ function genStat() {
   if (S.mode === 'demo' && S.demo) {
     const st = S.demo.stats || {};
     const rv = S.demo.review;
-    const proof = rv ? ` A proofread then fixed ${rv.keys_fixed} wrong answer keys, reworded ${rv.reworded} questions and replaced ${rv.replaced} near-duplicates.` : '';
-    return `Demo questions were written earlier today by ${esc(S.demo.model)} from the sample notes (${st.kept ?? '?'} kept, ${st.failed_self_check ?? '?'} thrown out by the self-check).${proof}`;
+    const au = S.audit;
+    const audit = au
+      ? ` A second model (gemma4:31b) reviewing blind flagged ${au.as_written_flagged} of ${au.written}; ${au.current_questions - au.current_flagged.length} of ${au.current_questions} now pass.`
+      : '';
+    const proof = rv ? ` A proofread fixed ${rv.keys_fixed} wrong answer keys and replaced ${rv.replaced} weak questions.` : '';
+    return `Demo questions were written earlier today by ${esc(S.demo.model)} from the sample notes; its own self-check rejected ${st.failed_self_check ?? '?'} of ${st.written ?? '?'}.${audit}${proof}`;
   }
   if (S.mode === 'live') {
     const g = S.gen;
@@ -250,6 +254,11 @@ async function startDemo() {
     const bank = await (await fetch('demo/bank.json')).json();
     S.demo = bank;
     S.sources = await loadSources();
+    try {
+      S.audit = (await (await fetch('demo/audit.json')).json()).counts || null;
+    } catch {
+      S.audit = null;
+    }
     Object.assign(S, { mode: 'demo', topics: [], cur: 0, log: [], flagged: [], error: null });
     S.topics = bank.topics
       .map((t, ti) => ({ t, ti }))
