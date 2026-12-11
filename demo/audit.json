@@ -1,7 +1,7 @@
 {
  "checker": "gemma4:31b",
  "writer": "qwen3.8:27b",
- "generated": "2026-12-11 11:45",
+ "generated": "2026-12-11 11:46",
  "checker_seconds": 390,
  "seed": 20261211,
  "rule": "pass = the checker's best answer is the key AND the key is the only option it marks correct. The checker sees the options in a seeded random order and never sees the key.",
@@ -18,6 +18,9 @@
   "as_written_failed_answer_check": 5,
   "as_written_off_topic": 4,
   "proofread_changed": 29,
+  "changed_after_audit": [
+   "T3Q15"
+  ],
   "flagged_and_changed_by_proofread": 7,
   "flagged_not_changed_by_proofread": [
    "T3Q15",

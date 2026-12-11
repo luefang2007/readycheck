@@ -97,15 +97,21 @@ def bank_items(bank):
 
 
 def read_review_log(path):
-    """Labels from the proofreading log: which questions were changed and why."""
+    """Labels from the proofreading log: which questions were changed and why.
+
+    An entry whose tag mentions the audit, such as "[rewrite, after the second-model audit]", was made
+    because of this script's output. It is marked `after_audit` and kept out of the comparison between
+    the checker and the proofread, which would otherwise be circular.
+    """
     labels = {}
     if not path.exists():
         return labels
     for line in path.read_text(encoding="utf-8").splitlines():
-        m = re.match(r"^- T(\d+)Q(\d+) \[(\w+)\]: (.*)$", line)
+        m = re.match(r"^- T(\d+)Q(\d+) \[([^\]]+)\]: (.*)$", line)
         if not m:
             continue
-        tag, text = m.group(3), m.group(4).lower()
+        bracket, text = m.group(3).lower(), m.group(4).lower()
+        tag = re.split(r"[,\s]", bracket)[0]
         kinds = []
         if tag == "key":
             kinds.append("wrong_key")
@@ -115,7 +121,7 @@ def read_review_log(path):
             kinds.append("off_topic")
         if "duplicate" in text:
             kinds.append("duplicate")
-        labels[f"T{m.group(1)}Q{m.group(2)}"] = {"tag": tag, "kinds": kinds or ["other_reword"]}
+        labels[f"T{m.group(1)}Q{m.group(2)}"] = {"tag": tag, "kinds": kinds or ["other_reword"], "after_audit": "audit" in bracket}
     return labels
 
 
@@ -276,7 +282,8 @@ def main():
         ["git", "show", f"{a.raw_rev}:{a.bank}"], cwd=ROOT, capture_output=True, encoding="utf-8", check=True
     ).stdout
     raw = bank_items(json.loads(raw_text))
-    labels = read_review_log(ROOT / a.review_log)
+    log = read_review_log(ROOT / a.review_log)
+    labels = {i: lab for i, lab in log.items() if not lab["after_audit"]}  # the proofread done before this audit
     print(f"{len(lines)} note lines in {max(ln['section'] for ln in lines)} sections; "
           f"{len(cur)} current questions, {len(raw)} as written; {len(labels)} proofread labels", flush=True)
 
@@ -366,6 +373,7 @@ def main():
         "as_written_failed_answer_check": s_raw["fail"],
         "as_written_off_topic": s_raw["off_topic"],
         "proofread_changed": len(changed),
+        "changed_after_audit": sorted(i for i, lab in log.items() if lab["after_audit"]),
         "flagged_and_changed_by_proofread": len(set(flagged(s_raw)) & changed),
         "flagged_not_changed_by_proofread": sorted(set(flagged(s_raw)) - changed),
         "current_questions": len(cur),
