@@ -2,14 +2,14 @@
    Light red is the one accent: it marks what needs attention (a miss, Review, the lines to re-read). */
 :root {
   /* beige paper, softened navy and blues; light red only where something needs attention */
-  --paper: #F4F1EC;
-  --card: #FBFAF7;
+  --paper: #F8F6F2;
+  --card: #FEFDFB;
   --navy: #19254C;
   --ink: #19254C;
   --text: #50566A;
   --muted: #777A84;
   --faint: #8A8D96;
-  --line: #E4E0DA;
+  --line: #E7E3DD;
   --axis: #CFCFCF;
   --ref: #898C92;
   --ghost: #BDBCB9;
@@ -33,7 +33,7 @@
   --warm: var(--rose);
   --warm-1: var(--rose-1);
   --amber: var(--ref);
-  --amber-1: #EEEBE6;
+  --amber-1: #F1EEE9;
   --sans: var(--font);
   --serif: var(--font);
 }

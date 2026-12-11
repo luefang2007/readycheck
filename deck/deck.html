@@ -26,7 +26,7 @@
 <style>
 @page { size: 1280px 720px; margin: 0 }
 * { box-sizing: border-box }
-html, body { margin: 0; padding: 0; background: #F8F2EB }
+html, body { margin: 0; padding: 0; background: #F8F6F2 }
 body {
   font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   color: #4E5672;
@@ -35,7 +35,7 @@ body {
 }
 .slide {
   position: relative; width: 1280px; height: 720px; overflow: hidden;
-  background: #F8F2EB; break-after: page; page-break-after: always;
+  background: #F8F6F2; break-after: page; page-break-after: always;
 }
 .slide:last-of-type { break-after: auto; page-break-after: auto }
 
@@ -90,7 +90,7 @@ svg text { font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; font-v
 .t-capn { font-size: 10.5px; font-weight: 700; letter-spacing: .12em; fill: #091D57 }
 .t-tick { font-size: 11.5px; fill: #87888A }
 .t-note { font-size: 13px; fill: #5D6273 }
-.halo { paint-order: stroke; stroke: #F8F2EB; stroke-width: 5px; stroke-linejoin: round }
+.halo { paint-order: stroke; stroke: #F8F6F2; stroke-width: 5px; stroke-linejoin: round }
 
 /* page 1 */
 .title-block { position: absolute; left: 72px; top: 214px; width: 600px }
@@ -110,7 +110,7 @@ svg text { font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; font-v
   width: 554px; height: 300px; display: flex; align-items: center; justify-content: center;
 }
 .slot img { width: 554px; height: 300px; object-fit: cover; object-position: top center; display: block; border: 1px solid #CFCFCF }
-.slot.empty { border: 1px dashed #BDBCB9; background: #F1ECE5 }
+.slot.empty { border: 1px dashed #BDBCB9; background: #F1EFEB }
 .slot.empty span { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #868A97 }
 .shots figcaption { margin-top: 8px; font-size: 13px; line-height: 1.45; color: #5D6273 }
 .shots figcaption b { font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #091D57; margin-right: 8px }
@@ -119,16 +119,23 @@ svg text { font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; font-v
 .facts b { display: block; margin-bottom: 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #091D57 }
 
 /* page 7 */
-.tiers { position: absolute; left: 72px; top: 236px; width: 1136px; display: flex }
+.tiers { position: absolute; left: 72px; top: 212px; width: 1136px; display: flex }
 .tier { flex: 1; padding: 0 28px; border-left: 1px solid #CFCFCF }
 .tier:first-child { padding-left: 0; border-left: 0 }
 .tier .who { font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #737787 }
 .tier .what { margin-top: 12px; font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; color: #091D57 }
 .tier p { margin: 12px 0 0; font-size: 16px; line-height: 1.5 }
-.sponsor { position: absolute; left: 72px; top: 476px; width: 1136px; padding-top: 26px; border-top: 1px solid #CFCFCF; display: flex; gap: 40px; align-items: flex-start }
-.sponsor .who { width: 200px; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #737787; padding-top: 8px }
-.sponsor .say { flex: 1; font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif; font-size: 26px; line-height: 1.3; font-weight: 600; letter-spacing: -.015em; color: #091D57 }
+.sponsor { position: absolute; left: 72px; top: 586px; width: 1136px; padding-top: 14px; border-top: 1px solid #CFCFCF; display: flex; gap: 40px; align-items: flex-start }
+.sponsor .who { width: 200px; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #737787; padding-top: 6px }
+.sponsor .say { flex: 1; font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -.015em; color: #091D57 }
 .sponsor .say span { color: #4E5672; font-weight: 400 }
+/* page 7: the simulated class (demo/class.json) */
+.classhead { position: absolute; left: 72px; top: 392px; width: 1136px; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #091D57 }
+.classtxt { position: absolute; left: 900px; top: 414px; width: 308px }
+.classtxt p { margin: 0; font-size: 15px; line-height: 1.45; color: #4E5672 }
+.classtxt p b { font-weight: 600; color: #091D57 }
+.classtxt p.small { margin-top: 8px; font-size: 11.5px; line-height: 1.5; color: #737787 }
+.classlegend { position: absolute; left: 72px; top: 544px; width: 800px; font-size: 11.5px; line-height: 1.4; color: #737787 }
 .sub { margin-top: 14px; font-size: 18px; line-height: 1.5; color: #4E5672; width: 760px }
 
 /* page 8 */
@@ -140,13 +147,24 @@ svg text { font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; font-v
 .next .items li { flex: 1; border-bottom: 0 }
 .head { font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #737787; padding-bottom: 10px; border-bottom: 1px solid #CFCFCF }
 .items { list-style: none; margin: 0; padding: 0 }
-.items li { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid #E4DFD8; font-size: 15.5px; line-height: 1.35 }
+.items li { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid #E7E3DD; font-size: 15.5px; line-height: 1.35 }
 .items .k { width: 26px; flex: none; font-size: 12px; font-weight: 700; color: #091D57; padding-top: 3px; letter-spacing: .04em }
 .items .d { flex: 1 }
 .items .d b { font-weight: 600; color: #091D57 }
 .items .d small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: #737787 }
 .repo { font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -.015em; color: #091D57 }
 .repo span { display: block; margin-bottom: 6px; font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #737787 }
+
+/* page meter's one line, on the last page only: right-aligned under the page number */
+#s8 .items li { padding: 6px 0 }  /* page 8's list has ten items, two of them on two lines */
+/* page 8: how it was built */
+.lede8 { margin-top: 12px; font-size: 16.5px; line-height: 1.5; color: #4E5672; width: 1120px }
+.lede8 b { font-weight: 600; color: #091D57 }
+.legend8 { position: absolute; left: 72px; top: 578px; width: 1136px; font-size: 11.5px; line-height: 1.45; color: #737787 }
+.next8 { position: absolute; left: 72px; top: 622px; width: 1136px; padding-top: 10px; border-top: 1px solid #CFCFCF; font-size: 14px; color: #091D57 }
+.next8 .h { font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #737787; margin-right: 18px }
+.next8 i { font-style: normal; color: #BDBCB9; margin: 0 10px }
+.pgnote { position: absolute; right: 72px; top: 62px; font-size: 12px; line-height: 1; color: #737787 }
 
 #err { position: absolute; z-index: 9; left: 0; top: 0; right: 0; padding: 8px 12px; background: #b00020; color: #fff; font: 13px/1.4 monospace; white-space: pre-wrap }
 </style>
@@ -188,8 +206,8 @@ svg text { font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; font-v
   <h1 class="wide">Paste your notes. Get a verdict for every topic.</h1>
   <svg class="fig" id="f3" style="left:72px; top:144px" width="1136" height="70"></svg>
   <div class="shots">
-    <figure><div class="slot" id="slot-quiz"></div><figcaption><b>Quiz</b>feedback after every answer, with the line of your notes it tests</figcaption></figure>
-    <figure><div class="slot" id="slot-report"></div><figcaption><b>Report</b>a verdict per topic, and the lines of your notes to re-read</figcaption></figure>
+    <figure><div class="slot" id="slot-quiz"></div><figcaption><b>Quiz</b>the question gets the room; beside it, every path the test can still take</figcaption></figure>
+    <figure><div class="slot" id="slot-report"></div><figcaption><b>Report</b>your notes, line by line: the lines to re-read are shaded red</figcaption></figure>
   </div>
   <div class="facts">
     <div id="f-check"><b>Self-check</b>The writer model re-answers each question from your notes before you see it.</div>
@@ -262,8 +280,12 @@ svg text { font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; font-v
   <div class="tiers">
     <div class="tier"><div class="who">Free</div><div class="what">On your own laptop</div><p>Paste notes, get verdicts and a review list. The model runs on the student’s laptop, so there is no server cost.</p></div>
     <div class="tier"><div class="who">Paid</div><div class="what">Sync and course packs</div><p>Your verdicts on every device, and ready-made question packs for common courses.</p></div>
-    <div class="tier"><div class="who">Licences</div><div class="what">Tutoring centres and universities</div><p>Instructors get a class-level view of the verdicts, topic by topic, before the exam.</p></div>
+    <div class="tier"><div class="who">Licences</div><div class="what">Tutoring centres and universities</div><p>Instructors see the class’s verdicts topic by topic, and the lines of the notes to teach again (prototype on a simulated class: class.html).</p></div>
   </div>
+  <div class="classhead" id="classhead">For instructors: the same notes, marked by the whole class</div>
+  <svg class="fig" id="f7" style="left:72px; top:410px" width="820" height="124"></svg>
+  <div class="classtxt" id="classtxt"></div>
+  <div class="classlegend" id="classlegend"></div>
   <div class="sponsor">
     <div class="who">Sponsor fit · Skillcraft</div>
     <div class="say">Skillcraft asks “did this actually work?” <span>ReadyCheck answers with a stated error rate: a student at <span data-v="p0"></span> or less hears Ready under <span data-v="alpha"></span> of the time; one at <span data-v="p1"></span> or more hears Review under <span data-v="beta"></span>.</span></div>
@@ -273,40 +295,13 @@ svg text { font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; font-v
 
 <!-- 8 · BUILT TODAY / NEXT ================================================================ -->
 <section class="slide" id="s8">
-  <div class="kick">ReadyCheck · Built today</div>
+  <div class="kick">ReadyCheck · How it was built</div>
   <div class="pg">8 / 8</div>
-  <div class="wide"><h1>Built this morning. Next: a study plan.</h1></div>
-  <div class="p8">
-  <div class="built">
-    <div class="head" id="builthead">Built today</div>
-    <div class="cols">
-      <ul class="items">
-        <li><span class="k">01</span><span class="d"><b>Browser quiz app</b>: paste notes, answer, get a verdict per topic<small id="b-app"></small></span></li>
-        <li><span class="k">02</span><span class="d"><b>Live question writing on a local model</b>, while you answer<small id="b-pipe"></small></span></li>
-        <li><span class="k">03</span><span class="d"><b id="b-gatename">Self-check</b><span id="b-gatehead">: the writer re-answers each question</span><small id="b-gate"></small></span></li>
-        <li><span class="k">04</span><span class="d"><b>Flag button</b>: “This question looks wrong — don’t count it”<small>takes that answer out of the evidence</small></span></li>
-        <li><span class="k">05</span><span class="d"><b>Sequential test</b>: Wald’s SPRT with a 20&#8209;question cap<small id="b-sprt"></small></span></li>
-      </ul>
-      <ul class="items">
-        <li><span class="k">06</span><span class="d"><b>From your notes</b>: each answer shows the line it tests<small id="b-src">the report lists the lines to re-read · demo bank only</small></span></li>
-        <li><span class="k">07</span><span class="d"><b>Independent verification script</b><span id="b-verifyok"></span><small id="b-verify"></small></span></li>
-        <li><span class="k">08</span><span class="d"><b>“Why trust it” simulation page</b><small id="b-proof"></small></span></li>
-        <li><span class="k">09</span><span class="d"><b id="b-bankname">Demo bank, proofread</b><small id="b-bank"></small></span></li>
-        <li><span class="k">10</span><span class="d"><b id="b-videoname">Demo video</b><small id="b-video"></small></span></li>
-      </ul>
-    </div>
-  </div>
-  <div class="next">
-    <div class="head">Next</div>
-    <ul class="items">
-      <li><span class="k">→</span><span class="d"><b>Upload PDFs and slides</b></span></li>
-      <li><span class="k">→</span><span class="d"><b>Spaced repetition</b> by verdict</span></li>
-      <li><span class="k">→</span><span class="d"><b>Calibrated question difficulty</b></span></li>
-      <li><span class="k">→</span><span class="d"><b>Class dashboards</b> for instructors</span></li>
-    </ul>
-  </div>
-  <div class="repo"><span>Code, proof, demo video and this deck</span>github.com/luefang2007/readycheck</div>
-  </div>
+  <div class="wide"><h1>Built today. Who checked each piece?</h1>
+    <div class="lede8" id="lede8"></div></div>
+  <svg class="fig" id="f8" style="left:72px; top:226px" width="1136" height="350"></svg>
+  <div class="legend8" id="legend8"></div>
+  <div class="next8"><span class="h">Next</span>Upload PDFs and slides<i>·</i>Spaced repetition by verdict<i>·</i>Calibrated question difficulty<i>·</i>The instructor view on a real class</div>
   <div class="foot"><span id="foot8"></span><span class="name">Lue Fang</span></div>
 </section>
 
@@ -322,7 +317,7 @@ if (!window.N) throw new Error('data.js missing: run python deck/build.py');
 const N = window.N, BUILD = window.BUILD || {};
 
 /* ---------- palette ---------------------------------------------------------------- */
-const PAPER = '#F8F2EB', NAVY = '#091D57', BODY = '#4E5672', MINOR = '#737787';
+const PAPER = '#F8F6F2', NAVY = '#091D57', BODY = '#4E5672', MINOR = '#737787';
 const DAWN = '#D0E3FF', SKY = '#BAD6EB', CHINA = '#7096D1', ROYAL = '#334EAC';
 const AXIS = '#CFCFCF', REF = '#898C92', TICK = '#87888A', GHOST = '#BDBCB9';
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -705,54 +700,160 @@ function drawMeter(svg, opt) {
 })();
 
 /* ======================================================================================
-   PAGE 8: what is in the repo
+   PAGE 7: the simulated class. One row per note line, one mark per student (demo/class.json).
    ====================================================================================== */
 (function () {
-  const R = BUILD.repo || {}, B = BUILD.bank;
+  const C = BUILD.klass;
+  if (!C) { for (const id of ['classhead', 'f7', 'classtxt', 'classlegend']) document.getElementById(id).style.display = 'none'; return; }
+  const svg = document.getElementById('f7'), g = S('g', {}, svg);
+  const rows = C.matrix.length, cols = C.students;
+  const dx = 4.5, dy = 4.4, mw = 3.3, mh = 3.0;  // pitch and mark size, px
+  const named = new Set(C.flagged);
+  const byId = new Map(C.lines.map(l => [l.id, l]));
+  const ROSE1 = '#F7E4DC', ROSE = '#C9705A', ROSEINK = '#A8503C';  // the site's accent for the named lines (css/style.css)
+  C.matrix.forEach((row, i) => { if (named.has(C.lines[i].id)) S('rect', { x: -2, y: i * dy + 2 - (dy - mh) / 2, width: cols * dx + 2, height: dy, fill: ROSE1 }, g); });
+  C.matrix.forEach((row, i) => {
+    const id = C.lines[i].id, hot = named.has(id);
+    for (let j = 0; j < row.length; j++) {
+      const ch = row[j];
+      if (ch === '0') continue;  // not asked: blank
+      S('rect', { x: j * dx, y: i * dy + 2, width: mw, height: mh,
+        fill: ch === '1' ? AREA[0] : (hot ? ROSE : CHINA) }, g);
+    }
+  });
+  // a label at the right of each named line: its first words and how often it was missed
+  const gridR = cols * dx;
+  for (const id of C.flagged) {
+    const l = byId.get(id), i = C.lines.findIndex(r => r.id === id);
+    const name = l.text.replace(/\*/g, '').split(/[=:(]/)[0].trim();
+    const t = S('text', { x: gridR + 12, y: i * dy + 2 + mh / 2 + 4, class: 't-note' }, g);
+    S('tspan', { 'font-weight': 600, fill: NAVY }, t).textContent = name;
+    S('tspan', { fill: ROSEINK }, t).textContent = ` · ${l.wrong} of ${l.asked} missed`;
+    line(g, gridR + 2, i * dy + 2 + mh / 2, gridR + 9, i * dy + 2 + mh / 2, ROSE, 0.8);
+  }
+  const T7 = C.totals, K = C.check, n = C.flagged.length;
+  document.getElementById('classtxt').innerHTML =
+    `<p><b>Simulated</b> class of <b>${C.students}</b>. <b>${n}</b> of <b>${T7.lines}</b> lines are missed more often than the rest.</p>` +
+    `<p class="small">A line is named only if it is missed more often than the other lines (Fisher exact test on each student’s first answer, Holm-corrected at 5%). ` +
+    `The simulation has ${K.harder_than_average_lines} lines harder than average; the rule named ${K.named}${K.false_alarms === 0 ? ' of them' : ''}, with ${K.false_alarms} false alarms. ` +
+    `Simulated students; no real class has used this.</p>`;
+  document.getElementById('classlegend').textContent =
+    `row = a note line · column = a student · first answer right = pale, wrong = blue · a named line is shaded red, its misses red · blank = not asked`;
+})();
+
+/* ======================================================================================
+   PAGE 8: how it was built. One strand per piece of work today: who built it, what checked it,
+   what the check found. Counts come from the repo, the audit, the bank and git log at build time.
+   ====================================================================================== */
+(function () {
+  const R = BUILD.repo || {}, files = R.files || [], G = BUILD.git, A = BUILD.audit, VF = BUILD.verify, VD = BUILD.video, B = BUILD.bank;
   const fmt = n => n.toLocaleString('en-US');
-  const files = R.files || [];
-  const put = (id, txt) => { document.getElementById(id).textContent = txt || ''; };
-  const group = paths => {
-    const have = paths.filter(p => files.some(f => f.path === p));
-    const n = files.filter(f => have.includes(f.path)).reduce((s, f) => s + f.lines, 0);
-    return have.length ? `${have.join(', ')} · ${fmt(n)} lines` : '';
-  };
-  put('b-app', group(['index.html', 'js/app.js', 'js/charts.js', 'css/style.css']));
-  put('b-pipe', `${V.model} via Ollama · ` + group(['prompts.json', 'js/llm.js', 'tools/gen_bank.py']));
-  put('b-sprt', group(['js/sprt.js']));
-  const A = BUILD.audit;
-  if (A) {
-    const c = A.counts, pass = c.current_questions - c.current_flagged.length;
-    document.getElementById('b-gatename').textContent = 'Blind second-model audit';
-    put('b-gatehead', ' of the demo bank');
-    const of = (a, b) => `${a}\u00a0of\u00a0${b}`;
-    put('b-gate', `${prettyModel(A.checker)} · flagged ${of(c.as_written_flagged, c.written)} as written, ` +
-      `${c.flagged_and_changed_by_proofread} of them also changed by the proofread · ${of(pass, c.current_questions)} pass now · ` +
-      group(['tools/audit_bank.py']));
-    put('b-src', `the report lists the lines to re-read · demo bank only, ` +
-      (c.current_lines_cited === c.note_lines ? `all ${c.note_lines} note lines covered` : `${c.current_lines_cited} of ${c.note_lines} note lines covered`));
-  }
-  const VF = BUILD.verify;
-  if (VF && VF.ok) put('b-verifyok', ': prints “ALL CLAIMS VERIFIED”');
-  put('b-verify', VF && VF.ok
-    ? `${VF.script} · exact fractions and ${fmt(VF.trials)} simulated students per mastery`
-    : group(['tools/verify_sprt.py']));
-  put('b-proof', group(['proof.html', 'js/proof.js', 'css/proof.css']));
-  if (B && B.topics && B.stats) {
-    const nq = B.topics.reduce((s, t) => s + t.questions, 0), st = B.stats, rv = B.review;
-    document.getElementById('b-bankname').textContent = rv ? `${nq}-question demo bank, proofread` : `${nq}-question demo bank`;
-    let txt = `${B.topics.length} topics by ${V.model} · the self-check caught ${st.failed_self_check} of ${st.written}`;
-    if (rv) txt += `; a proofread fixed ${rv.keys_fixed} wrong answer keys (${pc(rv.keys_fixed / rv.checked, 1)}), replaced ${rv.replaced} near-duplicate or off-topic questions and reworded ${rv.reworded}`;
-    put('b-bank', txt);
-  }
-  const VD = BUILD.video;
-  if (VD) {
-    if (VD.seconds) document.getElementById('b-videoname').textContent = `${Math.round(VD.seconds)} s demo video`;
-    put('b-video', `${VD.path}, recorded by a script (tools/record_demo.py)`);
-  }
-  if (files.length) document.getElementById('builthead').textContent = `Built today · ${files.length} files · ${fmt(R.lines)} lines of code`;
-  document.getElementById('foot8').textContent =
-    `Counts from the repo at build time, non-blank lines${B ? ' · demo notes: ' + B.notes : ''}`;
+  const L = paths => { const n = files.filter(f => paths.includes(f.path)).reduce((s, f) => s + f.lines, 0); return n ? `${fmt(n)} lines` : ''; };
+  const nq = B && B.topics ? B.topics.reduce((s, t) => s + t.questions, 0) : null;
+  const browser = ['every screen tested', 'real browser, before each commit'];
+  const rows = [
+    { by: 'Claude Code, orchestrator', what: 'Browser quiz app', meta: L(['index.html', 'js/app.js', 'js/charts.js', 'css/style.css']), res: browser },
+    { by: 'Claude Code, orchestrator', what: 'Live question writing', meta: `${V.model} via Ollama`, res: browser },
+    { by: 'Claude Code, orchestrator', what: 'Sequential test, live forecast', meta: L(['js/sprt.js']),
+      res: VF && VF.ok ? ['ALL CLAIMS VERIFIED', 'verify_sprt.py, Codex #197'] : null },
+    { by: 'Claude Code session', what: '“Why trust it” page', meta: L(['proof.html', 'js/proof.js', 'css/proof.css']), res: browser },
+    { by: 'Claude Code session', what: 'Evidence chart redesign', meta: '', res: browser },
+    { by: 'Claude Code session', what: 'Technical report', meta: '', res: ['48 of 48 values agree', 'within 5×10⁻⁷, Codex #198'] },
+    { by: 'Claude Code session', what: 'Demo video and screenshots', meta: VD && VD.seconds ? `${Math.round(VD.seconds)} s` : '', res: ['recorded from the live app', 'tools/record_demo.py'] },
+    { by: 'Claude Code session', what: 'This deck', meta: '', res: ['numbers read from the repo', 'at build time'] },
+    { by: 'Claude Code session', what: 'Instructor view, simulated class', meta: L(['class.html', 'js/class.js', 'css/class.css', 'tools/sim_class.py']),
+      res: BUILD.klass ? [`${BUILD.klass.check.named} named, ${BUILD.klass.check.false_alarms} false alarms`, 'vs. known difficulty'] : browser },
+    { by: `${V.model}, on the laptop`, what: nq ? `${nq}-question demo bank` : 'Demo bank', meta: B && B.seconds ? `${B.seconds} s` : '',
+      res: A ? [`${A.counts.current_questions - A.counts.current_flagged.length} of ${A.counts.current_questions} pass`, `blind audit, ${prettyModel(A.checker)}`] : null },
+    { by: 'Gemini #196', what: 'Pitch script, judge Q&A', meta: '', pipe: true },
+    { by: 'Gemini #199', what: 'Judge Q&A on the report', meta: '', pipe: true },
+  ];
+  const svg = document.getElementById('f8'), g = S('g', {}, svg);
+  const xL = 6, xO = 62, x0 = 128, xWhat = 300, xRes = 632, xRepo = 1000, top0 = 38, dy = 27;
+  const midY = top0 + dy * (rows.length - 1) / 2;
+  const dots = { 'stroke-dasharray': '1 3.5' };
+  [['Built by', x0], ['What', xWhat], ['What the check found · by', xRes], ['Repo', xRepo + 12]].forEach(([t, x]) => T(g, x, 12, t, 't-cap'));
+  // Lue → the orchestrating session
+  line(g, xL, midY, xO, midY, AXIS, 1.2);
+  dot(g, xL, midY, 3.4, CHINA);
+  T(g, xL - 4, midY - 10, 'Lue', 't-capn');
+  dot(g, xO, midY, 3.4, CHINA);
+  const lo = S('text', { x: xL - 4, y: midY + 20, 'font-size': 11, fill: '#737787' }, g);
+  S('tspan', { x: xL - 4 }, lo).textContent = 'Claude Code';
+  S('tspan', { x: xL - 4, dy: 13 }, lo).textContent = 'orchestrator';
+  rows.forEach((r, i) => {
+    const y = top0 + i * dy;
+    S('path', { d: `M${xO},${midY} C${xO + 34},${midY} ${x0 - 40},${y} ${x0 - 8},${y}`, fill: 'none', stroke: AXIS, 'stroke-width': 1,
+      ...(r.pipe ? { 'stroke-dasharray': '3 3' } : {}) }, g);
+    const tb = S('text', { x: x0, y: y + 4, 'font-size': 12, fill: '#4E5672' }, g);
+    tb.textContent = r.by;
+    const tw = S('text', { x: xWhat, y: y + 4.5, 'font-size': 14, 'font-weight': 600, fill: NAVY }, g);
+    tw.textContent = r.what;
+    if (r.meta) S('tspan', { 'font-size': 11.5, 'font-weight': 400, fill: '#737787' }, tw).textContent = '  ' + r.meta;
+    const e1 = x0 + tb.getComputedTextLength(), e2 = xWhat + tw.getComputedTextLength();
+    if (xWhat - 8 > e1 + 6) line(g, e1 + 6, y, xWhat - 8, y, AXIS, 0.9, dots);
+    if (xRes - 12 > e2 + 6) line(g, e2 + 6, y, xRes - 12, y, AXIS, 0.9, dots);
+    if (r.res) {
+      dot(g, xRes - 5, y, 2.6, NAVY);
+      const tr = S('text', { x: xRes + 3, y: y + 4.5, 'font-size': 13.5, 'font-weight': 600, fill: NAVY }, g);
+      tr.textContent = r.res[0];
+      S('tspan', { 'font-size': 11.5, 'font-weight': 400, fill: '#737787' }, tr).textContent = ' · ' + r.res[1];
+      const e3 = xRes + 3 + tr.getComputedTextLength();
+      if (e3 > xRepo - 14) throw new Error(`page 8: row "${r.what}" runs into the repo node`);
+      S('path', { d: `M${e3 + 6},${y} C${e3 + 34},${y} ${xRepo - 34},${midY} ${xRepo - 4},${midY}`, fill: 'none', stroke: CHINA, 'stroke-width': 1 }, g);
+    } else if (r.pipe) {
+      S('text', { x: xRes + 3, y: y + 4, 'font-size': 12, fill: '#898C92' }, g).textContent = 'for Lue’s pitch, not in the repo';
+    }
+  });
+  dot(g, xRepo, midY, 4, NAVY);
+  S('text', { x: xRepo + 12, y: midY - 22, 'font-size': 11.5, fill: '#737787' }, g).textContent = 'github.com/';
+  const rn = S('text', { x: xRepo + 12, y: midY - 4, 'font-size': 15, 'font-weight': 700, fill: NAVY }, g);
+  S('tspan', { x: xRepo + 12 }, rn).textContent = 'luefang2007/';
+  S('tspan', { x: xRepo + 12, dy: 18 }, rn).textContent = 'readycheck';
+  if (G) S('text', { x: xRepo + 12, y: midY + 36, 'font-size': 11.5, fill: '#737787' }, g).textContent = `${G.count} commits from ${G.first}`;
+  document.getElementById('lede8').innerHTML =
+    `<b>Nothing ships on one model’s word.</b> The test’s numbers are re-derived by code a different model wrote from the spec alone, ` +
+    `questions are audited blind by a second model family, every screen is tested in a real browser, and the video is recorded by a script from the live app.` +
+    (G ? ` <b>${G.count} commits</b> since ${G.first}.` : '');
+  document.getElementById('legend8').textContent =
+    'one strand = one piece of work today · the orchestrating session split the work by file across parallel Claude Code sessions, each owning its files, and integrated it · ' +
+    'dashed = through Lue’s local-pipeline: Claude Code calls it over MCP (12 tools) → task queue → one lane per executor (Local, Claude, Gemini, Codex); Lue approves cloud tasks, and auto-approve was on today · navy = what the check found';
+  document.getElementById('foot8').textContent = 'local-pipeline task log #196–199 · git log · Pipeline Monitor 12:20';
+})();
+
+/* ======================================================================================
+   PAGE METER, beside every page number: one right answer per page. From zero, Ready takes
+   MT.steps_ready right in a row, and the deck has exactly that many pages, so the path
+   crosses the Ready line on the last page. A picture of the rule, not a grade for each page.
+   ====================================================================================== */
+(function () {
+  const slides = [...document.querySelectorAll('section.slide')];
+  const total = slides.length;
+  if (MT.steps_ready !== total)
+    throw new Error(`page meter: Ready takes ${MT.steps_ready} right in a row, but the deck has ${total} pages`);
+  const W = 150, H = 30, left = 946, top = 23;  // the plot, in page pixels; READY fits between it and "n / 8"
+  const X = i => i * W / total;
+  const Y = v => H - H * v / (total * MT.up);
+  slides.forEach((sec, k) => {
+    const n = k + 1;
+    const svg = S('svg', { class: 'fig', width: W + 70, height: H + 12, style: `left:${left - 6}px; top:${top - 6}px` }, sec);
+    const g = S('g', { transform: 'translate(6,6)' }, svg);
+    line(g, 0, Y(MT.ready_at), W, Y(MT.ready_at), REF, 0.8, dashed);
+    for (let i = n + 1; i <= total; i++) dot(g, X(i), Y(i * MT.up), 1.3, GHOST);
+    S('polyline', { points: poly([...Array(n + 1).keys()].map(i => [X(i), Y(i * MT.up)])),
+      fill: 'none', stroke: CHINA, 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, g);
+    for (let i = 0; i < n; i++) dot(g, X(i), Y(i * MT.up), 1.5, CHINA);
+    dot(g, X(n), Y(n * MT.up), 2.8, NAVY, 1.2);
+    if (n === total) {
+      T(g, X(n) + 8, Y(n * MT.up) + 3.6, 'Ready', 't-capn');
+      const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+      const w = words[total] || String(total);
+      const note = document.createElement('div');
+      note.className = 'pgnote';
+      note.textContent = `${w[0].toUpperCase() + w.slice(1)} pages, one step each: ${words[MT.steps_ready] || MT.steps_ready} right in a row is what Ready takes.`;
+      sec.appendChild(note);
+    }
+  });
 })();
 
 } catch (err) { showErr(err && err.stack || String(err)); }

@@ -85,6 +85,7 @@ The *Why trust it* page (`proof.html`) reruns these numbers live in the browser 
 - **Naming rule.** A line is named if it is missed more often than the other lines: a one-sided Fisher exact test, Holm-corrected at 5% across the 27 lines. Overall, 603 of 2,940 first answers were wrong (20.5%).
 - **Result.** It names 3 lines: 12 (38 of 113 missed), 15 (37 of 108) and 23 (57 of 111).
 - **Check.** The simulation builds 9 lines to be harder than average. The rule names 3 of those 9 and none of the other 18. In other words, it finds some of the harder lines, with no false alarms; it does not find all of them.
+- **Independent check.** `python tools/verify_class.py` recomputes the naming rule with SciPy and reruns the simulator: 27 of 27 p-values agree, the same 3 lines are named, and the rerun is byte-identical. It needs SciPy.
 
 ## Run it
 
@@ -132,6 +133,7 @@ Every number has a second implementation from a different model, and every quest
 | `tools/audit_bank.py` | blind second-model audit of a question bank (needs `gemma4:31b` in Ollama) |
 | `tools/gen_bank.py` | writes a question bank from notes with the same prompts as the app |
 | `tools/sim_class.py` | simulates the class behind `class.html` (writes `demo/class.json`) |
+| `tools/verify_class.py` | independent check of the simulated class: SciPy's Fisher test, Holm naming, and a rerun of the simulator |
 | `tools/record_demo.py` | records the demo video and deck screenshots, hands-free |
 | `deck/` | pitch deck (`ReadyCheck_deck.pdf`), built from `deck.html` by `deck/build.py` |
 | `video/` | the demo video |

@@ -512,7 +512,7 @@ function evidencePanel(t) {
     <div class="ev-status">${status}</div>
     ${evidenceSVG(test, t.path, { outcomes: t.outcomes, verdict: t.verdict, fan: t.verdict ? null : 'predictive', compact: true, width: 368, height: 290 })}
     ${fc}
-    <div class="ev-legend">Navy line = your answers (dot = right, ring = wrong, big dot = where you are now) · strands = every move the test can still make, darker = more likely given your answers · dot area = chance the test stops there</div>
+    <div class="ev-legend">Navy line = your answers · dot = right · light-red ring = wrong · big dot = where you are now · strands = every move the test can still make, darker = more likely given your answers · dot area = chance the test stops there</div>
     ${live}`;
 }
 

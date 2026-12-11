@@ -100,6 +100,35 @@ def audit():
             "counts": c, "tagged": tagged}
 
 
+def klass():
+    """The simulated class (tools/sim_class.py writes demo/class.json): one row per note line, one mark per student."""
+    p = ROOT / "demo" / "class.json"
+    if not p.exists():
+        return None
+    try:
+        c = json.loads(p.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return None
+    need = ("students", "totals", "flagged", "check", "lines", "matrix")
+    if not all(k in c for k in need):
+        return None
+    return {
+        "students": c["students"], "totals": c["totals"], "flagged": c["flagged"], "check": c["check"],
+        "lines": [{"id": r["id"], "text": r["text"], "asked": r["asked"], "wrong": r["wrong"]} for r in c["lines"]],
+        "matrix": c["matrix"],
+    }
+
+
+def gitlog():
+    """Commit times today, read from git log at build time (page 8)."""
+    try:
+        out = subprocess.run(["git", "-C", str(ROOT), "log", "--reverse", "--format=%ad", "--date=format:%H:%M"],
+                             capture_output=True, text=True, check=True).stdout.split()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return {"first": out[0], "last": out[-1], "count": len(out)} if out else None
+
+
 def video():
     p = ROOT / "video" / "ReadyCheck_demo.mp4"
     if not p.exists():
@@ -165,6 +194,8 @@ def write_data():
         "images": screenshots(),
         "bank": bank(),
         "audit": audit(),
+        "klass": klass(),
+        "git": gitlog(),
         "repo": repo_lines(),
         "video": video(),
         "verify": verify(),
@@ -249,6 +280,7 @@ def main():
                  if ac else "not yet")
     print(f"screenshots: {', '.join(build['images']) or 'none yet'} · "
           f"bank: {'yes' if build['bank'] else 'not yet'} · audit: {audit_txt} · "
+          f"class: {'lines ' + str(build['klass']['flagged']) + ' named' if build['klass'] else 'not yet'} · "
           f"repo: {len(build['repo']['files'])} files, {build['repo']['lines']} lines · "
           f"video: {(build['video'] or {}).get('seconds')} s · "
           f"verify_sprt: {'ALL CLAIMS VERIFIED' if v.get('ok') else 'not verified'}")

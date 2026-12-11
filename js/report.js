@@ -37,6 +37,16 @@ const times = (v) => (v >= 100 ? Math.round(v).toLocaleString('en-US') : v >= 10
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const andList = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 
+// A chart that throws must not take the whole report down: log it and leave the slot empty.
+function safeChart(name, draw) {
+  try {
+    return draw();
+  } catch (err) {
+    console.error(`report: ${name} failed`, err);
+    return '';
+  }
+}
+
 function sourceLines(sources, ids) {
   if (!sources) return [];
   return [...new Set(ids)]
@@ -141,13 +151,15 @@ function topicCard(ctx, t, i, s) {
         )
         .join('')}</ul>`
     : '<p class="nomiss">No misses on this topic.</p>';
-  const chart = charts.evidenceSVG(test, t.path, {
-    outcomes: t.outcomes,
-    verdict: t.verdict,
-    width: 520,
-    height: 230,
-    fan: s.post.mean,
-  });
+  const chart = safeChart('evidenceSVG', () =>
+    charts.evidenceSVG(test, t.path, {
+      outcomes: t.outcomes,
+      verdict: t.verdict,
+      width: 520,
+      height: 230,
+      fan: s.post.mean,
+    }),
+  );
   return `<div class="tcard">
       <h3><span>${esc(t.title)}</span><span class="badge ${t.verdict}">${VERDICT[t.verdict].short}</span></h3>
       <p class="guarantee">${VERDICT[t.verdict].line(t)}</p>
@@ -212,8 +224,9 @@ function curveSection(ctx, stats) {
     verdict: t.verdict,
   }));
   let figure;
-  if (typeof charts.ocSVG === 'function') {
-    figure = `<div class="chart wide">${charts.ocSVG(test, points, { width: 900, height: 320 })}</div>`;
+  const ocFig = typeof charts.ocSVG === 'function' ? safeChart('ocSVG', () => charts.ocSVG(test, points, { width: 900, height: 320 })) : '';
+  if (ocFig) {
+    figure = `<div class="chart wide">${ocFig}</div>`;
   } else {
     figure = `<table class="facts curve"><thead><tr><th>Topic</th><th>Estimate (90% interval)</th><th>Test says Ready</th><th>Review</th></tr></thead><tbody>${points
       .map((p, i) => `<tr><th scope="row">${esc(p.label)}</th><td><b>${pc(p.m)}</b> <span class="iv">${pc(p.lo)}–${pc(p.hi)}</span></td><td>${pc(stats[i].at.ready)}</td><td>${pc(stats[i].at.review)}</td></tr>`)
