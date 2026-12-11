@@ -6,7 +6,7 @@ Paste your notes. ReadyCheck writes exam-style questions from them with a local 
 
 Built in one day at NY HACKS | TETR (2026-12-11) for the theme *Built for Students*.
 
-**See it:** [55-second demo video](video/ReadyCheck_demo.mp4) · [pitch deck (PDF)](deck/ReadyCheck_deck.pdf) · run the app locally in one command (below).
+**See it:** [56-second demo video](video/ReadyCheck_demo.mp4) · [pitch deck (PDF)](deck/ReadyCheck_deck.pdf) · run the app locally in one command (below).
 
 ## The problem
 
