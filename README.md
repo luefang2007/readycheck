@@ -97,6 +97,7 @@ python tools/serve.py          # http://localhost:8770
 ```
 
 - **Instant demo** works without a model. It uses 80 questions written today from `demo/notes_microecon.md`.
+- **Try an upload** with `demo/ECON101_notes_weeks4-7.pdf`, the same sample notes as a PDF.
 - **Check my readiness** writes new questions from any notes you upload or paste. Ollama must be running on the same machine. Reading PDF files needs PyMuPDF (`pip install pymupdf`); Word, PowerPoint, text and Markdown need nothing extra.
 - **Knowledge base.** When a check ends, each topic's course lines and every question missed on it are filed as one entry: on the *Knowledge base* page (`kb.html`, stored in the browser) and as a Markdown file in `kb/`, ready for any notes app. `kb/` is not committed.
 

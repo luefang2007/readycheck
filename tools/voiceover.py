@@ -53,19 +53,28 @@ MAX_LEN = 60.0
 
 # (start s, end s, narration): each clip must finish before `end`.
 LINES = [
-    (0.3, 4.6, "Paste your notes. A local model writes exam questions from them."),
-    (5.0, 13.5, "Every answer moves the evidence. A miss counts three point four times a hit."),
-    (14.0, 25.6, "Beside each question: every path the test can still take, "
+    (0.3, 4.3, "Upload slides or notes. A local model writes exam questions from them."),
+    (4.7, 13.2, "Every answer moves the evidence. A miss counts three point four times a hit."),
+    (13.7, 25.3, "Beside each question: every path the test can still take, "
                  "and the exact chance of each verdict."),
-    (26.1, 28.0, "Eight right in a row: Ready."),
-    (28.3, 32.5, "Two misses in a row: Review."),
-    (35.2, 44.2, "The report: a verdict per topic with its interval, "
-                 "and the lines of your notes to re-read, in red."),
-    (44.6, 47.3, "For instructors: the lines a class misses."),
-    (47.7, 54.8, "A five-question quiz calls a sixty percent student ready "
+    (25.7, 27.6, "Eight right in a row: Ready."),
+    (27.9, 32.2, "Two misses in a row: Review."),
+    (34.8, 43.9, "The report: a verdict per topic, the lines of your notes to re-read in red, "
+                 "all filed to your knowledge base."),
+    (44.3, 47.0, "For instructors: the lines a class misses."),
+    (47.3, 54.5, "A five-question quiz calls a sixty percent student ready "
                  "thirty-four percent of the time. ReadyCheck: under five."),
-    (55.2, 58.0, "ReadyCheck. Know when you're ready."),
+    (54.9, 57.7, "ReadyCheck. Know when you're ready."),
 ]
+
+# Kokoro-82M (Apache-2.0), run on the laptop through kokoro-onnx. Model files go in out/kokoro/:
+# kokoro-v1.0.int8.onnx and voices-v1.0.bin from github.com/thewh1teagle/kokoro-onnx releases.
+# Without them the script falls back to the Windows voice below.
+KOKORO_DIR = ROOT / "out" / "kokoro"
+KOKORO_MODEL = KOKORO_DIR / "kokoro-v1.0.int8.onnx"
+KOKORO_VOICES = KOKORO_DIR / "voices-v1.0.bin"
+KOKORO_VOICE = "af_heart"
+SPEEDS = (1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3)
 
 PS_TTS = r"""
 $ErrorActionPreference = 'Stop'
@@ -196,9 +205,39 @@ def check_levels() -> None:
               f" -> {'ok' if mean_v > -50 else 'SILENT'}")
 
 
+def fit_kokoro() -> list[tuple[Path, float, int, float]]:
+    """Each line at the slowest speed that ends inside its window."""
+    from kokoro_onnx import Kokoro
+    import soundfile as sf
+
+    WORK.mkdir(parents=True, exist_ok=True)
+    tts = Kokoro(str(KOKORO_MODEL), str(KOKORO_VOICES))
+    chosen = []
+    for i, (start, end, text) in enumerate(LINES, 1):
+        for sp in SPEEDS:
+            raw = WORK / f"k{i}_{sp:.2f}_raw.wav"
+            samples, rate = tts.create(spoken(text), voice=KOKORO_VOICE, speed=sp, lang="en-us")
+            sf.write(str(raw), samples, rate)
+            clip = raw.with_name(raw.name.replace("_raw", ""))
+            run([FFMPEG, "-y", "-v", "error", "-i", str(raw), "-af", TRIM, "-ar", "48000", "-ac", "1", str(clip)])
+            d = duration(clip)
+            if start + d <= end:
+                chosen.append((clip, start, 0, d))
+                print(f"line {i}: speed {sp:.2f}, {d:.2f}s in a {end - start:.2f}s window")
+                break
+        else:
+            sys.exit(f"line {i} is {d:.2f}s at speed {SPEEDS[-1]}, over its {end - start:.2f}s window: {text}")
+    return chosen
+
+
 def main() -> None:
     ensure_silent_master()
-    chosen = fit(synthesize())
+    if KOKORO_MODEL.exists() and KOKORO_VOICES.exists():
+        print(f"voice: Kokoro {KOKORO_VOICE}")
+        chosen = fit_kokoro()
+    else:
+        print(f"voice: {VOICE} (Kokoro model not found in {KOKORO_DIR})")
+        chosen = fit(synthesize())
     mix(chosen)
     check_levels()
 

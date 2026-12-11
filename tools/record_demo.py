@@ -620,17 +620,34 @@ def class_works(p: Page) -> bool:
         return False
 
 
+SAMPLE_PDF = "demo/ECON101_notes_weeks4-7.pdf"
+# Hand the PDF to the page's file input, as a drop would.
+UPLOAD_JS = (
+    "(async () => { const b = await (await fetch(" + json.dumps(SAMPLE_PDF) + ")).blob();"
+    " const dt = new DataTransfer();"
+    " dt.items.add(new File([b], " + json.dumps(SAMPLE_PDF.split("/")[-1]) + ", { type: 'application/pdf' }));"
+    " const inp = document.getElementById('file'); inp.files = dt.files;"
+    " inp.dispatchEvent(new Event('change', { bubbles: true })); })(), true"
+)
+
+
 def record_video(p: Page, rec: Recorder):
     d = Director(p, rec)
     p.boot()
-    p.js("window.__rc.caption('Paste your notes'), window.__rc.cursorAt(1010, 610)")
+    p.js("window.__rc.caption('Upload your slides or notes'), window.__rc.cursorAt(1010, 610)")
 
-    # 1. Paste your notes (~5 s)
-    rec.mark("Paste your notes")
-    d.hold(1.4)
-    d.glide("document.getElementById('sample')", 0.45, fx=0.5)
-    spent = d.click("document.getElementById('sample')", then=lambda: p.wait("document.getElementById('notes').value.length > 200"))
-    d.hold(2.6 - spent)
+    # 1. Upload your notes (~5 s): drop the sample notes as a PDF; tools/serve.py reads it on the laptop.
+    rec.mark("Upload your notes")
+    d.hold(0.9)
+    d.glide("document.getElementById('drop')", 0.45, fx=0.5)
+    p.js(f"document.getElementById('drop').classList.add('over'), true")
+    d.hold(0.35)
+    t0 = time.monotonic()
+    p.js(UPLOAD_JS)
+    p.wait("document.getElementById('notes').value.length > 200 && /^Read /.test(document.querySelector('.upload .small')?.textContent || '')",
+           10, "the PDF upload")
+    spent = time.monotonic() - t0
+    d.hold(max(0.6, 2.75 - min(spent, 1.0)))
     d.glide("document.getElementById('demo')", 0.4, fx=0.5)
 
     # 2. Every answer moves the evidence (~22 s)

@@ -88,6 +88,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if path.endswith("/extract"):
                 name = unquote(self.headers.get("X-Filename") or "notes.txt")
                 text, pages = extract(name, data)
+                text = text.replace("\xa0", " ")  # PDFs often extract spaces as no-break spaces
                 text = re.sub(r"[ \t]+\n", "\n", text)
                 text = re.sub(r"\n{3,}", "\n\n", text).strip()
                 return self._json(200, {"text": text, "pages": pages, "chars": len(text)})
