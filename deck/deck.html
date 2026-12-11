@@ -158,6 +158,15 @@ svg text { font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; font-v
 /* page meter's one line, on the last page only: right-aligned under the page number */
 #s8 .items li { padding: 6px 0 }  /* page 8's list has ten items, two of them on two lines */
 /* page 8: how it was built */
+#s8 .shot8 { position: absolute; left: 72px; top: 150px; width: 624px; border: 1px solid #CFCFCF; line-height: 0 }
+#s8 .shot8 img { display: block; width: 100% }
+#s8 .cap8 { position: absolute; left: 72px; top: 534px; width: 624px; font-size: 12.5px; line-height: 1.4; color: #737787 }
+#s8 .models8 { position: absolute; left: 724px; top: 150px; width: 484px; display: flex; flex-direction: column; gap: 8px }
+#s8 .model8 { border: 1px solid #CFCFCF; background: #FEFDFB; padding: 8px 14px 9px }
+#s8 .model8 .who { font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #091D57 }
+#s8 .model8 .who span { font-weight: 600; color: #737787 }
+#s8 .model8 .big { margin-top: 2px; font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif; font-size: 21px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; color: #091D57 }
+#s8 .model8 .d { margin-top: 2px; font-size: 12px; line-height: 1.35; color: #4E5672 }
 .lede8 { margin-top: 12px; font-size: 16.5px; line-height: 1.5; color: #4E5672; width: 1120px }
 .lede8 b { font-weight: 600; color: #091D57 }
 .legend8 { position: absolute; left: 72px; top: 578px; width: 1136px; font-size: 11.5px; line-height: 1.45; color: #737787 }
@@ -297,11 +306,11 @@ svg text { font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; font-v
 <section class="slide" id="s8">
   <div class="kick">ReadyCheck · How it was built</div>
   <div class="pg">8 / 8</div>
-  <div class="wide"><h1>Built today. Who checked each piece?</h1>
-    <div class="lede8" id="lede8"></div></div>
-  <svg class="fig" id="f8" style="left:72px; top:226px" width="1136" height="350"></svg>
-  <div class="legend8" id="legend8"></div>
-  <div class="next8"><span class="h">Next</span>Upload PDFs and slides<i>·</i>Spaced repetition by verdict<i>·</i>Calibrated question difficulty<i>·</i>The instructor view on a real class</div>
+  <div class="wide"><h1 id="h8">Built today: five models, one pipeline.</h1></div>
+  <div class="shot8"><img src="img/pipeline.png" alt="Lue’s Pipeline Monitor"></div>
+  <div class="cap8">Lue’s own automation: Claude Code calls it over MCP → task queue → one lane per model</div>
+  <div class="models8" id="models8"></div>
+  <div class="next8"><span class="h">Next</span>Spaced repetition by verdict<i>·</i>Calibrated question difficulty<i>·</i>The instructor view on a real class</div>
   <div class="foot"><span id="foot8"></span><span class="name">Lue Fang</span></div>
 </section>
 
@@ -538,11 +547,11 @@ function drawMeter(svg, opt) {
   const svg = document.getElementById('f3');
   const g = S('g', {}, svg);
   const steps = [
-    ['Paste your notes', 'any course'],
+    ['Upload your notes', 'slides, PDF, Word or text'],
     ['AI writes questions', 'exam-style, for each topic'],
     ['Answer one at a time', 'the meter moves each time'],
     ['A verdict per topic', 'Ready, Review or Borderline'],
-    ['A review list', 'the lines to re-read'],
+    ['Filed to your knowledge base', 'course lines + every question missed'],
   ];
   const x0 = 10, x1 = 1136 - 216, y = 10;
   const X = i => x0 + (x1 - x0) * i / (steps.length - 1);
@@ -742,83 +751,33 @@ function drawMeter(svg, opt) {
 })();
 
 /* ======================================================================================
-   PAGE 8: how it was built. One strand per piece of work today: who built it, what checked it,
-   what the check found. Counts come from the repo, the audit, the bank and git log at build time.
+   PAGE 8: how it was built. Lue's Pipeline Monitor on the left; one box per model on the right.
+   Bank and audit counts come from demo/bank.json and demo/audit.json at build time.
    ====================================================================================== */
 (function () {
-  const R = BUILD.repo || {}, files = R.files || [], G = BUILD.git, A = BUILD.audit, VF = BUILD.verify, VD = BUILD.video, B = BUILD.bank;
-  const fmt = n => n.toLocaleString('en-US');
-  const L = paths => { const n = files.filter(f => paths.includes(f.path)).reduce((s, f) => s + f.lines, 0); return n ? `${fmt(n)} lines` : ''; };
+  const A = BUILD.audit, VF = BUILD.verify, B = BUILD.bank;
   const nq = B && B.topics ? B.topics.reduce((s, t) => s + t.questions, 0) : null;
-  const browser = ['every screen tested', 'real browser, before each commit'];
-  const rows = [
-    { by: 'Claude Code, orchestrator', what: 'Browser quiz app', meta: L(['index.html', 'js/app.js', 'js/charts.js', 'css/style.css']), res: browser },
-    { by: 'Claude Code, orchestrator', what: 'Live question writing', meta: `${V.model} via Ollama`, res: browser },
-    { by: 'Claude Code, orchestrator', what: 'Sequential test, live forecast', meta: L(['js/sprt.js']),
-      res: VF && VF.ok ? ['ALL CLAIMS VERIFIED', 'verify_sprt.py, Codex #197'] : null },
-    { by: 'Claude Code session', what: '“Why trust it” page', meta: L(['proof.html', 'js/proof.js', 'css/proof.css']), res: browser },
-    { by: 'Claude Code session', what: 'Evidence chart redesign', meta: '', res: browser },
-    { by: 'Claude Code session', what: 'Technical report', meta: '', res: ['48 of 48 values agree', 'within 5×10⁻⁷, Codex #198'] },
-    { by: 'Claude Code session', what: 'Demo video and screenshots', meta: VD && VD.seconds ? `${Math.round(VD.seconds)} s` : '', res: ['recorded from the live app', 'tools/record_demo.py'] },
-    { by: 'Claude Code session', what: 'This deck', meta: '', res: ['numbers read from the repo', 'at build time'] },
-    { by: 'Claude Code session', what: 'Instructor view, simulated class', meta: L(['class.html', 'js/class.js', 'css/class.css', 'tools/sim_class.py']),
-      res: BUILD.klass ? [`${BUILD.klass.check.named} named, ${BUILD.klass.check.false_alarms} false alarms`, 'vs. known difficulty'] : browser },
-    { by: `${V.model}, on the laptop`, what: nq ? `${nq}-question demo bank` : 'Demo bank', meta: B && B.seconds ? `${B.seconds} s` : '',
-      res: A ? [`${A.counts.current_questions - A.counts.current_flagged.length} of ${A.counts.current_questions} pass`, `blind audit, ${prettyModel(A.checker)}`] : null },
-    { by: 'Gemini #196', what: 'Pitch script, judge Q&A', meta: '', pipe: true },
-    { by: 'Gemini #199', what: 'Judge Q&A on the report', meta: '', pipe: true },
+  const c = A ? A.counts : null;
+  const boxes = [
+    ['Claude Code', 'builds', '8 sessions: 1 orchestrator, 7 in parallel',
+      'the app, the test and forecast, the report, the charts, the proof page, the instructor view, this deck, the video'],
+    ['Codex', 'checks', '2 independent checkers, from the spec alone',
+      `verify_sprt.py: ${VF && VF.ok ? 'ALL CLAIMS VERIFIED' : 'not run'}<br>verify_report_stats.py: 83 of 83 values agree to 6 decimals`],
+    ['Gemini', 'pitch', 'Pitch script and judge Q&A (#196, #199)', 'through the task queue, from the repo’s files; for Lue’s pitch, not in the app'],
+    [V.model, 'local · writes', nq && B.seconds ? `${nq} questions in ${B.seconds} s` : 'The demo bank', 'the demo bank, plus live questions in the app'],
+    [A ? prettyModel(A.checker) : 'Gemma 4 31B', 'local · audits', c ? `${c.current_questions - c.current_flagged.length} of ${c.current_questions} pass` : '',
+      c ? `audits ${V.model}’s questions blind: ${c.as_written_flagged} flagged as written` : ''],
   ];
-  const svg = document.getElementById('f8'), g = S('g', {}, svg);
-  const xL = 6, xO = 62, x0 = 128, xWhat = 300, xRes = 632, xRepo = 1000, top0 = 38, dy = 27;
-  const midY = top0 + dy * (rows.length - 1) / 2;
-  const dots = { 'stroke-dasharray': '1 3.5' };
-  [['Built by', x0], ['What', xWhat], ['What the check found · by', xRes], ['Repo', xRepo + 12]].forEach(([t, x]) => T(g, x, 12, t, 't-cap'));
-  // Lue → the orchestrating session
-  line(g, xL, midY, xO, midY, AXIS, 1.2);
-  dot(g, xL, midY, 3.4, CHINA);
-  T(g, xL - 4, midY - 10, 'Lue', 't-capn');
-  dot(g, xO, midY, 3.4, CHINA);
-  const lo = S('text', { x: xL - 4, y: midY + 20, 'font-size': 11, fill: '#737787' }, g);
-  S('tspan', { x: xL - 4 }, lo).textContent = 'Claude Code';
-  S('tspan', { x: xL - 4, dy: 13 }, lo).textContent = 'orchestrator';
-  rows.forEach((r, i) => {
-    const y = top0 + i * dy;
-    S('path', { d: `M${xO},${midY} C${xO + 34},${midY} ${x0 - 40},${y} ${x0 - 8},${y}`, fill: 'none', stroke: AXIS, 'stroke-width': 1,
-      ...(r.pipe ? { 'stroke-dasharray': '3 3' } : {}) }, g);
-    const tb = S('text', { x: x0, y: y + 4, 'font-size': 12, fill: '#4E5672' }, g);
-    tb.textContent = r.by;
-    const tw = S('text', { x: xWhat, y: y + 4.5, 'font-size': 14, 'font-weight': 600, fill: NAVY }, g);
-    tw.textContent = r.what;
-    if (r.meta) S('tspan', { 'font-size': 11.5, 'font-weight': 400, fill: '#737787' }, tw).textContent = '  ' + r.meta;
-    const e1 = x0 + tb.getComputedTextLength(), e2 = xWhat + tw.getComputedTextLength();
-    if (xWhat - 8 > e1 + 6) line(g, e1 + 6, y, xWhat - 8, y, AXIS, 0.9, dots);
-    if (xRes - 12 > e2 + 6) line(g, e2 + 6, y, xRes - 12, y, AXIS, 0.9, dots);
-    if (r.res) {
-      dot(g, xRes - 5, y, 2.6, NAVY);
-      const tr = S('text', { x: xRes + 3, y: y + 4.5, 'font-size': 13.5, 'font-weight': 600, fill: NAVY }, g);
-      tr.textContent = r.res[0];
-      S('tspan', { 'font-size': 11.5, 'font-weight': 400, fill: '#737787' }, tr).textContent = ' · ' + r.res[1];
-      const e3 = xRes + 3 + tr.getComputedTextLength();
-      if (e3 > xRepo - 14) throw new Error(`page 8: row "${r.what}" runs into the repo node`);
-      S('path', { d: `M${e3 + 6},${y} C${e3 + 34},${y} ${xRepo - 34},${midY} ${xRepo - 4},${midY}`, fill: 'none', stroke: CHINA, 'stroke-width': 1 }, g);
-    } else if (r.pipe) {
-      S('text', { x: xRes + 3, y: y + 4, 'font-size': 12, fill: '#898C92' }, g).textContent = 'for Lue’s pitch, not in the repo';
-    }
-  });
-  dot(g, xRepo, midY, 4, NAVY);
-  S('text', { x: xRepo + 12, y: midY - 22, 'font-size': 11.5, fill: '#737787' }, g).textContent = 'github.com/';
-  const rn = S('text', { x: xRepo + 12, y: midY - 4, 'font-size': 15, 'font-weight': 700, fill: NAVY }, g);
-  S('tspan', { x: xRepo + 12 }, rn).textContent = 'luefang2007/';
-  S('tspan', { x: xRepo + 12, dy: 18 }, rn).textContent = 'readycheck';
-  if (G) S('text', { x: xRepo + 12, y: midY + 36, 'font-size': 11.5, fill: '#737787' }, g).textContent = `${G.count} commits from ${G.first}`;
-  document.getElementById('lede8').innerHTML =
-    `<b>Nothing ships on one model’s word.</b> The test’s numbers are re-derived by code a different model wrote from the spec alone, ` +
-    `questions are audited blind by a second model family, every screen is tested in a real browser, and the video is recorded by a script from the live app.` +
-    (G ? ` <b>${G.count} commits</b> since ${G.first}.` : '');
-  document.getElementById('legend8').textContent =
-    'one strand = one piece of work today · the orchestrating session split the work by file across parallel Claude Code sessions, each owning its files, and integrated it · ' +
-    'dashed = through Lue’s local-pipeline: Claude Code calls it over MCP (12 tools) → task queue → one lane per executor (Local, Claude, Gemini, Codex); Lue approves cloud tasks, and auto-approve was on today · navy = what the check found';
-  document.getElementById('foot8').textContent = 'local-pipeline task log #196–199 · git log · Pipeline Monitor 12:20';
+  const box = document.getElementById('models8');
+  for (const [who, role, big, d] of boxes) {
+    const el = document.createElement('div');
+    el.className = 'model8';
+    el.innerHTML = `<div class="who">${who} <span>· ${role}</span></div><div class="big">${big}</div><div class="d">${d}</div>`;
+    box.appendChild(el);
+  }
+  const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+  document.getElementById('h8').textContent = `Built today: ${words[boxes.length]} models, one pipeline.`;
+  document.getElementById('foot8').textContent = 'local-pipeline task log #196–199 · Pipeline Monitor 12:20 · demo/bank.json, demo/audit.json';
 })();
 
 /* ======================================================================================
